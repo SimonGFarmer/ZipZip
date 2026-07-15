@@ -54,37 +54,51 @@ const request = option("--request") || process.argv.slice(2).filter((value, inde
   return !value.startsWith("--") && !["--target", "--context", "--context-file", "--count", "--model", "--reasoning", "--service-tier", "--specialists", "--extension"].includes(previous);
 }).join(" ").trim();
 
-if (!targetSpec) throw new Error("ZipZip requires --target <path or path#symbol>");
 if (!request) throw new Error("ZipZip requires --request <creative brief>");
 
-const hashIndex = targetSpec.indexOf("#");
-const targetInput = hashIndex >= 0 ? targetSpec.slice(0, hashIndex) : targetSpec;
-const targetSymbol = hashIndex >= 0 ? targetSpec.slice(hashIndex + 1).trim() : "";
-const targetPath = isAbsolute(targetInput) ? targetInput : resolve(projectRoot, targetInput);
-await access(targetPath);
-const targetSource = await readFile(targetPath, "utf8");
+let targetPath = null;
+let targetSource = "";
+let targetSymbol = "";
+if (targetSpec) {
+  const hashIndex = targetSpec.indexOf("#");
+  const targetInput = hashIndex >= 0 ? targetSpec.slice(0, hashIndex) : targetSpec;
+  targetSymbol = hashIndex >= 0 ? targetSpec.slice(hashIndex + 1).trim() : "";
+  targetPath = isAbsolute(targetInput) ? targetInput : resolve(projectRoot, targetInput);
+  await access(targetPath);
+  targetSource = await readFile(targetPath, "utf8");
+}
 
 const contextFile = option("--context-file");
 const context = option("--context")
   || (contextFile ? await readFile(isAbsolute(contextFile) ? contextFile : resolve(projectRoot, contextFile), "utf8") : "")
-  || "No additional context was supplied. Preserve the apparent host contract visible in the target source.";
+  || (targetPath
+    ? "No additional context was supplied. Preserve the apparent host contract visible in the target source."
+    : "No source target was supplied. Create the requested artifact as a complete standalone file.");
 
 const specialistPathInput = option("--specialists") || generation.specialists;
 const selectedLensSource = generation.lens_source || "archetypes";
 const lensResourcePaths = {
-  archetypes: resolve(projectRoot, "resources", "creative-lenses", "mbti-technical-artists.json"),
-  poets: resolve(projectRoot, "resources", "creative-lenses", "pre20th-century-poets.json"),
-  coders: resolve(projectRoot, "resources", "creative-lenses", "professional-coders.json")
+  archetypes: join(skillRoot, "resources", "lenses", "archetypes.json"),
+  poets: join(skillRoot, "resources", "lenses", "poets.json"),
+  coders: join(skillRoot, "resources", "lenses", "coders.json")
 };
+if (!specialistPathInput && !lensResourcePaths[selectedLensSource]) {
+  throw new Error(`Unknown lens source: ${selectedLensSource}`);
+}
 const specialistPath = specialistPathInput
   ? (isAbsolute(specialistPathInput) ? specialistPathInput : resolve(projectRoot, specialistPathInput))
-  : (lensResourcePaths[selectedLensSource] || join(skillRoot, "resources", "specialists.json"));
+  : lensResourcePaths[selectedLensSource];
 const specialistResource = await readJson(specialistPath);
 const specialists = Array.isArray(specialistResource?.specialists)
-  ? specialistResource.specialists
+  ? specialistResource.specialists.map((specialist) => ({
+    ...specialist,
+    id: specialist.id || specialist.code,
+    prompt: specialist.prompt || specialist.prompt_fragment || ""
+  }))
   : specialistResource?.lenses?.map((lens) => ({
     id: lens.code,
-    prompt: lens.prompt_fragment
+    prompt: lens.prompt_fragment || "",
+    card: lens
   }));
 if (!Array.isArray(specialists) || specialists.length === 0) throw new Error(`No specialists found in ${specialistPath}`);
 
@@ -101,8 +115,11 @@ const outputRootInput = generation.output_root || ".zipzip";
 const outputRoot = isAbsolute(outputRootInput) ? outputRootInput : resolve(projectRoot, outputRootInput);
 const runStartedAt = Date.now();
 
-const sourceExtension = extname(targetPath) || ".txt";
 const requestedExtension = option("--extension");
+if (!targetPath && !requestedExtension) {
+  throw new Error("Targetless ZipZip runs require --extension <ext>");
+}
+const sourceExtension = targetPath ? (extname(targetPath) || ".txt") : null;
 const outputExtension = requestedExtension
   ? (requestedExtension.startsWith(".") ? requestedExtension : `.${requestedExtension}`)
   : sourceExtension;
@@ -119,49 +136,89 @@ await Promise.all([
   mkdir(outputsRoot, { recursive: true })
 ]);
 await writeFile(join(outputRoot, ".gitignore"), "*\n");
-await writeFile(join(targetRoot, `source${sourceExtension}`), targetSource);
+if (targetPath) await writeFile(join(targetRoot, `source${sourceExtension}`), targetSource);
 await writeFile(join(targetRoot, "context.md"), `${context.trim()}\n`);
 
-const basePrompt = `# ZipZip creative brief
+const targetSummary = targetPath
+  ? `- Source: ${relativeFromProject(targetPath)}
+- Granularity: ${targetSymbol ? `one complete replacement for the symbol or region named ${targetSymbol}` : "one complete replacement for the full target file"}`
+  : `- Source: New artifact; no existing source file
+- Granularity: one complete standalone artifact`;
+const sharedContract = targetPath
+  ? "Preserve the target's apparent host-facing contract and use only context that is actually provided."
+  : "Use only the request and context that are actually provided; do not assume an unmentioned source file or host contract.";
 
-## Request
+const basePrompt = `## Task
 
 ${request}
 
 ## Target
 
-- Source: ${relativeFromProject(targetPath)}
-- Granularity: ${targetSymbol ? `one complete replacement for the symbol or region named ${targetSymbol}` : "one complete replacement for the full target file"}
+${targetSummary}
 - Output extension: ${outputExtension}
 
 ## Host context
 
 ${context.trim()}
-
-## Shared contract
-
-Create a distinctive, fully authored variation that answers the request. Preserve the target's apparent host-facing contract and use only context that is actually provided. Do not modify the project source. Do not describe your process. Do not add Markdown fences or commentary to the artifact.
 `;
 await writeFile(join(promptRoot, "base.md"), `${basePrompt}\n`);
+
+const lensFields = [
+  ["poet_name", "Poet"],
+  ["person_name", "Professional"],
+  ["artist_name", "Artist"],
+  ["gender", "Gender"],
+  ["archetype", "Archetype"],
+  ["professional_identity", "Professional identity"],
+  ["niche", "Niche"],
+  ["lifespan", "Historical period"],
+  ["background", "Background"],
+  ["profile", "Profile"],
+  ["origin_story", "Origin"],
+  ["journey", "Journey"],
+  ["reputation", "Reputation"],
+  ["poetic_character", "Creative character"],
+  ["philosophy", "Philosophy"],
+  ["working_style", "Working style"],
+  ["aesthetic_influences", "Influences"],
+  ["aesthetic_preferences", "Preferences"],
+  ["principles", "Principles"]
+];
+
+function formatLensCard(specialist) {
+  if (!specialist.card) return specialist.prompt.trim();
+  const sections = lensFields.flatMap(([key, label]) => {
+    const value = specialist.card[key];
+    if (value === undefined || value === null || value === "") return [];
+    const body = Array.isArray(value)
+      ? value.map((item) => `- ${item}`).join("\n")
+      : String(value).trim();
+    return [`### ${label}\n\n${body}`];
+  });
+  return sections.join("\n\n");
+}
 
 function promptFor(specialist, index) {
   const id = String(index + 1).padStart(2, "0");
   const outputPath = join(outputsRoot, `${id}${outputExtension}`);
   const relativeOutput = relativeFromProject(outputPath);
-  return `${basePrompt}
-## Specialist perspective
-
-${specialist.prompt}
-
-## Deliverable
-
-Write only the finished artifact to ${relativeOutput}. Do not modify any other file. The artifact must be ${targetSymbol ? `one complete replacement for ${targetSymbol}` : "one complete replacement for the full target"}. After the artifact has been written successfully, stop immediately.
-
+  const targetSourceSection = targetPath ? `
 ## Exact target source
 
 \`\`\`${sourceExtension.slice(1) || "text"}
 ${targetSource}
 \`\`\`
+` : "";
+  return `# Lens source card
+
+${formatLensCard(specialist)}
+
+This is you.
+
+${basePrompt}${targetSourceSection}
+## Deliverable
+
+${sharedContract} Write only the finished artifact to ${relativeOutput}. Do not modify any other file. Do not describe your process. Do not add Markdown fences or commentary. The artifact must be ${targetPath ? (targetSymbol ? `one complete replacement for ${targetSymbol}` : "one complete replacement for the full target") : "one complete standalone artifact"}. After writing it successfully, stop immediately.
 `;
 }
 
@@ -240,7 +297,7 @@ try {
   // Workers are contracted to write only their assigned output, but restore the
   // exact input snapshot defensively so a misbehaving worker cannot change the
   // next run's target or the canonical project asset.
-  await writeFile(targetPath, targetSource);
+  if (targetPath) await writeFile(targetPath, targetSource);
 }
 
 const returnedNames = (await readdir(outputsRoot)).filter((name) => name.endsWith(outputExtension)).sort();
@@ -262,7 +319,7 @@ const outputs = await Promise.all(returnedNames.map(async (name) => {
 await Promise.all([
   copyFile(join(skillRoot, "assets", "gallery.css"), join(runRoot, "gallery.css")),
   copyFile(join(skillRoot, "assets", "gallery.js"), join(runRoot, "gallery.js")),
-  copyFile(join(projectRoot, "assets", "zipzip-logo.svg"), join(runRoot, "assets", "zipzip-logo.svg"))
+  copyFile(join(skillRoot, "assets", "zipzip-logo.svg"), join(runRoot, "assets", "zipzip-logo.svg"))
 ]);
 
 const manifest = {
@@ -270,11 +327,14 @@ const manifest = {
   run_id: runId,
   created_at: new Date().toISOString(),
   request,
-  target: {
+  target: targetPath ? {
     source: relativeFromProject(targetPath),
     symbol: targetSymbol || null,
-    snapshot: `./target/source${sourceExtension}`,
-    ...(targetSymbol === "tileEffect" ? { embedded_source: targetSource } : {})
+    snapshot: `./target/source${sourceExtension}`
+  } : {
+    source: null,
+    symbol: null,
+    snapshot: null
   },
   generation: {
     requested_count: count,

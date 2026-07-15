@@ -1,1 +1,0 @@
-The complete SVG document is the mutation target. Use no external assets, scripts, raster images, or remote fonts. Preserve its accessible title and description and every supplied metric and label exactly.

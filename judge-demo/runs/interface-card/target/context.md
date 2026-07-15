@@ -1,1 +1,0 @@
-The complete HTML document is the mutation target. It must remain dependency-free and responsive. Preserve the fixed Orbit account content, semantic labels, button behavior states, and accessible interaction contract.
