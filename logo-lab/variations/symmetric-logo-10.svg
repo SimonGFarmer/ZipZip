@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 250" role="img" aria-labelledby="title">
+  <title>ZipZip</title>
+  <defs>
+    <linearGradient id="weave-ember" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8f1e5" />
+      <stop offset="100%" stop-color="#d4c6b0" />
+    </linearGradient>
+    <linearGradient id="weave-glow" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d5e4fa" />
+      <stop offset="100%" stop-color="#9db6d8" />
+    </linearGradient>
+    <g id="zip-orbit" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path
+        d="M212 35C116.5 64.2 116.5 185.8 212 215C238 224 250 215 244 201L236 194C227 205 214 202 194 191C150 167.5 150 82.5 194 59C214 48.4 227 45 236 54.2L244 46.8C250 37.3 238 26.1 212 35Z"
+        fill="url(#weave-ember)"
+        opacity="0.68" />
+      <path d="M210 47C130 69 130 180 210 202" stroke="url(#weave-glow)" stroke-width="12" />
+      <path d="M210 62C156.5 76.5 156.5 173.5 210 189" stroke="#fbf7ef" stroke-width="8" />
+      <path d="M210 80C175 90 175 160 210 170" stroke="#f2efe7" stroke-width="6" opacity="0.9" />
+      <circle cx="102" cy="108" r="5.2" fill="#f5dfb6" />
+      <circle cx="102" cy="142" r="4" fill="#c6def7" />
+      <circle cx="192" cy="128" r="4.4" fill="#f5efe6" />
+    </g>
+  </defs>
+
+  <g fill="none">
+    <use href="#zip-orbit" x="80" y="0" />
+    <use href="#zip-orbit" x="80" y="0" transform="translate(1000 0) scale(-1 1)" />
+  </g>
+
+  <text
+    x="500"
+    y="150"
+    text-anchor="middle"
+    dominant-baseline="middle"
+    fill="#f6f1e8"
+    font-family="Avenir Next, Avenir, Gill Sans, Segoe UI, sans-serif"
+    font-size="156"
+    font-weight="600"
+    letter-spacing="-4"
+  >ZipZip</text>
+</svg>

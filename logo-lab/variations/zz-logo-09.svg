@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" role="img">
+  <title>ZipZip</title>
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <g stroke="#f3f5f8" stroke-width="20">
+      <path d="M120 56 L352 56 L248 184 L480 184" />
+      <path d="M480 56 L712 56 L608 184 L840 184" />
+    </g>
+
+    <g stroke="#cad4e1" stroke-width="2" opacity="0.30">
+      <path d="M96 56 L864 56" />
+      <path d="M96 184 L864 184" />
+      <path d="M96 120 L864 120" />
+      <path d="M480 184 L480 56" />
+      <path d="M120 56 L120 184" />
+      <path d="M840 56 L840 184" />
+    </g>
+
+    <g stroke="#eff3fb" stroke-width="5" opacity="0.36">
+      <path d="M360 184 L420 184" />
+      <path d="M540 56 L600 56" />
+      <path d="M420 56 L540 184" />
+    </g>
+
+    <g fill="#f3f5f8" fill-opacity="0.55">
+      <rect x="112" y="50" width="8" height="8" />
+      <rect x="840" y="176" width="8" height="8" />
+      <rect x="474" y="50" width="10" height="10" />
+      <rect x="474" y="180" width="10" height="10" />
+      <rect x="120" y="56" width="2" height="2" />
+      <rect x="480" y="56" width="2" height="2" />
+    </g>
+  </g>
+</svg>

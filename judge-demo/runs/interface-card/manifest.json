@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-07-14T12-37-37-921Z-create-fresh-distinctive-visual-and-interact",
+  "created_at": "2026-07-14T12:37:50.277Z",
+  "request": "Create fresh, distinctive visual and interaction directions for this complete responsive account card while retaining every piece of content, the semantic accessibility contract, and clear hover, focus, active, and disabled states. Return complete self-contained HTML documents.",
+  "target": {
+    "source": "scenario-lab/interface-card/index.html",
+    "symbol": null,
+    "snapshot": "./target/source.html"
+  },
+  "generation": {
+    "requested_count": 4,
+    "model": "gpt-5.3-codex-spark",
+    "reasoning_effort": "medium",
+    "specialist_resource": "zipzip.task-agnostic-specialists.v1"
+  },
+  "outputs": [
+    {
+      "id": "01",
+      "file": "./outputs/01.html",
+      "kind": "html",
+      "specialist_id": "systems-architect"
+    },
+    {
+      "id": "02",
+      "file": "./outputs/02.html",
+      "kind": "html",
+      "specialist_id": "field-theorist"
+    },
+    {
+      "id": "03",
+      "file": "./outputs/03.html",
+      "kind": "html",
+      "specialist_id": "visual-director"
+    },
+    {
+      "id": "04",
+      "file": "./outputs/04.html",
+      "kind": "html",
+      "specialist_id": "visual-provocateur"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Interference to intention",
+  "concept": "A systems-behavior visual study where one rough concept node splits into controlled optical-logic variations, then collapses into one production-ready possibility.",
+  "duration_seconds": 30,
+  "format": "16:9",
+  "tone": ["systemic", "minimal", "fast", "playful"],
+  "slides": [
+    {
+      "time": "0:00-0:04",
+      "beat": "A single signal",
+      "visual": "An old analog oscilloscope trace glows over a blank interface while a single gray icon in the center flickers with faint interference lines and tiny moiré edges.",
+      "onscreen": "One idea.",
+      "motion": "The icon pulses, and the waveform ring slowly widens like a breathing field.",
+      "audio": "Single low-frequency hum with one bright synth click on entry."
+    },
+    {
+      "time": "0:04-0:10",
+      "beat": "Intent declared",
+      "visual": "The center line sharpens into a typed instruction bar: \"ZipZip: show 8 distinct render interpretations of this concept\". Behind it, a tiny field grid appears and labels bloom in sequence.",
+      "onscreen": "Ask for possibilities.",
+      "motion": "The text is typed in, then a short radial line fans outward, seeding a lattice.",
+      "audio": "Three percussive beeps that escalate into a metronome-like pulse."
+    },
+    {
+      "time": "0:10-0:18",
+      "beat": "Divergence as pattern",
+      "visual": "From the lattice, 8 candidate thumbnails bloom in a quasi-organic ring; each thumbnail has a distinct visual language but shares the same geometry: one line, one source, one rule.",
+      "onscreen": "8 interpretations from one command.",
+      "motion": "Elements spawn in moiré-wave timing: one, pause, two, pause, three, then all in sync with soft easing.",
+      "audio": "A layered chime phrase where each thumbnail adds a faint harmonic tone."
+    },
+    {
+      "time": "0:18-0:25",
+      "beat": "Self-checking curation",
+      "visual": "Each candidate attempts to render; failures dim and flicker out, survivors brighten and reorder into a clean row as tiny status glyphs verify validity.",
+      "onscreen": "Quality keeps only what works.",
+      "motion": "A sweeping light bar scans across rows, pulling valid tiles forward with precise, minimal shifts.",
+      "audio": "Subtle granular noise settles into a steady two-beat pulse."
+    },
+    {
+      "time": "0:25-0:30",
+      "beat": "Selected emergence",
+      "visual": "One candidate expands from 1:4 panel to full frame, revealing a polished final variant with the ZipZip mark overlaid on the same signal field now rendered clearly and cleanly.",
+      "onscreen": "ZipZip — one start point. One chosen future.",
+      "motion": "Fast zoom into the selected frame, then hard cut to end card; final motion is a settling static settle that calms the interference.",
+      "audio": "The pulse narrows to a single bright tone and a soft digital exhale." 
+    }
+  ],
+  "closing_line": "Where systems feel uncertain, ZipZip turns possibility into form."
+}

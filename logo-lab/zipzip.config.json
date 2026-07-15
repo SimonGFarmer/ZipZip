@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "zipzip.svg-logo",
+  "target": {
+    "kind": "document",
+    "language": "svg",
+    "source": "zipzip-logo.svg",
+    "description": "A complete standalone ZipZip logo SVG"
+  },
+  "pipeline": {
+    "candidate_dir": "candidates",
+    "approved_dir": "variations",
+    "evaluation_dir": "artifacts/evaluations"
+  },
+  "evaluator": {
+    "id": "svg-logo-browser-v9",
+    "command": "npm run zipzip:logo:evaluate",
+    "required_checks": [
+      "document-contract",
+      "xml-parse",
+      "browser-render",
+      "logo-invariants"
+    ]
+  },
+  "presentation": {
+    "entrypoint": "gallery.html",
+    "source_dir": "variations",
+    "hide_failed": true
+  }
+}

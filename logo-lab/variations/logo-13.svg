@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 360" role="img" aria-labelledby="title">
+  <title>ZipZip</title>
+  <defs>
+    <linearGradient id="metalBand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b7f8ff"/>
+      <stop offset="0.5" stop-color="#87ffd2"/>
+      <stop offset="1" stop-color="#f7f7ff"/>
+    </linearGradient>
+    <linearGradient id="railShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#13212f"/>
+      <stop offset="1" stop-color="#0a141f"/>
+    </linearGradient>
+  </defs>
+
+  <g fill="none" fill-rule="evenodd">
+    <path d="M0 0h1600v360H0z" fill="url(#railShade)"/>
+
+    <g transform="translate(90 120)">
+      <path d="M0 120 C110 40, 230 40, 360 120 S610 200, 740 120" stroke="url(#metalBand)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M28 120 C130 62, 235 62, 340 120 S575 175, 702 120" stroke="#8ff0c4" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M96 120 C180 84, 258 84, 350 120 S510 160, 654 120" stroke="#f4fcff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+
+      <path d="M170 120l72-44 16 28-56 34z" fill="#f4fcff"/>
+      <path d="M520 120l64-44 16 28-48 34z" fill="#baf4ff"/>
+
+      <circle cx="340" cy="120" r="11" fill="#13212f"/>
+      <circle cx="340" cy="120" r="6" fill="#e0fbff"/>
+      <circle cx="360" cy="70" r="8" fill="#8ff0c4"/>
+      <circle cx="520" cy="120" r="11" fill="#13212f"/>
+      <circle cx="520" cy="120" r="6" fill="#f4fcff"/>
+    </g>
+
+    <g transform="translate(780 130) skewX(-8)">
+      <g fill="none" stroke="#f4fcff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M0 10h92L8 106h92"/>
+        <path d="M130 -2h42M151 0v106M130 104h42"/>
+        <path d="M202 0h78c35 0 57 23 57 53s-22 53-57 53h-22v50"/>
+        <path d="M352 10h82L438 106H358"/>
+        <path d="M466 -2h42M487 0v106M466 104h42"/>
+        <path d="M534 0h78c35 0 57 23 57 53s-22 53-57 53h-22v50"/>
+      </g>
+
+      <g fill="#f4fcff">
+        <circle cx="151" cy="-8" r="8"/>
+        <circle cx="487" cy="-8" r="8"/>
+        <circle cx="0" cy="10" r="6"/>
+        <circle cx="8" cy="106" r="6"/>
+        <circle cx="352" cy="10" r="6"/>
+        <circle cx="360" cy="106" r="6"/>
+        <circle cx="520" cy="64" r="8"/>
+        <circle cx="577" cy="64" r="8"/>
+      </g>
+
+      <g stroke="#8ff0c4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M202 0h82"/>
+        <path d="M437 106h44"/>
+      </g>
+
+      <path d="M-2 124h622" stroke="#6be4bc" stroke-width="12" stroke-linecap="round" opacity="0.7"/>
+    </g>
+  </g>
+</svg>

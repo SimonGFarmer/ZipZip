@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title>ZipZip</title>
+  <desc>Refined ZipZip logo lockup with a disciplined technical two-Z mark and compact wordmark.</desc>
+
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <g stroke="#92a09a" stroke-width="1.2" opacity="0.25">
+      <path d="M180 48 H720" />
+      <path d="M450 48 V152" />
+    </g>
+
+    <g stroke="#a8b1a9" stroke-width="17.5" opacity="0.22">
+      <path d="M220 52 L360 52 L270 152 L410 152" />
+      <path d="M680 52 L540 52 L630 152 L490 152" />
+    </g>
+
+    <g stroke="#eef3ef" stroke-width="8.6" opacity="0.96">
+      <path d="M220 52 L360 52 L270 152 L410 152" />
+      <path d="M680 52 L540 52 L630 152 L490 152" />
+    </g>
+
+    <g stroke="#88918b" stroke-width="2.35" opacity="0.72">
+      <path d="M214 44 L226 44" />
+      <path d="M354 44 L366 44" />
+      <path d="M264 160 L276 160" />
+      <path d="M404 160 L416 160" />
+      <path d="M674 44 L686 44" />
+      <path d="M534 44 L546 44" />
+      <path d="M614 160 L626 160" />
+      <path d="M474 160 L486 160" />
+    </g>
+
+    <g fill="#d6ddd7" opacity="0.88">
+      <circle cx="220" cy="52" r="2.3" />
+      <circle cx="360" cy="52" r="2.3" />
+      <circle cx="270" cy="152" r="2.3" />
+      <circle cx="410" cy="152" r="2.3" />
+      <circle cx="680" cy="52" r="2.3" />
+      <circle cx="540" cy="52" r="2.3" />
+      <circle cx="630" cy="152" r="2.3" />
+      <circle cx="490" cy="152" r="2.3" />
+    </g>
+  </g>
+
+  <text
+    x="450"
+    y="198"
+    text-anchor="middle"
+    fill="#eef3ef"
+    font-family="'JetBrains Mono','SFMono-Regular','Consolas','Liberation Mono','Menlo',monospace"
+    font-size="54"
+    font-weight="600"
+    letter-spacing="1.1"
+  >ZipZip</text>
+</svg>

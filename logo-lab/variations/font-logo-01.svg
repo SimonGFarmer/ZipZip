@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 260" role="img" aria-labelledby="zipzip-title zipzip-description">
+  <title id="zipzip-title">ZipZip</title>
+  <desc id="zipzip-description">Modular motion symbol and wordmark for ZipZip.</desc>
+  <style>
+    .trace {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .trace-main {
+      stroke: #edf4ff;
+      stroke-width: 16;
+    }
+    .trace-accent {
+      stroke: #6df4c9;
+      stroke-width: 12;
+      fill: none;
+    }
+    .dot {
+      fill: #edf4ff;
+    }
+    .dot-accent {
+      fill: #6df4c9;
+    }
+    .word {
+      fill: #edf4ff;
+      font-family: "Avenir Next", "Avenir", "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 134px;
+      font-weight: 700;
+      letter-spacing: -0.07em;
+      dominant-baseline: middle;
+    }
+  </style>
+  <g transform="translate(60 95)">
+    <path class="trace trace-main" d="M0 70 C62 2 132 2 190 70 C248 138 318 138 380 70 C442 2 512 2 570 70" />
+    <path class="trace trace-main" d="M0 70 C62 138 132 138 190 70 C248 2 318 2 380 70 C442 138 512 138 570 70" />
+    <path class="trace trace-accent" d="M0 70 C95 24 146 24 190 70" />
+    <path class="trace trace-accent" d="M190 70 C248 116 298 116 350 70" />
+    <path class="trace trace-accent" d="M350 70 C398 24 448 24 500 70" />
+    <path class="trace trace-accent" d="M500 70 C548 116 598 116 646 70" />
+    <circle class="dot-accent" cx="0" cy="70" r="11" />
+    <circle class="dot" cx="190" cy="70" r="8" />
+    <circle class="dot" cx="380" cy="70" r="8" />
+    <circle class="dot" cx="570" cy="70" r="8" />
+    <circle class="dot-accent" cx="285" cy="70" r="11" />
+    <path class="trace trace-accent" d="M570 70 L618 70" />
+    <path class="trace-accent" d="M618 70 L638 58 L638 82 Z" />
+  </g>
+  <text class="word" x="650" y="141">ZipZip</text>
+</svg>

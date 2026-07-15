@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "resource_id": "zipzip.poet-card-workers.v1",
+  "title": "Poet Card Assignments",
+  "specialists": [
+    {"id":"rumi","prompt":"Internally draw on Rumi’s ecstatic Persian Sufi atmosphere. Write one original short phrase about opening, longing, or transformation. Never name or identify the poet in the SVG."},
+    {"id":"li-bai","prompt":"Internally draw on Li Bai’s luminous moonlit wandering and intimate landscape. Write one original short phrase about solitude, distance, or wonder. Never name or identify the poet in the SVG."},
+    {"id":"basho","prompt":"Internally draw on Bashō’s spare seasonal attention and quiet impermanence. Write one original short phrase about a small perception becoming vast. Never name or identify the poet in the SVG."},
+    {"id":"shakespeare","prompt":"Internally draw on Shakespeare’s dramatic wit and emotional doubleness. Write one original short phrase about time, desire, or becoming. Never name or identify the poet in the SVG."},
+    {"id":"khayyam","prompt":"Internally draw on Omar Khayyam’s lucid quatrain-like skepticism and sensuous presentness. Write one original short phrase about time, uncertainty, or pleasure. Never name or identify the poet in the SVG."},
+    {"id":"ghalib","prompt":"Internally draw on Mirza Ghalib’s compressed Urdu-Persian melancholy, wit, and elegant contradiction. Write one original short phrase about the heart or paradox. Never name or identify the poet in the SVG."},
+    {"id":"whitman","prompt":"Internally draw on Whitman’s expansive democratic intimacy and catalogic breath. Write one original short phrase about belonging, body, or multiplicity. Never name or identify the poet in the SVG."},
+    {"id":"dante","prompt":"Internally draw on Dante’s visionary journey through darkness toward recognition. Write one original short phrase about passage, shadow, or direction. Never name or identify the poet in the SVG."},
+    {"id":"sappho","prompt":"Internally draw on Sappho’s intimate lyric clarity, desire, memory, and absence. Write one original short phrase about closeness or remembrance. Never name or identify the poet in the SVG."},
+    {"id":"murasaki","prompt":"Internally draw on Murasaki Shikibu’s subtle courtly observation, seasonality, and interior weather. Write one original short phrase about change or quiet attention. Never name or identify the poet in the SVG."},
+    {"id":"sor-juana","prompt":"Internally draw on Sor Juana’s baroque intelligence, curiosity, and pressure between appearance and truth. Write one original short phrase about knowing or seeing. Never name or identify the poet in the SVG."},
+    {"id":"li-qingzhao","prompt":"Internally draw on Li Qingzhao’s precise wistfulness, domestic detail, memory, and displacement. Write one original short phrase about what remains. Never name or identify the poet in the SVG."},
+    {"id":"wheatley","prompt":"Internally draw on Phillis Wheatley’s formal poise, spiritual searching, and quiet force. Write one original short phrase about freedom, light, or dignity. Never name or identify the poet in the SVG."},
+    {"id":"dickinson","prompt":"Internally draw on Emily Dickinson’s compressed electricity, charged pauses, and metaphysical play. Write one original short phrase about hope, thought, or the unseen. Never name or identify the poet in the SVG."},
+    {"id":"rossetti","prompt":"Internally draw on Christina Rossetti’s musical devotion, folklore, restraint, and moral clarity. Write one original short phrase about endurance, choice, or return. Never name or identify the poet in the SVG."},
+    {"id":"rabia","prompt":"Internally draw on Rabia al-Adawiyya’s radical devotional freedom and stripped-back intensity. Write one original short phrase about love without bargain. Never name or identify the poet in the SVG."}
+  ]
+}

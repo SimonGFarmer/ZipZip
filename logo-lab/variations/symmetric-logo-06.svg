@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 300" role="img" aria-labelledby="title">
+  <title>ZipZip</title>
+  <defs>
+    <linearGradient id="shellFill" x1="120" y1="150" x2="560" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#efe7dc"/>
+      <stop offset="100%" stop-color="#c9a67d"/>
+    </linearGradient>
+    <linearGradient id="shellRim" x1="140" y1="150" x2="540" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8f3ed"/>
+      <stop offset="100%" stop-color="#e3cfb8"/>
+    </linearGradient>
+    <linearGradient id="trace" x1="140" y1="150" x2="540" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff6eb"/>
+      <stop offset="50%" stop-color="#ffdebc"/>
+      <stop offset="100%" stop-color="#f6d1a4"/>
+    </linearGradient>
+    <linearGradient id="zipWord" x1="440" y1="120" x2="960" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff9f2"/>
+      <stop offset="100%" stop-color="#f3e2cc"/>
+    </linearGradient>
+  </defs>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g>
+      <path
+        d="M120 82 C238 30 362 30 480 82 L502 95 C530 116 530 184 502 205 L480 218 C362 268 238 268 120 218 L100 205 C73 186 73 114 100 96 Z"
+        fill="url(#shellFill)"
+        stroke="url(#shellRim)"
+        stroke-width="3"
+      />
+      <path
+        d="M140 98 C247 59 353 59 461 98 L478 110 C506 132 506 168 478 190 L461 202 C353 241 247 241 140 202 L121 190 C97 173 97 127 121 110 Z"
+        fill="#201813"
+        fill-opacity="0.18"
+        stroke="url(#shellRim)"
+        stroke-width="2"
+      />
+      <path
+        d="M140 150 C190 107 250 194 312 150 C372 106 432 194 492 150"
+        stroke="url(#trace)"
+        stroke-width="7"
+        fill="none"
+      />
+      <path
+        d="M140 150 C190 193 250 106 312 150 C372 193 432 106 492 150"
+        stroke="url(#trace)"
+        stroke-width="5"
+        fill="none"
+      />
+      <path
+        d="M150 150 C170 96 195 204 216 150"
+        stroke="#ffe4c3"
+        stroke-width="4"
+        stroke-dasharray="0 1"
+      />
+      <path
+        d="M186 150 C206 100 236 200 258 150 C280 100 311 200 332 150"
+        stroke="#ffead6"
+        stroke-width="3"
+        stroke-opacity="0.68"
+      />
+      <circle cx="210" cy="93" r="6" fill="#ffe8cb" fill-opacity="0.86" />
+      <circle cx="324" cy="93" r="4" fill="#f3d2ab" fill-opacity="0.8" />
+      <circle cx="220" cy="207" r="5" fill="#dbb789" fill-opacity="0.7" />
+      <circle cx="336" cy="207" r="3.5" fill="#f7e1ca" fill-opacity="0.75" />
+      <g transform="translate(0 6)">
+        <path d="M167 77 C176 62 194 63 203 76" stroke="#ffefdf" stroke-width="2" opacity="0.46" />
+        <path d="M292 224 C300 238 319 237 329 223" stroke="#f4dcc0" stroke-width="2" opacity="0.4" />
+      </g>
+    </g>
+
+    <g transform="translate(1400 0) scale(-1 1)">
+      <path
+        d="M120 82 C238 30 362 30 480 82 L502 95 C530 116 530 184 502 205 L480 218 C362 268 238 268 120 218 L100 205 C73 186 73 114 100 96 Z"
+        fill="url(#shellFill)"
+        stroke="url(#shellRim)"
+        stroke-width="3"
+      />
+      <path
+        d="M140 98 C247 59 353 59 461 98 L478 110 C506 132 506 168 478 190 L461 202 C353 241 247 241 140 202 L121 190 C97 173 97 127 121 110 Z"
+        fill="#201813"
+        fill-opacity="0.12"
+        stroke="url(#shellRim)"
+        stroke-width="2"
+      />
+      <path
+        d="M140 150 C190 107 250 194 312 150 C372 106 432 194 492 150"
+        stroke="url(#trace)"
+        stroke-width="7"
+        fill="none"
+      />
+      <path
+        d="M140 150 C190 193 250 106 312 150 C372 193 432 106 492 150"
+        stroke="url(#trace)"
+        stroke-width="5"
+        fill="none"
+      />
+      <path
+        d="M150 150 C170 96 195 204 216 150"
+        stroke="#f3d8bd"
+        stroke-width="4"
+        stroke-dasharray="0 1"
+      />
+      <path
+        d="M186 150 C206 100 236 200 258 150 C280 100 311 200 332 150"
+        stroke="#ffc58e"
+        stroke-width="3"
+        stroke-opacity="0.45"
+      />
+      <circle cx="210" cy="93" r="6" fill="#ffd7ad" fill-opacity="0.86" />
+      <circle cx="324" cy="93" r="4" fill="#f7dec0" fill-opacity="0.88" />
+      <circle cx="220" cy="207" r="5" fill="#e2bb87" fill-opacity="0.72" />
+      <circle cx="336" cy="207" r="3.5" fill="#f7e2cc" fill-opacity="0.72" />
+      <g transform="translate(0 6)">
+        <path d="M167 77 C176 62 194 63 203 76" stroke="#f1d5b2" stroke-width="2" opacity="0.5" />
+        <path d="M292 224 C300 238 319 237 329 223" stroke="#f6d8b8" stroke-width="2" opacity="0.43" />
+      </g>
+    </g>
+  </g>
+
+  <text
+    x="50%"
+    y="150"
+    text-anchor="middle"
+    dominant-baseline="middle"
+    fill="url(#zipWord)"
+    stroke="#2f2219"
+    stroke-opacity="0.24"
+    stroke-width="1.3"
+    font-family="Cormorant Garamond, 'Times New Roman', Georgia, serif"
+    font-size="140"
+    font-weight="500"
+    letter-spacing="-4"
+  >ZipZip</text>
+</svg>

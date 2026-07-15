@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" role="img" aria-labelledby="title desc">
+  <title id="title">ZipZip</title>
+  <desc id="desc">Refined two-Z technical mark lockup with integrated ZipZip wordmark.</desc>
+
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <g stroke="#6f7772" stroke-width="20" opacity="0.38">
+      <path d="M180 52 L360 52 L255 206 L435 206" />
+      <path d="M720 52 L540 52 L645 206 L465 206" />
+    </g>
+
+    <g stroke="#aeb7af" stroke-width="8" opacity="0.82">
+      <path d="M180 52 L360 52 L255 206 L435 206" />
+      <path d="M720 52 L540 52 L645 206 L465 206" />
+    </g>
+
+    <g stroke="#eff4ef" stroke-width="4.2" opacity="0.98">
+      <path d="M180 52 L360 52 L255 206 L435 206" />
+      <path d="M720 52 L540 52 L645 206 L465 206" />
+    </g>
+
+    <g fill="#dce4dc" opacity="0.95">
+      <circle cx="180" cy="52" r="2.3" />
+      <circle cx="360" cy="52" r="2.3" />
+      <circle cx="255" cy="206" r="2.3" />
+      <circle cx="435" cy="206" r="2.3" />
+      <circle cx="720" cy="52" r="2.3" />
+      <circle cx="540" cy="52" r="2.3" />
+      <circle cx="645" cy="206" r="2.3" />
+      <circle cx="465" cy="206" r="2.3" />
+    </g>
+  </g>
+
+  <text x="450" y="246"
+        text-anchor="middle"
+        dominant-baseline="alphabetic"
+        font-family="Impact, 'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Arial, sans-serif"
+        font-size="80"
+        font-weight="700"
+        letter-spacing="-0.06em"
+        fill="#f3f7f3">
+    ZipZip
+  </text>
+</svg>

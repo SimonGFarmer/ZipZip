@@ -1,0 +1,70 @@
+{
+  "title": "One form, many outcomes",
+  "concept": "A restrained systems-oriented promo that shows one static target object splitting into a disciplined field of candidate outputs, then closing on one selected result as a confident creative choice.",
+  "duration_seconds": 36,
+  "format": "16:9",
+  "tone": [
+    "disciplined",
+    "minimal",
+    "energetic"
+  ],
+  "slides": [
+    {
+      "time": "0:00-0:05",
+      "beat": "Anchor object",
+      "visual": "A single 3D card element sits centered in a high-contrast, grid-aligned workspace. Everything else is muted to deep graphite and matte white.",
+      "onscreen": "One target.",
+      "motion": "Static hold then a precise slow push-in to establish scale and calm tension.",
+      "audio": "A short, low-frequency thud then silence."
+    },
+    {
+      "time": "0:05-0:10",
+      "beat": "Intent declared",
+      "visual": "A command line and a compact UI prompt appear as matching geometric blocks beneath the object, aligned to a Swiss grid.",
+      "onscreen": "Make this into 8 production-ready variants.",
+      "motion": "Type-in motion is surgical and rhythmic, with each keystroke snapping to a hidden grid beat.",
+      "audio": "Click-like pulses in a steady 4-beat pattern."
+    },
+    {
+      "time": "0:10-0:16",
+      "beat": "Structured divergence",
+      "visual": "The object fractures into an 8-cell matrix; each cell shows a different style direction (architecture, atlas, scientific chart, bold poster, etc.) while sharing shared proportions and alignment.",
+      "onscreen": "8 versions. Same system, different language.",
+      "motion": "Cells expand into place in measured radial waves and remain perfectly aligned to the underlying structure.",
+      "audio": "Layered percussive ticks widen into a light polyrhythm."
+    },
+    {
+      "time": "0:16-0:22",
+      "beat": "Quality reveal",
+      "visual": "A narrow validation bar scans each row; flawed candidates lose saturation and dim while valid ones sharpen in brightness.",
+      "onscreen": "Filter by execution quality.",
+      "motion": "A thin line sweeps across rows; cells flicker from grayscale to color as they are marked pass/fail.",
+      "audio": "Soft sweep tones with brief, crisp accents for accepted outputs."
+    },
+    {
+      "time": "0:22-0:29",
+      "beat": "Ready-to-inspect shortlist",
+      "visual": "Three viable results align into a top row of large previews while others compress into a calm archive strip at the bottom.",
+      "onscreen": "Three candidates. One choice away.",
+      "motion": "Two candidates glide into frame, one slides out, then the shortlist settles into equal spacing.",
+      "audio": "Rhythm simplifies into a focused pulse and a subtle rising tone."
+    },
+    {
+      "time": "0:29-0:33",
+      "beat": "Selection by system",
+      "visual": "A reviewer cursor points to the best option, then expands it to full frame with surrounding geometry disappearing to negative space.",
+      "onscreen": "Select. Adapt. Move.",
+      "motion": "Smooth single-axis scale-up to center and the matrix collapses into the chosen output's field grid.",
+      "audio": "A single confident hit with a short high-end bloom."
+    },
+    {
+      "time": "0:33-0:36",
+      "beat": "Closure",
+      "visual": "End card: the chosen result over ZipZip identity marks, restrained palette with one accent stripe.",
+      "onscreen": "ZipZip. One input. Many intentional futures.",
+      "motion": "Gentle hold, then a crisp frame-line fade that locks the brand mark in place.",
+      "audio": "One final tone and soft tail decay."
+    }
+  ],
+  "closing_line": "One target. Many intentional futures."
+}

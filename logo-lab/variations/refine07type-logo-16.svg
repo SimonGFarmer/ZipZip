@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" role="img" aria-labelledby="title">
+  <title id="title">ZipZip</title>
+
+  <defs>
+    <style>
+      text {
+        font-family: "Avenir Next", "Segoe UI", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+      }
+    </style>
+  </defs>
+
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <g stroke="#98a09b" stroke-width="18" opacity="0.86">
+      <path d="M210 56 L370 56 L270 144 L430 144" />
+      <path d="M690 56 L530 56 L630 144 L470 144" />
+    </g>
+
+    <g stroke="#ecf2ed" stroke-width="7.2" opacity="0.97">
+      <path d="M210 56 L370 56 L270 144 L430 144" />
+      <path d="M690 56 L530 56 L630 144 L470 144" />
+    </g>
+
+    <g stroke="#7f8984" stroke-width="2.4" opacity="0.58">
+      <path d="M202 56 L214 56" />
+      <path d="M368 56 L380 56" />
+      <path d="M262 144 L274 144" />
+      <path d="M430 144 L442 144" />
+      <path d="M698 56 L686 56" />
+      <path d="M532 56 L544 56" />
+      <path d="M638 144 L626 144" />
+      <path d="M478 144 L466 144" />
+    </g>
+
+    <g fill="#cfd7d1" opacity="0.72">
+      <circle cx="210" cy="56" r="2.3" />
+      <circle cx="370" cy="56" r="2.3" />
+      <circle cx="270" cy="144" r="2.3" />
+      <circle cx="430" cy="144" r="2.3" />
+      <circle cx="690" cy="56" r="2.3" />
+      <circle cx="530" cy="56" r="2.3" />
+      <circle cx="630" cy="144" r="2.3" />
+      <circle cx="470" cy="144" r="2.3" />
+    </g>
+  </g>
+
+  <text x="450" y="221" text-anchor="middle" dominant-baseline="middle" fill="#eef4ef" font-size="74" font-weight="540" letter-spacing="0.03em">
+    ZipZip
+  </text>
+</svg>

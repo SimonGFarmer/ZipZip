@@ -1,0 +1,10 @@
+# Dependencies and platform files
+node_modules/
+.DS_Store
+*.log
+
+# Generated evaluation and ZipZip run state. Curated showcase runs under
+# judge-demo/runs/ are intentionally tracked.
+artifacts/
+.zipzip/
+/runs/

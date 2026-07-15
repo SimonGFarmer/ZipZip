@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" role="img" aria-labelledby="title description">
+  <title id="title">ZipZip</title>
+  <desc id="description">Two centered vector Z forms in a precise technical arrangement.</desc>
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M250 82H478L278 218H506" stroke="#caffea" stroke-width="22" />
+    <path d="M494 82H722L522 218H750" stroke="#5cb8ff" stroke-width="22" />
+    <path d="M222 60H778M222 240H778" stroke="#6f8580" stroke-width="2" opacity="0.45" />
+    <circle cx="250" cy="82" r="7" fill="#caffea" stroke="none" />
+    <circle cx="750" cy="218" r="7" fill="#5cb8ff" stroke="none" />
+  </g>
+</svg>

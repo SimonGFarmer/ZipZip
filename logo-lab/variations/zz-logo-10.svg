@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 350" role="img" aria-labelledby="title">
+  <title>ZipZip</title>
+  <defs>
+    <style>
+      <![CDATA[
+        .z-main { fill: #f4f2ec; }
+        .z-accent { fill: #d6dbd2; }
+        .guide { fill: #ffffff; opacity: 0.13; }
+      ]]>
+    </style>
+  </defs>
+
+  <g transform="translate(120 60)">
+    <g transform="translate(220 0)">
+      <path class="z-main" d="M0 12h560v14H0z" />
+      <path class="z-main" d="M0 154h560v14H0z" />
+      <path class="z-main" d="M560 12L460 180h22L582 12z" />
+    </g>
+
+    <g transform="translate(680 0)">
+      <path class="z-accent" d="M0 12h560v12H0z" />
+      <path class="z-accent" d="M0 154h560v12H0z" />
+      <path class="z-accent" d="M0 12L100 180h22L22 12z" />
+    </g>
+
+    <path class="guide" d="M0 96H560v4H0z" />
+    <path class="guide" d="M680 96H1240v4H680z" />
+    <path class="guide" d="M560 0v214H556V0z" />
+
+    <g fill="none" stroke="#f4f2ec" stroke-width="4" stroke-linecap="square" opacity="0.28">
+      <path d="M540 214L560 214L560 196L540 196M540 14L560 14L560 32L540 32" />
+      <path d="M680 214L700 214L700 196L680 196M680 14L700 14L700 32L680 32" />
+      <path d="M560 180L680 180" />
+      <path d="M560 36L680 36" />
+    </g>
+  </g>
+</svg>

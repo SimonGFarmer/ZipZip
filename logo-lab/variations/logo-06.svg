@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="title">
+  <title id="title">ZipZip</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#d4c3ab" stroke-opacity="0.34" stroke-width="20">
+      <path d="M110 145 C165 35 245 35 300 145 C355 255 435 255 490 145 C545 35 625 35 680 145" />
+      <path d="M120 175 C160 255 240 255 280 175 C320 95 400 95 440 175 C480 255 560 255 600 175" />
+    </g>
+    <g stroke="#f2eadf" stroke-width="14">
+      <path d="M130 145 C185 55 235 55 290 145 C345 235 395 235 450 145 C505 55 575 55 630 145" />
+      <path d="M300 145 L300 175 M490 145 L490 175" />
+      <circle cx="300" cy="145" r="5" fill="#f2eadf" />
+      <circle cx="300" cy="175" r="3.8" fill="#f2eadf" />
+      <circle cx="490" cy="145" r="5" fill="#f2eadf" />
+      <circle cx="490" cy="175" r="3.8" fill="#f2eadf" />
+      <path d="M130 155 C200 110 230 130 270 175" />
+      <path d="M430 145 C495 210 525 220 590 165" />
+    </g>
+  </g>
+
+  <g transform="translate(700 0)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#f2eadf" stroke-width="14">
+    <path d="M0 84 C6 74 20 84 24 84 L108 84 L3 216 L117 216" />
+    <path d="M134 84 L146 84 M140 84 L140 216 M134 216 L146 216" />
+    <path d="M162 84 L162 216 M162 84 C220 84 224 146 162 146 C214 146 220 212 162 212" />
+    <path d="M250 84 C258 74 270 84 276 84 L359 84 L255 216 L369 216" />
+    <path d="M386 84 L398 84 M392 84 L392 216 M386 216 L398 216" />
+    <path d="M410 84 L410 216 M410 84 C468 84 472 146 410 146 C462 146 468 212 410 212" />
+  </g>
+</svg>

@@ -1,0 +1,58 @@
+{
+  "title": "One frame, six directions",
+  "concept": "A high-contrast, kinetic short where one rough target snaps into six distinct creative tracks, then compresses into a single polished choice ready to share.",
+  "duration_seconds": 34,
+  "format": "16:9",
+  "tone": ["kinetic", "high-contrast", "precise", "restrained"],
+  "slides": [
+    {
+      "time": "0:00-0:05",
+      "beat": "Single spark",
+      "visual": "A dark studio frame with one incomplete design file on screen, lit by a cold blue edge light and a red deadline line across the bottom edge.",
+      "onscreen": "One idea. Not finished.",
+      "motion": "Slow push-in, then a hard frame drop to lock attention on the target area.",
+      "audio": "Single sub-bass pulse with a tiny metallic click."
+    },
+    {
+      "time": "0:05-0:10",
+      "beat": "The trigger",
+      "visual": "A hand enters, types `/zipzip make 6 variations`, and a streak of white code light travels from the command into the target.",
+      "onscreen": "Tell ZipZip what you want.",
+      "motion": "Text and cursor whip in with one sharp acceleration, then pause at full stop.",
+      "audio": "Short rising riser, like a launch cue."
+    },
+    {
+      "time": "0:10-0:20",
+      "beat": "Divergence burst",
+      "visual": "The target fractures into six tiles: a motion poster, a street-photo style frame, a race-inspired scoreboard look, a nightclub glow treatment, a minimal UI overlay style, and a stunt-graphics storyboard style.",
+      "onscreen": "6 directions. One source.",
+      "motion": "Tiles fan out in two rhythmic bursts from center, then pulse once in place with directional micro-jumps.",
+      "audio": "Layered percussive hits matching each burst, tight and dry."
+    },
+    {
+      "time": "0:20-0:26",
+      "beat": "Filter by viability",
+      "visual": "Three weak attempts blur and drop away. Three strong outputs sharpen and climb into a bright column.",
+      "onscreen": "Working ideas rise.",
+      "motion": "A clean horizontal sweep sorts good against broken like a gate in a race start.",
+      "audio": "Low drum thud, then a sharper snare accent at each promotion."
+    },
+    {
+      "time": "0:26-0:31",
+      "beat": "Choose and feel it",
+      "visual": "The top result scales up while the others dissolve into thin white outlines, creating negative space around the winner.",
+      "onscreen": "Inspect. Compare. Pick the right one.",
+      "motion": "Confident, eased zoom toward final frame, with a brief stillness window.",
+      "audio": "A held synth note over a soft tape-like hiss."
+    },
+    {
+      "time": "0:31-0:34",
+      "beat": "Seal the moment",
+      "visual": "ZipZip logo and one clean export card appear; a small row shows variations still available for review.",
+      "onscreen": "ZipZip — many possibilities, one deliberate hit.",
+      "motion": "Single hard cut to full-frame, then a clean hold for brand and call-to-action.",
+      "audio": "Single two-note hit and brief decay into silence."
+    }
+  ],
+  "closing_line": "One frame. Six directions. One winner."
+}

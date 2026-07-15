@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Orbit Account Card</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: clamp(14px, 4vw, 26px);
+        background:
+          radial-gradient(circle at 12% 20%, #1a456c22 0 16%, transparent 17%),
+          radial-gradient(circle at 86% 12%, #7c55bf25 0 24%, transparent 25%),
+          radial-gradient(circle at 72% 88%, #22e0cd2c 0 20%, transparent 21%),
+          linear-gradient(160deg, #040c18 0%, #0b192e 45%, #080f1f 100%);
+        color: #f2f8ff;
+      }
+
+      .card {
+        width: min(100%, 450px);
+        overflow: hidden;
+        border-radius: 26px;
+        border: 1px solid #243b59;
+        background:
+          linear-gradient(168deg, rgba(19, 39, 63, 0.86), rgba(14, 22, 35, 0.95) 52%, rgba(35, 22, 49, 0.86));
+        box-shadow: 0 30px 75px #030711a6;
+        position: relative;
+        isolation: isolate;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: -35% -24% auto;
+        height: 240px;
+        background:
+          repeating-linear-gradient(0deg,
+            #ffffff08 0 1px,
+            transparent 1px 6px),
+          repeating-linear-gradient(90deg,
+            #ffffff06 0 1px,
+            transparent 1px 9px);
+        opacity: 0.7;
+        transform: translateY(-35px) rotate(7deg);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .visual {
+        position: relative;
+        height: 158px;
+        overflow: hidden;
+        z-index: 1;
+        background:
+          radial-gradient(circle at 80% 28%, #ffd18c 0 4%, transparent 5%),
+          radial-gradient(circle at 28% 62%, #5de8d9 0 5%, transparent 6%),
+          linear-gradient(118deg, #2a4b7a 0%, #0e2140 42%, #41255a 100%);
+      }
+
+      .visual::before,
+      .visual::after {
+        content: "";
+        position: absolute;
+        border: 1px solid transparent;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .visual::before {
+        background:
+          conic-gradient(
+            from 0deg,
+            #8ce9dc55,
+            #8ce9dc00 30%,
+            #fbcf8f55 48%,
+            #fbcf8f00 60%,
+            #8ce9dc55
+          );
+        mix-blend-mode: screen;
+        transform: rotate(20deg) scale(1.25);
+        mask: radial-gradient(circle at 50% 50%, transparent 0 18%, #000 35% 100%);
+      }
+
+      .visual::after {
+        border-radius: 58% 42% 54% 46%;
+        border: 1px dashed #b0ecf744;
+        inset: -22px -12px auto 86px;
+        height: 95px;
+        transform: rotate(-18deg);
+        opacity: 0.45;
+      }
+
+      .scanline {
+        position: absolute;
+        inset: 0;
+        background:
+          repeating-linear-gradient(
+            to right,
+            #ffffff14 0 1px,
+            transparent 1px 8px
+          );
+        mix-blend-mode: overlay;
+        opacity: 0.4;
+        animation: drift 8s linear infinite;
+      }
+
+      @keyframes drift {
+        from { transform: translateX(0); }
+        to { transform: translateX(-84px); }
+      }
+
+      .content {
+        position: relative;
+        z-index: 1;
+        padding: 24px;
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        color: #8be5dc;
+        font-size: 11px;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+        font-weight: 760;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(28px, 6.8vw, 40px);
+        line-height: 1.04;
+        letter-spacing: -0.035em;
+      }
+
+      .summary {
+        margin: 12px 0 22px;
+        color: #bfd0e3;
+        line-height: 1.54;
+      }
+
+      dl {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin: 0 0 22px;
+      }
+
+      dl div {
+        border: 1px solid #304b68;
+        border-radius: 14px;
+        padding: 13px;
+        background: #07122577;
+        backdrop-filter: blur(5px);
+      }
+
+      dt {
+        margin: 0;
+        color: #9cb0c8;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: .08em;
+      }
+
+      dd {
+        margin: 6px 0 0;
+        font-size: 17px;
+        font-weight: 750;
+      }
+
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+      }
+
+      button {
+        min-height: 46px;
+        border-radius: 12px;
+        border: 1px solid #5bded0;
+        padding: 0 18px;
+        color: #072329;
+        background: linear-gradient(180deg, #a4fff4, #73efe2);
+        font: inherit;
+        font-weight: 760;
+        letter-spacing: .01em;
+        cursor: pointer;
+        transition: transform .16s ease, filter .16s ease, box-shadow .16s ease, border-color .16s ease, background .16s ease;
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+        border-color: #a8fff4;
+        box-shadow: 0 10px 26px #4cd8cc2d;
+      }
+
+      button:active {
+        transform: translateY(2px) scale(0.99);
+        filter: saturate(95%);
+        box-shadow: none;
+        background: linear-gradient(180deg, #64dfd2, #4bc9bf);
+      }
+
+      button:focus-visible {
+        outline: 3px solid #ffd89a;
+        outline-offset: 3px;
+      }
+
+      button.secondary {
+        color: #d4e4f2;
+        border-color: #415d7a;
+        background: linear-gradient(180deg, #19324f, #132640);
+      }
+
+      button.secondary:hover {
+        background: linear-gradient(180deg, #244a72, #17324f);
+      }
+
+      button.secondary:active {
+        background: linear-gradient(180deg, #183b5f, #132c4c);
+      }
+
+      button:disabled,
+      button[disabled] {
+        cursor: not-allowed;
+        color: #8ea0b4;
+        border-color: #2d4158;
+        background: #131f31;
+        box-shadow: none;
+        transform: none;
+        filter: none;
+      }
+
+      @media (max-width: 420px) {
+        .actions {
+          grid-template-columns: 1fr;
+        }
+
+        .actions button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <article class="card" aria-labelledby="account-title">
+      <div class="visual" aria-hidden="true">
+        <div class="scanline" aria-hidden="true"></div>
+      </div>
+      <div class="content">
+        <p class="eyebrow">Orbit workspace · Pro</p>
+        <h1 id="account-title">Maya Chen</h1>
+        <p class="summary">Your creative workspace is ready for another build. Projects and collaborator access renew on August 1.</p>
+        <dl>
+          <div><dt>Projects</dt><dd>12 active</dd></div>
+          <div><dt>Storage</dt><dd>68% used</dd></div>
+        </dl>
+        <div class="actions">
+          <button type="button">Open workspace</button>
+          <button class="secondary" type="button" disabled aria-disabled="true">Invite</button>
+        </div>
+      </div>
+    </article>
+  </body>
+</html>

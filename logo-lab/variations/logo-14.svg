@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 360" role="img" aria-labelledby="title">
+  <title>ZipZip</title>
+  <defs>
+    <linearGradient id="trace-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f7fcff" />
+      <stop offset="50%" stop-color="#ccfbff" />
+      <stop offset="100%" stop-color="#7de9db" />
+    </linearGradient>
+  </defs>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path
+      d="M120 180 C190 40 310 40 380 180 S560 320 620 180 S820 40 880 180"
+      stroke="url(#trace-gradient)"
+      stroke-width="60"
+    />
+    <path
+      d="M170 180 C235 100 325 100 390 180 C455 260 545 260 610 180 C675 100 755 100 810 180"
+      stroke="#d8fbff"
+      stroke-width="24"
+      opacity="0.85"
+    />
+    <circle cx="380" cy="180" r="12" fill="#7de9db" />
+    <circle cx="810" cy="180" r="12" fill="#7de9db" />
+  </g>
+
+  <g transform="translate(0 10)" fill="none" stroke="#f7f9fb" stroke-linecap="round" stroke-linejoin="round" stroke-width="34">
+    <path d="M760 110 L860 110 L770 230 L870 230" />
+    <path d="M905 100 V230 M895 100 H915 M895 230 H915" />
+    <path d="M945 100 V230 M945 100 H1035 C1095 100 1095 230 1035 230 H945" />
+    <path d="M1125 110 L1225 110 L1135 230 L1235 230" />
+    <path d="M1270 100 V230 M1260 100 H1280 M1260 230 H1280" />
+    <path d="M1315 100 V230 M1315 100 H1405 C1465 100 1465 230 1405 230 H1315" />
+  </g>
+</svg>

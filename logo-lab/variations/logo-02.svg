@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 420" role="img">
+  <title>ZipZip</title>
+  <defs>
+    <linearGradient id="signalA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3ff7ff" />
+      <stop offset="52%" stop-color="#a64eff" />
+      <stop offset="100%" stop-color="#ffffff" />
+    </linearGradient>
+    <linearGradient id="signalB" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff7bc8" />
+      <stop offset="60%" stop-color="#56f2ff" />
+      <stop offset="100%" stop-color="#9dff8a" />
+    </linearGradient>
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path
+      d="M110 318 C180 72 286 92 360 232 S556 382 710 258"
+      stroke="url(#signalA)"
+      stroke-width="30"
+      filter="url(#softGlow)"
+    />
+    <path
+      d="M92 238 C214 342 320 132 408 236 S592 392 706 278"
+      stroke="url(#signalB)"
+      stroke-width="22"
+      opacity="0.95"
+    />
+    <path
+      d="M118 168 C184 276 276 262 364 176 C452 92 553 98 700 236"
+      stroke="#f7fcff"
+      stroke-width="16"
+      opacity="0.95"
+    />
+    <path
+      d="M360 116 C418 176 468 176 512 128 C572 64 646 94 688 214"
+      stroke="#2de4ff"
+      stroke-width="12"
+      opacity="0.8"
+    />
+    <path
+      d="M286 332 C358 266 436 262 492 214 C548 166 594 172 662 238"
+      stroke="#ffd166"
+      stroke-width="9"
+      opacity="0.75"
+    />
+
+    <path
+      d="M250 252 L340 252"
+      stroke="#f7fcff"
+      stroke-width="11"
+      opacity="0.75"
+    />
+    <path
+      d="M420 300 L506 300"
+      stroke="#f7fcff"
+      stroke-width="11"
+      opacity="0.75"
+    />
+
+    <circle cx="300" cy="234" r="10" fill="#f7fcff" opacity="0.95" />
+    <circle cx="506" cy="300" r="10" fill="#9dff8a" opacity="0.9" />
+    <circle cx="688" cy="236" r="12" fill="#3ff7ff" opacity="0.85" />
+  </g>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(30 0)">
+    <g stroke="#aeb5c6" stroke-width="28" transform="translate(0 0)">
+      <path d="M520 110 H650 L520 310 H650" />
+      <path d="M700 110 H740 M720 110 V310 M700 310 H740" />
+      <path d="M780 110 V310 M780 110 H905 C980 110 980 210 905 210 C840 210 840 310 905 310" />
+      <path d="M940 110 H1070 L940 310 H1070" />
+      <path d="M1120 110 H1160 M1140 110 V310 M1120 310 H1160" />
+      <path d="M1200 110 V310 M1200 110 H1328 C1410 110 1410 210 1328 210 C1260 210 1260 310 1328 310" />
+    </g>
+    <g stroke="url(#signalA)" stroke-width="18" transform="translate(3 4)">
+      <path d="M520 110 H650 L520 310 H650" />
+      <path d="M700 110 H740 M720 110 V310 M700 310 H740" />
+      <path d="M780 110 V310 M780 110 H905 C980 110 980 210 905 210 C840 210 840 310 905 310" />
+      <path d="M940 110 H1070 L940 310 H1070" />
+      <path d="M1120 110 H1160 M1140 110 V310 M1120 310 H1160" />
+      <path d="M1200 110 V310 M1200 110 H1328 C1410 110 1410 210 1328 210 C1260 210 1260 310 1328 310" />
+    </g>
+  </g>
+</svg>

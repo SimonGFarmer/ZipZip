@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+  <title id="title">ZipZip</title>
+  <desc id="desc">Two-vector-Z technical acceleration symbol, engineered grid-mark identity.</desc>
+  <defs>
+    <clipPath id="frameClip">
+      <rect x="42" y="42" width="1116" height="216" rx="8" ry="8" />
+    </clipPath>
+  </defs>
+  <rect x="40" y="40" width="1120" height="220" fill="none" stroke="#2b3344" stroke-width="1.2" opacity="0.45" />
+  <g clip-path="url(#frameClip)" fill="none" stroke="#334055" stroke-width="1" opacity="0.55">
+    <line x1="80" y1="130" x2="1120" y2="130" />
+    <line x1="80" y1="170" x2="1120" y2="170" />
+    <line x1="120" y1="90" x2="1080" y2="90" />
+    <line x1="120" y1="210" x2="1080" y2="210" />
+    <circle cx="120" cy="90" r="2" fill="#3d485e" stroke="none" />
+    <circle cx="1080" cy="210" r="2" fill="#3d485e" stroke="none" />
+  </g>
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M180 85 L520 85 L335 175 L675 175" stroke="#f5f8ff" stroke-width="28" />
+    <path d="M525 125 L895 125 L735 240 L1145 240" stroke="#9ad2ff" stroke-width="28" />
+    <path d="M180 85 L180 85" stroke="#ffffff" stroke-width="6" />
+    <path d="M1145 240 L1145 240" stroke="#9fd7ff" stroke-width="6" />
+    <path d="M540 120 L540 120" stroke="#6fa6ff" stroke-width="4" />
+    <path d="M670 170 L670 170" stroke="#6fa6ff" stroke-width="4" />
+  </g>
+  <g fill="#2c3446" stroke="none" opacity="0.8">
+    <circle cx="180" cy="85" r="5" />
+    <circle cx="520" cy="85" r="5" />
+    <circle cx="335" cy="175" r="5" />
+    <circle cx="675" cy="175" r="5" />
+    <circle cx="525" cy="125" r="5" />
+    <circle cx="895" cy="125" r="5" />
+    <circle cx="735" cy="240" r="5" />
+    <circle cx="1145" cy="240" r="5" />
+  </g>
+  <g fill="none" stroke="#8a96a7" stroke-width="2" opacity="0.42" stroke-linecap="square">
+    <path d="M660 98 L660 206" />
+    <path d="M690 98 L690 206" />
+    <path d="M720 98 L720 206" />
+  </g>
+  <path d="M520 75 L680 255" stroke="#8f9bad" stroke-width="1.6" stroke-opacity="0.34" stroke-linecap="square" />
+  <circle cx="600" cy="165" r="3" fill="#f2f5ff" stroke="none" />
+</svg>

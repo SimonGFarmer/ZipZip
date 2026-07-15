@@ -1,0 +1,63 @@
+{
+  "title": "Single Source, Ordered Futures",
+  "concept": "A clean, modular interface-driven film: one concrete starting point is translated into a structured lattice of valid outputs, then quickly sorted and selected so the product feels fast, legible, and decision-ready.",
+  "duration_seconds": 34,
+  "format": "16:9",
+  "tone": [
+    "precise",
+    "confident",
+    "systematic",
+    "fast"
+  ],
+  "slides": [
+    {
+      "time": "0:00-0:04",
+      "beat": "The single anchor",
+      "visual": "A lone target asset sits centered in an all-white grid. One thin cyan ruler and a small badge mark its position in a clean coordinate frame.",
+      "onscreen": "One brief: one target.",
+      "motion": "Slow, deliberate push-in to the target, then a single vertical guide line snaps into place.",
+      "audio": "Single low pulse, then one short click." 
+    },
+    {
+      "time": "0:04-0:09",
+      "beat": "Intent is encoded",
+      "visual": "A compact command bar appears below: typed instruction and style tokens, then each token becomes a labeled tile: tone, motion, format, palette.",
+      "onscreen": "Describe once. Set direction with structure.",
+      "motion": "Type-on animation with tiles materializing left-to-right in a strict rhythm.",
+      "audio": "Keyboard taps lock into a four-beat pattern."
+    },
+    {
+      "time": "0:09-0:16",
+      "beat": "Explosion into options",
+      "visual": "The target becomes a 4x4 matrix of candidates; each cell has a distinct style family but consistent axis labels for time, contrast, and pacing.",
+      "onscreen": "16 variations. Same intent. Different execution.",
+      "motion": "Cards sweep in from offscreen in wave rows, then settle into a precise grid.",
+      "audio": "Layered percussive clicks rise into a light mechanical groove."
+    },
+    {
+      "time": "0:16-0:23",
+      "beat": "Ready-state filtering",
+      "visual": "A quality rail scans the grid from top to bottom, dimming invalid states and lifting three valid outputs to the front.",
+      "onscreen": "Viable only, sorted instantly.",
+      "motion": "Each invalid card fades to 30% with a muted blur; three valid cards rise via an easing arc into a focus row.",
+      "audio": "Rhythm tightens and drops on each accepted tile."
+    },
+    {
+      "time": "0:23-0:30",
+      "beat": "Decision loop",
+      "visual": "The three viable cards line up with quick thumbs: tempo, emotion, and clarity tags, while a small scrubber lets you cycle metadata and compare.",
+      "onscreen": "Inspect. Compare. Pick.",
+      "motion": "A horizontal card carousel advances with a single beat-synced flick; metadata chips pulse as the selected card highlights.",
+      "audio": "Steady metronome-like pulse with soft whoosh on each card change."
+    },
+    {
+      "time": "0:30-0:34",
+      "beat": "Launch",
+      "visual": "Winner fills frame and resolves into the ZipZip logo with two compact Z marks in a clean industrial mark grid.",
+      "onscreen": "ZipZip — one target, many intentional possibilities.",
+      "motion": "The frame locks, logo scales in on a straight axis, tiny grid lines collapse inward and disappear.",
+      "audio": "One clean tone hit with a short release tail." 
+    }
+  ],
+  "closing_line": "From one brief to many ordered possibilities."
+}

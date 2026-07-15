@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 180" role="img" aria-labelledby="title">
+  <title id="title">ZipZip</title>
+
+  <defs>
+    <linearGradient id="zEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f8f6" stop-opacity="0.86" />
+      <stop offset="100%" stop-color="#d3d8d3" stop-opacity="0.9" />
+    </linearGradient>
+    <linearGradient id="zFill" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#eef0ec" />
+      <stop offset="100%" stop-color="#c9cec9" />
+    </linearGradient>
+  </defs>
+
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <g stroke="#868e88" opacity="0.18" stroke-width="1">
+      <path d="M150 32H750" />
+      <path d="M150 40H750" />
+      <path d="M150 145H750" />
+      <path d="M150 153H750" />
+      <path d="M222 32V153" />
+      <path d="M678 32V153" />
+    </g>
+
+    <g stroke="#9ea69f" opacity="0.09" stroke-width="1">
+      <path d="M450 30V150" />
+    </g>
+
+    <g stroke="url(#zFill)" stroke-width="18">
+      <path d="M188 34 L344 34 L260 138 L416 138" />
+      <path d="M484 138 L640 138 L556 34 L712 34" />
+    </g>
+
+    <g stroke="#f3f5f1" stroke-width="9" opacity="0.96">
+      <path d="M188 34 L344 34 L260 138 L416 138" />
+      <path d="M484 138 L640 138 L556 34 L712 34" />
+    </g>
+
+    <g stroke="url(#zEdge)" stroke-width="3.3" opacity="0.94">
+      <path d="M188 34 L344 34 L260 138 L416 138" />
+      <path d="M484 138 L640 138 L556 34 L712 34" />
+    </g>
+
+    <g stroke="#fdfefd" stroke-width="1.6" opacity="0.72">
+      <path d="M188 28 L188 38" />
+      <path d="M344 28 L344 38" />
+      <path d="M260 132 L260 144" />
+      <path d="M416 132 L416 144" />
+
+      <path d="M484 132 L484 144" />
+      <path d="M640 132 L640 144" />
+      <path d="M556 28 L556 38" />
+      <path d="M712 28 L712 38" />
+    </g>
+
+    <g stroke="#a8b1aa" stroke-width="2">
+      <path d="M416 84 L456 84" opacity="0.42" />
+      <path d="M444 84 L488 84" opacity="0.42" />
+      <path d="M360 84 C388 76 398 96 420 104" fill="none" opacity="0.28" />
+      <path d="M420 84 C442 84 456 84 476 84" fill="none" opacity="0.0" />
+      <circle cx="344" cy="34" r="2.3" fill="#9aa49c" stroke="none" />
+      <circle cx="556" cy="34" r="2.3" fill="#9aa49c" stroke="none" />
+      <circle cx="260" cy="138" r="2.3" fill="#9aa49c" stroke="none" />
+      <circle cx="640" cy="138" r="2.3" fill="#9aa49c" stroke="none" />
+    </g>
+
+    <g stroke="#f5f7f4" stroke-width="1.5" opacity="0.24">
+      <path d="M416 52 L416 116" />
+      <path d="M484 52 L484 116" />
+    </g>
+  </g>
+</svg>

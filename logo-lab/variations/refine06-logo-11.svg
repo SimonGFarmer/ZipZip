@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 180" role="img">
+  <title>ZipZip</title>
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <g opacity="0.15" stroke="#8a928d" stroke-width="1">
+      <rect x="190" y="30" width="520" height="96" />
+      <line x1="190" y1="78" x2="710" y2="78" />
+      <line x1="450" y1="30" x2="450" y2="126" />
+    </g>
+
+    <g stroke="#c8d2cb" stroke-width="18" opacity="0.9">
+      <path d="M194 34 L354 34 L274 126 L434 126" />
+      <path d="M706 126 L546 126 L626 34 L466 34" />
+    </g>
+
+    <g stroke="#f4f7f3" stroke-width="6" opacity="0.88">
+      <path d="M194 34 L354 34 L274 126 L434 126" />
+      <path d="M706 126 L546 126 L626 34 L466 34" />
+    </g>
+
+    <g stroke="#b0b9b2" stroke-width="2.6" opacity="0.65">
+      <path d="M194 34 L274 34" />
+      <path d="M274 34 L274 50" />
+      <path d="M434 126 L354 126" />
+      <path d="M434 126 L434 112" />
+      <path d="M706 126 L626 126" />
+      <path d="M626 126 L626 110" />
+      <path d="M466 34 L546 34" />
+      <path d="M466 34 L466 50" />
+    </g>
+
+    <g stroke="none" fill="#dce2dd">
+      <circle cx="194" cy="34" r="2.5" />
+      <circle cx="354" cy="34" r="2.5" />
+      <circle cx="274" cy="126" r="2.5" />
+      <circle cx="434" cy="126" r="2.5" />
+      <circle cx="706" cy="126" r="2.5" />
+      <circle cx="546" cy="126" r="2.5" />
+      <circle cx="626" cy="34" r="2.5" />
+      <circle cx="466" cy="34" r="2.5" />
+    </g>
+  </g>
+</svg>

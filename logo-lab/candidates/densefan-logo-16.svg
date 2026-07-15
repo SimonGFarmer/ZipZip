@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" role="img">
+  <title>ZipZip</title>
+  <rect width="1200" height="280" fill="#06080f" />
+  <g>
+    <rect data-card="true" data-selected="false" x="378" y="40" width="94" height="138" rx="10" fill="none" stroke="#8bd4ff" stroke-width="3" transform="rotate(-26 425 109)" />
+    <rect data-card="true" data-selected="false" x="448" y="40" width="94" height="138" rx="10" fill="none" stroke="#8bd4ff" stroke-width="3" transform="rotate(-16 495 109)" />
+    <rect data-card="true" data-selected="false" x="518" y="40" width="94" height="138" rx="10" fill="none" stroke="#8bd4ff" stroke-width="3" transform="rotate(-8 565 109)" />
+    <rect data-card="true" data-selected="true" x="588" y="40" width="94" height="138" rx="10" fill="#b9f4ff" stroke="#eaffff" stroke-width="3.3" transform="rotate(8 635 109)" />
+    <rect data-card="true" data-selected="false" x="658" y="40" width="94" height="138" rx="10" fill="none" stroke="#8bd4ff" stroke-width="3" transform="rotate(16 705 109)" />
+    <rect data-card="true" data-selected="false" x="728" y="40" width="94" height="138" rx="10" fill="none" stroke="#8bd4ff" stroke-width="3" transform="rotate(26 775 109)" />
+  </g>
+  <text
+    x="600"
+    y="225"
+    text-anchor="middle"
+    fill="#f6f8ff"
+    stroke="#9ad6ff"
+    stroke-width="1.2"
+    font-family="Impact, 'Arial Black', 'Franklin Gothic Heavy', 'Trebuchet MS', sans-serif"
+    font-size="164"
+    font-weight="900"
+    letter-spacing="-8"
+    paint-order="stroke fill"
+    >ZipZip</text>
+</svg>

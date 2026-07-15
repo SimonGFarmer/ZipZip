@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img">
+  <title>ZipZip</title>
+  <rect width="1200" height="420" fill="#07090d" />
+  <g fill="none">
+    <rect
+      x="530"
+      y="78"
+      width="98"
+      height="150"
+      rx="10"
+      ry="10"
+      transform="rotate(-20 579 153)"
+      data-card="true"
+      stroke="#3dc5ff"
+      stroke-width="5"
+      stroke-linecap="square"
+      stroke-linejoin="miter" />
+    <rect
+      x="564"
+      y="78"
+      width="98"
+      height="150"
+      rx="10"
+      ry="10"
+      transform="rotate(-12 613 153)"
+      data-card="true"
+      stroke="#8cf0ff"
+      stroke-width="5"
+      stroke-linecap="square"
+      stroke-linejoin="miter" />
+    <rect
+      x="598"
+      y="74"
+      width="98"
+      height="152"
+      rx="10"
+      ry="10"
+      data-card="true"
+      data-selected="true"
+      transform="rotate(-4 647 150)"
+      fill="#f3f3ef"
+      stroke="#f7f8fc"
+      stroke-width="5"
+      stroke-linecap="square"
+      stroke-linejoin="miter" />
+    <rect
+      x="632"
+      y="78"
+      width="98"
+      height="150"
+      rx="10"
+      ry="10"
+      transform="rotate(8 681 153)"
+      data-card="true"
+      stroke="#89f3c6"
+      stroke-width="5"
+      stroke-linecap="square"
+      stroke-linejoin="miter" />
+    <rect
+      x="666"
+      y="78"
+      width="98"
+      height="150"
+      rx="10"
+      ry="10"
+      transform="rotate(16 715 153)"
+      data-card="true"
+      stroke="#4ed8d1"
+      stroke-width="5"
+      stroke-linecap="square"
+      stroke-linejoin="miter" />
+    <rect
+      x="700"
+      y="78"
+      width="98"
+      height="150"
+      rx="10"
+      ry="10"
+      transform="rotate(24 749 153)"
+      data-card="true"
+      stroke="#8be0ff"
+      stroke-width="5"
+      stroke-linecap="square"
+      stroke-linejoin="miter" />
+  </g>
+  <text
+    x="600"
+    y="358"
+    text-anchor="middle"
+    fill="#f8f8ff"
+    font-family="Impact, 'Arial Black', 'Franklin Gothic Heavy', 'Trebuchet MS', sans-serif"
+    font-size="150"
+    font-weight="800"
+    letter-spacing="-6"
+    >ZipZip</text>
+</svg>

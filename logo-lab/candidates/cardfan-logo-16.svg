@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" role="img" aria-labelledby="title">
+  <title>ZipZip</title>
+  <defs>
+    <linearGradient id="cardStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#72f6ff"/>
+      <stop offset="55%" stop-color="#f36bff"/>
+      <stop offset="100%" stop-color="#ffd56b"/>
+    </linearGradient>
+    <linearGradient id="wordFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#efffff"/>
+      <stop offset="55%" stop-color="#aef0ff"/>
+      <stop offset="100%" stop-color="#ff9dd8"/>
+    </linearGradient>
+  </defs>
+
+  <g fill="none" stroke="url(#cardStroke)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" opacity="0.92">
+    <rect data-card="true" x="250" y="64" width="136" height="156" rx="12" transform="rotate(-34 318 142)"/>
+    <rect data-card="true" x="324" y="52" width="146" height="172" rx="13" transform="rotate(-18 397 138)"/>
+    <rect data-card="true" x="416" y="38" width="152" height="176" rx="14" transform="rotate(-8 492 126)"/>
+    <rect data-card="true" x="514" y="30" width="166" height="188" rx="14" data-selected="true" fill="#f6f8ff" stroke-width="5" opacity="1" transform="rotate(-2 597 124)"/>
+    <rect data-card="true" x="622" y="42" width="152" height="174" rx="14" transform="rotate(8 698 129)"/>
+    <rect data-card="true" x="717" y="54" width="146" height="170" rx="13" transform="rotate(20 790 139)"/>
+    <rect data-card="true" x="799" y="70" width="136" height="152" rx="12" transform="rotate(32 867 146)"/>
+  </g>
+
+  <text
+    x="600"
+    y="222"
+    text-anchor="middle"
+    font-family=""Segoe UI Semibold", "Trebuchet MS", "Franklin Gothic Medium", "Arial Black", "Helvetica Neue", Arial, sans-serif"
+    font-size="108"
+    font-weight="700"
+    letter-spacing="-3"
+    fill="url(#wordFill)"
+    stroke="#f2fcff"
+    stroke-width="2"
+    stroke-linejoin="round"
+  >ZipZip</text>
+</svg>

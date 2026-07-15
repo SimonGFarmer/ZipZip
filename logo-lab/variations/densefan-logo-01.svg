@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 250" role="img" aria-labelledby="title">
+  <title id="title">ZipZip</title>
+  <rect x="0" y="0" width="1000" height="250" fill="#0b1117" />
+
+  <g fill="none" stroke="#f4f6fb" stroke-linejoin="round" stroke-linecap="square" stroke-width="2.2">
+    <rect data-card="true" x="396" y="26" width="88" height="112" rx="3" transform="rotate(-16 440 82)" />
+    <rect data-card="true" x="426" y="25" width="88" height="112" rx="3" transform="rotate(-10 470 81)" />
+    <rect data-card="true" x="456" y="24" width="88" height="112" rx="3" fill="#dce7ff" stroke="#c5d4ff" stroke-width="2.4" data-selected="true" transform="rotate(-3 500 80)" />
+    <rect data-card="true" x="486" y="25" width="88" height="112" rx="3" transform="rotate(4 530 81)" />
+    <rect data-card="true" x="516" y="26" width="88" height="112" rx="3" transform="rotate(10 560 82)" />
+    <rect data-card="true" x="546" y="27" width="88" height="112" rx="3" transform="rotate(16 590 83)" />
+  </g>
+
+  <text
+    x="500"
+    y="205"
+    text-anchor="middle"
+    fill="#f5f8ff"
+    font-family="Avenir Next, Avenir, Futura, Helvetica Neue, Arial, sans-serif"
+    font-size="160"
+    font-weight="650"
+    letter-spacing="-8"
+  >ZipZip</text>
+</svg>

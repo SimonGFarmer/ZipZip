@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 400" role="img" aria-labelledby="title">
+  <title>ZipZip</title>
+  <defs>
+    <linearGradient id="crest-gradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#89d4ff" stop-opacity="0.90" />
+      <stop offset="1" stop-color="#66d2af" stop-opacity="0.90" />
+    </linearGradient>
+    <linearGradient id="rail-gradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6fbff" />
+      <stop offset="1" stop-color="#95c5ff" />
+    </linearGradient>
+    <g id="left-crest">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M220 200 C350 72 490 72 620 200 C490 328 350 328 220 200 Z" stroke="url(#crest-gradient)" stroke-width="28" />
+        <path d="M252 200 C338 140 482 140 568 200 C482 260 338 260 252 200 Z" stroke="url(#crest-gradient)" stroke-width="16" stroke-opacity="0.8" />
+        <path d="M312 200 C360 166 440 166 488 200 C440 234 360 234 312 200 Z" stroke="#d9f2ff" stroke-width="8" stroke-opacity="0.6" />
+        <path d="M280 146 L580 146" stroke="url(#rail-gradient)" stroke-width="8" stroke-opacity="0.8" />
+        <path d="M270 200 L580 200" stroke="#d4e8ff" stroke-width="5" stroke-opacity="0.35" />
+        <path d="M280 254 L580 254" stroke="url(#rail-gradient)" stroke-width="8" stroke-opacity="0.8" />
+      </g>
+      <g>
+        <circle cx="220" cy="200" r="11" fill="#f9fbff" />
+        <circle cx="620" cy="200" r="11" fill="#f9fbff" />
+        <circle cx="280" cy="146" r="6" fill="#9cd8ff" />
+        <circle cx="580" cy="146" r="6" fill="#9cd8ff" />
+        <circle cx="280" cy="254" r="6" fill="#9cd8ff" />
+        <circle cx="580" cy="254" r="6" fill="#9cd8ff" />
+      </g>
+    </g>
+  </defs>
+
+  <rect width="1600" height="400" fill="#090b10" />
+
+  <g>
+    <use href="#left-crest" />
+    <g transform="translate(1600 0) scale(-1 1)">
+      <use href="#left-crest" />
+    </g>
+  </g>
+
+  <text
+    x="800"
+    y="205"
+    text-anchor="middle"
+    dominant-baseline="middle"
+    fill="#f6f9ff"
+    font-family="'Avenir Next', 'Avenir', 'Segoe UI', 'Trebuchet MS', sans-serif"
+    font-size="156"
+    font-weight="630"
+    letter-spacing="-5"
+    paint-order="stroke fill"
+    stroke="#b7e0ff"
+    stroke-width="1"
+  >ZipZip</text>
+</svg>

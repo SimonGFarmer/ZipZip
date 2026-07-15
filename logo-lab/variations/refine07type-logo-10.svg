@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 240" role="img" aria-labelledby="title desc">
+  <title id="title">ZipZip</title>
+  <desc id="desc">Refined two-Z technical mark with balanced ZipZip wordmark.</desc>
+
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <g opacity="0.18" stroke="#8c938d" stroke-width="18">
+      <path d="M258 46 H420 L332 130 H500" />
+      <path d="M742 46 H582 L670 130 H508" />
+    </g>
+
+    <g opacity="0.52" stroke="#aab3ab" stroke-width="4">
+      <path d="M258 46 H410 L336 130 H488" />
+      <path d="M742 46 H592 L662 130 H512" />
+    </g>
+
+    <path d="M258 46 H402 L338 130 H496" stroke="#f1f5f1" stroke-width="12" />
+    <path d="M742 46 H602 L664 130 H506" stroke="#f1f5f1" stroke-width="12" />
+
+    <g stroke="#87908a" stroke-width="2.2" opacity="0.7">
+      <path d="M258 36 H274" />
+      <path d="M408 36 H424" />
+      <path d="M330 140 H346" />
+      <path d="M490 140 H506" />
+      <path d="M742 36 H758" />
+      <path d="M592 36 H608" />
+      <path d="M664 140 H680" />
+      <path d="M504 140 H520" />
+    </g>
+
+    <g fill="#dae1dc" opacity="0.86">
+      <circle cx="258" cy="46" r="2.2" />
+      <circle cx="420" cy="46" r="2.2" />
+      <circle cx="332" cy="130" r="2.2" />
+      <circle cx="500" cy="130" r="2.2" />
+      <circle cx="742" cy="46" r="2.2" />
+      <circle cx="582" cy="46" r="2.2" />
+      <circle cx="670" cy="130" r="2.2" />
+      <circle cx="508" cy="130" r="2.2" />
+    </g>
+  </g>
+
+  <text
+    x="500"
+    y="194"
+    text-anchor="middle"
+    fill="#eef4ef"
+    font-family='Avenir Next, Avenir, "Segoe UI", Inter, "Helvetica Neue", Helvetica, Arial, sans-serif'
+    font-size="58"
+    font-weight="500"
+    letter-spacing="0.01em"
+  >
+    ZipZip
+  </text>
+</svg>

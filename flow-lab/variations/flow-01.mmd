@@ -1,0 +1,41 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#06080d","primaryColor":"#0f1520","primaryTextColor":"#edf4ff","primaryBorderColor":"#67e5cb","lineColor":"#67e5cb","secondaryColor":"#141c27","tertiaryColor":"#090d14","fontFamily":""\""\"Avenir Next\",\ "IBM Plex Sans\",\ "Fira Sans\",\ sans-serif""\""}}}%%
+flowchart LR
+    A["ZipZip\nsingle creative target"]:::seed
+    B["constraint\nfield"]:::core
+    C[["variation axis"]]:::branch
+    D[["variation axis"]]:::branch
+    E["viability\nboundary"]:::gate
+    F["ZipZip\nusable outcome"]:::result
+
+    A --> B
+    B --> C
+    B --> D
+    C --> E
+    D --> E
+    E --> F
+
+    classDef seed fill:#0f1520,stroke:#67e5cb,stroke-width:2px,color:#edf4ff
+    classDef core fill:#111a28,stroke:#8dd9ff,stroke-width:2px,color:#e8f5ff
+    classDef branch fill:#141e2f,stroke:#6ad9ff,stroke-width:2px,color:#d9f6ff
+    classDef gate fill:#1b291f,stroke:#ffc86b,stroke-width:2px,color:#fff6e1
+    classDef result fill:#261711,stroke:#ffd46b,stroke-width:3px,color:#fff6de
+
+    subgraph "Divergence"
+        direction TB
+        B
+        C
+        D
+    end
+
+    subgraph "Convergence"
+        direction TB
+        E
+        F
+    end
+
+    linkStyle 0 stroke:#67e5cb,stroke-width:3px
+    linkStyle 1 stroke:#6ad9ff,stroke-width:2px
+    linkStyle 2 stroke:#6ad9ff,stroke-width:2px
+    linkStyle 3 stroke:#67e5cb,stroke-width:2px,stroke-dasharray:4 4
+    linkStyle 4 stroke:#67e5cb,stroke-width:2px,stroke-dasharray:4 4
+    linkStyle 5 stroke:#ffc86b,stroke-width:3px

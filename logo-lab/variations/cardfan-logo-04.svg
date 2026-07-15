@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="title">
+  <title id="title">ZipZip</title>
+  <rect width="1200" height="300" fill="#090b12" />
+
+  <defs>
+    <linearGradient id="cardStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8de6ff" />
+      <stop offset="100%" stop-color="#ff87df" />
+    </linearGradient>
+    <linearGradient id="wordFill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="55%" stop-color="#d7f9ff" />
+      <stop offset="100%" stop-color="#7cf0ff" />
+    </linearGradient>
+  </defs>
+
+  <g fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <rect
+      x="220"
+      y="34"
+      width="170"
+      height="215"
+      rx="16"
+      data-card="true"
+      transform="rotate(-27 305 141)"
+      stroke="url(#cardStroke)"
+    />
+    <rect
+      x="376"
+      y="28"
+      width="170"
+      height="215"
+      rx="16"
+      data-card="true"
+      transform="rotate(-12 461 135)"
+      stroke="url(#cardStroke)"
+    />
+    <rect
+      x="532"
+      y="24"
+      width="172"
+      height="220"
+      rx="16"
+      data-card="true"
+      data-selected="true"
+      transform="rotate(-1 618 134)"
+      fill="#d6f4ff"
+      stroke="#9de7ff"
+      stroke-width="7"
+    />
+    <rect
+      x="690"
+      y="30"
+      width="170"
+      height="215"
+      rx="16"
+      data-card="true"
+      transform="rotate(11 775 137)"
+      stroke="url(#cardStroke)"
+    />
+    <rect
+      x="838"
+      y="40"
+      width="170"
+      height="215"
+      rx="16"
+      data-card="true"
+      transform="rotate(24 923 147)"
+      stroke="url(#cardStroke)"
+    />
+    <rect
+      x="986"
+      y="56"
+      width="170"
+      height="215"
+      rx="16"
+      data-card="true"
+      transform="rotate(32 1071 163)"
+      stroke="url(#cardStroke)"
+    />
+  </g>
+
+  <text
+    x="600"
+    y="235"
+    text-anchor="middle"
+    fill="url(#wordFill)"
+    font-family="Futura, 'Gill Sans', 'Trebuchet MS', 'Avenir Next', system-ui, sans-serif"
+    font-size="122"
+    font-weight="800"
+    letter-spacing="-6"
+  >ZipZip</text>
+</svg>

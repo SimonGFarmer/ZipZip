@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" role="img" aria-labelledby="title">
+  <title>ZipZip</title>
+  <rect x="0" y="0" width="900" height="320" fill="#111318" />
+  <g fill="none">
+    <rect data-card="true" x="156" y="78" width="116" height="160" rx="10" ry="10" transform="rotate(-30 214 158)" stroke="#8ea0b2" stroke-width="2.4" />
+    <rect data-card="true" x="235" y="64" width="118" height="162" rx="10" ry="10" transform="rotate(-18 294 145)" stroke="#7f93a8" stroke-width="2.4" />
+    <rect data-card="true" x="320" y="60" width="122" height="165" rx="11" ry="11" transform="rotate(-8 381 142.5)" stroke="#70859b" stroke-width="2.4" />
+    <rect data-card="true" data-selected="true" x="408" y="40" width="130" height="174" rx="12" ry="12" transform="rotate(2 473 127)" fill="#f5f7fb" stroke="#ffffff" stroke-width="2.9" />
+    <rect data-card="true" x="506" y="58" width="124" height="170" rx="11" ry="11" transform="rotate(13 568 143)" stroke="#7287a0" stroke-width="2.4" />
+    <rect data-card="true" x="595" y="74" width="118" height="164" rx="10" ry="10" transform="rotate(22 654 156)" stroke="#8194aa" stroke-width="2.4" />
+    <rect data-card="true" x="676" y="92" width="112" height="156" rx="10" ry="10" transform="rotate(33 732 170)" stroke="#96a7ba" stroke-width="2.4" />
+  </g>
+  <text x="450" y="236" text-anchor="middle" font-family="Cormorant Garamond, 'Times New Roman', Georgia, serif" font-size="98" font-weight="500" letter-spacing="1.4" fill="#f2f5fa">ZipZip</text>
+</svg>

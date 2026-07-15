@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 300" role="img" aria-labelledby="title description">
+  <title id="title">ZipZip</title>
+  <desc id="description">A compact signal mark with a font-based ZipZip wordmark.</desc>
+  <defs>
+    <linearGradient id="font-base-signal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#caffea" />
+      <stop offset="1" stop-color="#5cb8ff" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(42 44)" fill="none" stroke="url(#font-base-signal)" stroke-width="15" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M0 0H154L50 96H172L34 212H202" />
+  </g>
+  <text
+    x="292"
+    y="214"
+    fill="#f5f2eb"
+    font-family="Arial, Helvetica, sans-serif"
+    font-size="184"
+    font-weight="800"
+    letter-spacing="-8"
+  >ZipZip</text>
+</svg>

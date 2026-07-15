@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="title">
+  <title id="title">ZipZip</title>
+  <rect x="0" y="0" width="1200" height="300" fill="#111114" />
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect
+      data-card="true"
+      x="205"
+      y="64"
+      width="150"
+      height="96"
+      rx="12"
+      fill="none"
+      stroke="#d9d0c5"
+      stroke-width="3"
+      opacity="0.82"
+      transform="rotate(-30 280 112)"
+    />
+    <rect
+      data-card="true"
+      x="315"
+      y="58"
+      width="150"
+      height="96"
+      rx="12"
+      fill="none"
+      stroke="#d5cdc3"
+      stroke-width="3"
+      opacity="0.8"
+      transform="rotate(-18 390 106)"
+    />
+    <rect
+      data-card="true"
+      x="425"
+      y="54"
+      width="150"
+      height="96"
+      rx="12"
+      fill="none"
+      stroke="#d1c9bf"
+      stroke-width="3"
+      opacity="0.82"
+      transform="rotate(-8 500 102)"
+    />
+    <rect
+      data-card="true"
+      data-selected="true"
+      x="537"
+      y="44"
+      width="150"
+      height="96"
+      rx="12"
+      fill="#eee9df"
+      stroke="#b7a78f"
+      stroke-width="3.4"
+      opacity="1"
+      transform="rotate(2 612 92) scale(1.05)"
+    />
+    <rect
+      data-card="true"
+      x="649"
+      y="54"
+      width="150"
+      height="96"
+      rx="12"
+      fill="none"
+      stroke="#d1c9bf"
+      stroke-width="3"
+      opacity="0.82"
+      transform="rotate(12 724 102)"
+    />
+    <rect
+      data-card="true"
+      x="759"
+      y="60"
+      width="150"
+      height="96"
+      rx="12"
+      fill="none"
+      stroke="#d5cdc3"
+      stroke-width="3"
+      opacity="0.8"
+      transform="rotate(20 834 108)"
+    />
+    <rect
+      data-card="true"
+      x="869"
+      y="66"
+      width="150"
+      height="96"
+      rx="12"
+      fill="none"
+      stroke="#d9d0c5"
+      stroke-width="3"
+      opacity="0.78"
+      transform="rotate(32 944 114)"
+    />
+  </g>
+  <text
+    x="600"
+    y="234"
+    text-anchor="middle"
+    fill="#f3efe8"
+    font-family="Georgia, 'Times New Roman', 'Times', Baskerville, serif"
+    font-size="118"
+    font-weight="500"
+    letter-spacing="-2"
+    dominant-baseline="middle"
+  >ZipZip</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 240" role="img" aria-labelledby="zipzip-title">
+  <title>ZipZip</title>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path
+      d="M150 165 C170 80 290 55 340 128 S470 255 540 140"
+      stroke="#f2e5d7"
+      stroke-width="22"
+    />
+    <path
+      d="M190 150 C220 95 290 90 340 150 C390 210 450 210 500 150 C550 90 640 110 590 178"
+      stroke="#f2e5d7"
+      stroke-width="12"
+      opacity="0.8"
+    />
+    <path
+      d="M200 145 C220 105 280 95 320 145 S440 235 500 155"
+      stroke="#d8af77"
+      stroke-width="12"
+    />
+  </g>
+
+  <g fill="#f2e5d7">
+    <circle cx="300" cy="128" r="7" />
+    <circle cx="540" cy="140" r="7" />
+    <circle cx="500" cy="150" r="6" />
+    <circle cx="340" cy="150" r="5" />
+  </g>
+
+  <g
+    fill="none"
+    stroke="#f2e5d7"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="20"
+  >
+    <path d="M560 72 H690 L610 190 H740" />
+    <path d="M790 72 H830 M800 72 V190 M770 190 H830" />
+    <path d="M850 72 V190 M850 72 H940 C1000 72 1000 190 940 190" />
+    <path d="M995 72 L1085 190 M1085 72 L995 190" />
+    <path d="M1115 72 H1155 M1125 72 V190 M1115 190 H1155" />
+    <path d="M1175 72 V190 M1175 72 H1265 C1325 72 1325 190 1265 190" />
+  </g>
+
+  <g
+    fill="none"
+    stroke="#d8af77"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="9"
+    opacity="0.65"
+  >
+    <path d="M560 130 H690" />
+    <path d="M830 74 C860 74 860 188 900 188" />
+    <path d="M1085 74 C1112 74 1112 188 1145 188" />
+  </g>
+</svg>

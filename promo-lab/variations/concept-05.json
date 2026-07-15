@@ -1,0 +1,58 @@
+{
+  "title": "Threshold of one, gallery of many",
+  "concept": "A quiet ritual of selection: one small starting seed enters ZipZip and unfolds into many possible visual futures, then narrows to a polished, inspected result.",
+  "duration_seconds": 34,
+  "format": "16:9",
+  "tone": ["intimate", "symbolic", "precise", "fast-paced"],
+  "slides": [
+    {
+      "time": "0:00-0:05",
+      "beat": "Silent entry",
+      "visual": "A dim studio shot with a single rough icon or logo sketch centered on screen; faint concentric light rings expand from it like a memory ripple.",
+      "onscreen": "One seed, one intention.",
+      "motion": "Very slow push-in; dust-like particles drift toward the center.",
+      "audio": "Single low hum, then a soft wooden knock on beat."
+    },
+    {
+      "time": "0:05-0:11",
+      "beat": "Invocation",
+      "visual": "A minimal terminal prompt appears beside the sketch and types: \"zipzip generate 12\" with a faint architectural frame around the text.",
+      "onscreen": "Ask for variants.",
+      "motion": "Keystrokes flicker in deliberate rhythm; the frame pulses once as command confirms.",
+      "audio": "A thin bell tone rising, then a brief digital chime."
+    },
+    {
+      "time": "0:11-0:18",
+      "beat": "Constellation split",
+      "visual": "The seed blossoms into 12 small, distinctive candidate cards arranged like constellation nodes connected by faint threads.",
+      "onscreen": "12 directions, same core input.",
+      "motion": "Cards bloom in three concentric waves; each card gets a tiny zoom pulse then settles.",
+      "audio": "Layered clacks and airy metallic taps, building a pulse."
+    },
+    {
+      "time": "0:18-0:24",
+      "beat": "Discernment",
+      "visual": "A threshold bar sweeps across rows, dimming flawed candidates while strong ones glow and separate toward the foreground.",
+      "onscreen": "Working results rise first.",
+      "motion": "A narrow beam of light moves left-to-right, gathering valid cards into a clean arc.",
+      "audio": "Rhythm narrows to a calm, steady heartbeat with low whoosh transitions."
+    },
+    {
+      "time": "0:24-0:30",
+      "beat": "Intentional choice",
+      "visual": "One chosen card expands to full frame and transforms into a polished motion poster-like composition, still carrying traces of the original symbol.",
+      "onscreen": "Choose one future. Refine it now.",
+      "motion": "A swift, smooth scale-up; edges sharpen as ambient grain settles away.",
+      "audio": "Single bright tone that sustains, then decays gently."
+    },
+    {
+      "time": "0:30-0:34",
+      "beat": "Return",
+      "visual": "End card: ZipZip mark appears above a soft ceremonial pattern, with one faint seed icon and a second seed icon waiting.",
+      "onscreen": "ZipZip — many possibilities from one intention.",
+      "motion": "Subtle parallax drift on the pattern, then a crisp hold.",
+      "audio": "A short final bell and a soft room-tone fade-out."
+    }
+  ],
+  "closing_line": "From one intention, ZipZip gives you many possible starts."
+}

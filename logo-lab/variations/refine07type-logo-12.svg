@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" role="img" aria-labelledby="title">
+  <title id="title">ZipZip</title>
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <g stroke="#929a94" stroke-width="15" opacity="0.92">
+      <path d="M210 44 L370 44 L270 132 L430 132" />
+      <path d="M690 44 L530 44 L630 132 L470 132" />
+    </g>
+    <g stroke="#ebf1ec" stroke-width="7.2">
+      <path d="M210 44 L370 44 L270 132 L430 132" />
+      <path d="M690 44 L530 44 L630 132 L470 132" />
+    </g>
+    <g stroke="#cdd6cf" stroke-width="2.4" opacity="0.88">
+      <path d="M214 36 L226 36" />
+      <path d="M354 36 L366 36" />
+      <path d="M274 140 L286 140" />
+      <path d="M414 140 L426 140" />
+      <path d="M684 36 L696 36" />
+      <path d="M544 36 L556 36" />
+      <path d="M474 140 L486 140" />
+      <path d="M614 140 L626 140" />
+    </g>
+    <g fill="#d7ddd9" fill-opacity="0.95">
+      <circle cx="210" cy="44" r="2.6" />
+      <circle cx="370" cy="44" r="2.6" />
+      <circle cx="270" cy="132" r="2.6" />
+      <circle cx="430" cy="132" r="2.6" />
+      <circle cx="690" cy="44" r="2.6" />
+      <circle cx="530" cy="44" r="2.6" />
+      <circle cx="630" cy="132" r="2.6" />
+      <circle cx="470" cy="132" r="2.6" />
+    </g>
+  </g>
+
+  <text
+    x="450"
+    y="196"
+    text-anchor="middle"
+    fill="#eaf1ea"
+    font-family="Avenir Next, Avenir, 'Segoe UI', 'Trebuchet MS', sans-serif"
+    font-size="58"
+    font-weight="520"
+    letter-spacing="-0.03em">
+    ZipZip
+  </text>
+</svg>

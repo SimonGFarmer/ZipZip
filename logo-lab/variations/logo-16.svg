@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 300" role="img" aria-labelledby="title">
+  <title>ZipZip</title>
+  <defs>
+    <linearGradient id="pulse" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#87f5ff"/>
+      <stop offset="48%" stop-color="#f36fff"/>
+      <stop offset="100%" stop-color="#b9ff58"/>
+    </linearGradient>
+    <linearGradient id="word-core" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ecf9ff"/>
+      <stop offset="50%" stop-color="#87f5ff"/>
+      <stop offset="100%" stop-color="#b9ff58"/>
+    </linearGradient>
+  </defs>
+
+  <g fill="none" stroke="#9ff0ff" stroke-width="3" opacity="0.35">
+    <path d="M95 130 C110 50 270 50 270 130" />
+    <path d="M95 170 C110 250 270 250 270 170" />
+  </g>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M120 58 L176 100 L104 150 L176 200 L120 242" stroke="url(#pulse)" stroke-width="22" />
+    <path d="M204 58 L146 100 L225 150 L146 200 L204 242" stroke="url(#pulse)" stroke-width="14" />
+    <path d="M120 150 C150 128 180 128 210 150" stroke="#b9ff58" stroke-width="10" />
+    <circle cx="120" cy="58" r="8" fill="#87f5ff"/>
+    <circle cx="120" cy="242" r="8" fill="#f36fff"/>
+    <circle cx="120" cy="150" r="6" fill="#ecf9ff"/>
+  </g>
+
+  <path d="M300 150 C330 122 360 122 390 150" fill="none" stroke="#87f5ff" stroke-width="12" stroke-linecap="round" />
+
+  <g fill="none" stroke="url(#word-core)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M420 76 H560 L470 236 H612" />
+    <path d="M650 76 H690" />
+    <path d="M670 76 V236" />
+    <path d="M650 236 H690" />
+    <path d="M742 76 V236 H840 C910 236 910 162 840 162 H742" />
+    <path d="M930 76 H1070 L980 236 H1122" />
+    <path d="M1160 76 H1200" />
+    <path d="M1180 76 V236" />
+    <path d="M1160 236 H1200" />
+    <path d="M1242 76 V236 H1340 C1410 236 1410 162 1340 162 H1242" />
+  </g>
+
+  <g fill="none" stroke="#f36fff" stroke-width="6" opacity="0.7" stroke-linecap="round">
+    <path d="M410 96 H460" />
+    <path d="M410 216 H460" />
+    <path d="M920 96 H970" />
+    <path d="M920 216 H970" />
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img">
+  <title>ZipZip</title>
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M120 210 L480 210 L300 270 L660 270" stroke="#dbe3ef" stroke-width="38" />
+    <path d="M540 110 L900 110 L720 190 L1080 190" stroke="#7be4cb" stroke-width="28" />
+    <path d="M120 52 V268" stroke="#273040" stroke-width="2" opacity="0.16" />
+    <path d="M1080 52 V268" stroke="#273040" stroke-width="2" opacity="0.16" />
+    <path d="M120 52 H1080" stroke="#273040" stroke-width="2" opacity="0.08" stroke-dasharray="6 10" />
+    <path d="M120 268 H1080" stroke="#273040" stroke-width="2" opacity="0.08" stroke-dasharray="6 10" />
+    <circle cx="120" cy="210" r="4" fill="#f2f5fb" />
+    <circle cx="480" cy="210" r="4" fill="#f2f5fb" />
+    <circle cx="300" cy="270" r="4" fill="#7be4cb" />
+    <circle cx="660" cy="270" r="4" fill="#7be4cb" />
+    <circle cx="540" cy="110" r="3" fill="#7be4cb" />
+    <circle cx="900" cy="110" r="3" fill="#7be4cb" />
+    <circle cx="720" cy="190" r="3" fill="#f2f5fb" />
+    <circle cx="1080" cy="190" r="3" fill="#f2f5fb" />
+  </g>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="320" viewBox="0 0 1600 320" role="img" aria-labelledby="title">
+  <title id="title">ZipZip</title>
+  <defs>
+    <linearGradient id="zipGradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9be7ff" />
+      <stop offset="48%" stop-color="#ffe7a9" />
+      <stop offset="100%" stop-color="#ff9f70" />
+    </linearGradient>
+    <linearGradient id="zipAccent" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#9affd7" />
+      <stop offset="100%" stop-color="#c78fff" />
+    </linearGradient>
+  </defs>
+
+  <g fill="none" transform="translate(70 24)">
+    <g stroke="url(#zipGradient)" stroke-width="19" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M36 218 C172 58, 222 268, 326 126 C420 10, 474 198, 560 132" />
+      <path d="M22 130 C178 214, 236 36, 348 150 C446 252, 500 128, 570 196" opacity="0.7" stroke-width="13" />
+      <path d="M72 244 C178 176, 232 92, 318 184 C404 276, 462 148, 560 190" opacity="0.55" stroke-width="8" />
+    </g>
+
+    <g fill="url(#zipAccent)" opacity="0.95">
+      <circle cx="132" cy="190" r="9" />
+      <circle cx="246" cy="128" r="9" />
+      <circle cx="332" cy="184" r="9" />
+      <circle cx="420" cy="150" r="9" />
+      <circle cx="492" cy="128" r="9" />
+      <circle cx="548" cy="196" r="9" />
+    </g>
+
+    <g fill="url(#zipGradient)" transform="translate(548 133)">
+      <path d="M-6 -22 L16 -46 L38 -22 L16 2 Z" />
+      <path d="M-6 -4 L16 -28 L38 -4 L16 20 Z" opacity="0.58" />
+    </g>
+  </g>
+
+  <text x="680" y="208" font-family="Avenir Next, 'Segoe UI', 'Trebuchet MS', Helvetica, Arial, sans-serif" font-size="176" font-weight="700" letter-spacing="0.015em" fill="#f4fbff">
+    ZipZip
+  </text>
+
+  <path d="M690 252 L1290 252" stroke="url(#zipGradient)" stroke-width="4" stroke-linecap="round" opacity="0.22" />
+</svg>

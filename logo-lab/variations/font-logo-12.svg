@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 350" role="img">
+  <title>ZipZip</title>
+  <defs>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f8e7c8" />
+      <stop offset="50%" stop-color="#ffb56d" />
+      <stop offset="100%" stop-color="#f35e5e" />
+    </linearGradient>
+    <linearGradient id="ribbon-soft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffcf9f" />
+      <stop offset="100%" stop-color="#ffd9d0" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(24 32)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path
+      d="M90 190 C90 84 224 84 224 190 S358 296 358 190 S492 84 492 190 S626 296 626 190 S760 84 760 190"
+      stroke="url(#ribbon)"
+      stroke-width="42"
+      stroke-dasharray="9 11"
+      stroke-dashoffset="0"
+      opacity="0.95" />
+    <path
+      d="M134 190 C134 136 179 136 179 190 S224 244 269 190 S314 136 359 190 S404 244 449 190 S494 136 539 190"
+      stroke="url(#ribbon-soft)"
+      stroke-width="16"
+      opacity="0.9" />
+    <path
+      d="M760 190 L815 190"
+      stroke="#f8e7c8"
+      stroke-width="20"
+      opacity="0.9" />
+    <path
+      d="M815 190 L780 166 M815 190 L780 214"
+      stroke="#f8e7c8"
+      stroke-width="14"
+      stroke-linecap="round" />
+  </g>
+  <g transform="translate(14 14)" fill="none" stroke="none" opacity="0.55">
+    <circle cx="244" cy="190" r="6" fill="#ffe6c1" />
+    <circle cx="390" cy="190" r="6" fill="#ffe6c1" />
+    <circle cx="536" cy="190" r="6" fill="#ffe6c1" />
+    <circle cx="682" cy="190" r="6" fill="#ffe6c1" />
+  </g>
+  <text
+    x="810"
+    y="248"
+    fill="#f8f6ef"
+    stroke="#1e120f"
+    stroke-width="3"
+    font-family="'Avenir Next', 'Avenir', 'Century Gothic', 'Segoe UI', 'Trebuchet MS', sans-serif"
+    font-size="178"
+    font-weight="650"
+    letter-spacing="-5"
+    textLength="540"
+    lengthAdjust="spacingAndGlyphs">ZipZip</text>
+</svg>

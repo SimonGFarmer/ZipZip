@@ -1,0 +1,27 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#06080c","primaryColor":"#0b1118","primaryTextColor":"#ecfff8","primaryBorderColor":"#4de6ff","lineColor":"#5ce3ff","secondaryColor":"#121a24","tertiaryColor":"#0d1117","fontFamily":"Inter, 'Segoe UI', sans-serif"}}}%%
+flowchart LR
+    Z["ZipZip<br/>single creative target"] --> B["kinetic burst"]
+    subgraph FIELD["possibility field"]
+        direction TB
+        C["gesture arc"]
+        D["tempo split"]
+        E["look vector"]
+    end
+    B --> C
+    B --> D
+    B --> E
+    C --> R["usable ideas"]
+    D --> R
+    E --> R
+
+    classDef source fill:#101a22,stroke:#4de6ff,stroke-width:3px,color:#ecfff8
+    classDef burst fill:#1a2330,stroke:#77f5ff,stroke-width:3px,color:#f2fffd
+    classDef field fill:#19131f,stroke:#ff6fcf,stroke-width:2px,color:#fff4ff
+    classDef result fill:#13241f,stroke:#7dffa8,stroke-width:3px,color:#f5fff9
+
+    class Z source
+    class B burst
+    class C,D,E field
+    class R result
+
+    linkStyle 0,1,2,3,4,5,6,7 stroke:#5ce3ff,stroke-width:2px,color:#d7fcff

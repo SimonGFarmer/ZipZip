@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-labelledby="title">
+  <title id="title">ZipZip</title>
+  <defs>
+    <linearGradient id="card-selected" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9af2ff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#6ed1ff" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 8)">
+    <rect
+      data-card="true"
+      x="264" y="36" width="132" height="188" rx="12"
+      fill="none"
+      stroke="#d7ecff"
+      stroke-width="4"
+      transform="rotate(-14 330 130)" />
+    <rect
+      data-card="true"
+      x="350" y="30" width="132" height="188" rx="12"
+      fill="none"
+      stroke="#d3e9ff"
+      stroke-width="4"
+      transform="rotate(-9 416 124)" />
+    <rect
+      data-card="true"
+      x="437" y="24" width="132" height="188" rx="12"
+      fill="none"
+      stroke="#d0e6ff"
+      stroke-width="4"
+      transform="rotate(-3 503 118)" />
+    <rect
+      data-card="true"
+      data-selected="true"
+      x="523" y="18" width="132" height="188" rx="12"
+      fill="url(#card-selected)"
+      stroke="#93e1ff"
+      stroke-width="4"
+      transform="rotate(2 589 112)" />
+    <rect
+      data-card="true"
+      x="610" y="28" width="132" height="188" rx="12"
+      fill="none"
+      stroke="#cce4ff"
+      stroke-width="4"
+      transform="rotate(8 676 122)" />
+    <rect
+      data-card="true"
+      x="697" y="34" width="132" height="188" rx="12"
+      fill="none"
+      stroke="#c5e2ff"
+      stroke-width="4"
+      transform="rotate(14 763 128)" />
+  </g>
+
+  <text
+    x="600" y="268"
+    text-anchor="middle"
+    font-family="Avenir Next, Avenir, Futura, 'Gill Sans', 'Segoe UI', Arial, sans-serif"
+    font-size="170"
+    font-weight="700"
+    letter-spacing="-10"
+    fill="#f4fbff"
+    fill-opacity="0.98"
+  >ZipZip</text>
+</svg>

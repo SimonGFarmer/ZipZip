@@ -1,0 +1,63 @@
+{
+  "title": "One source. Many statements.",
+  "concept": "A bold, architectural visual arc where a single target is transformed by ZipZip into a curated row of finished creative variations, then selected into one polished output in a decisive rhythm.",
+  "duration_seconds": 30,
+  "format": "16:9",
+  "tone": [
+    "commanding",
+    "concise",
+    "modern",
+    "high-contrast"
+  ],
+  "slides": [
+    {
+      "time": "0:00-0:04",
+      "beat": "Immediate compression",
+      "visual": "A single plain code block sits dead center on a black editorial matte. Thin construction lines and diagonal grids converge to it like structural beams in a civic atrium.",
+      "onscreen": "One target.",
+      "motion": "Slow dolly in with subtle grid line reveal from top-left.",
+      "audio": "Single low thump, then a held metallic resonance."
+    },
+    {
+      "time": "0:04-0:08",
+      "beat": "Call to possibility",
+      "visual": "A sharp command strip appears and expands: `zipzip 1x` pulses into `zipzip 16 variants`. The block receives a bright accent line and splits into a clean fan of rays.",
+      "onscreen": "Create with intention.",
+      "motion": "Text types in with measured staccato, rays shooting outward in a controlled sweep.",
+      "audio": "Percussive clicks stack into a brisk six-beat pattern."
+    },
+    {
+      "time": "0:08-0:15",
+      "beat": "Controlled divergence",
+      "visual": "The scene fractures into 16 thumbnails arranged on a diagonal ribbon. Each thumbnail carries a distinct style language: Art Deco geometry, stark constructivist contrast, editorial fashion composition, and clean product mockup variants.",
+      "onscreen": "16 ways this could look.",
+      "motion": "Tiles materialize in staggered diagonal rows, each locking into place with a crisp easing curve.",
+      "audio": "A tight, ascending rhythm with short cymbal accents on each tile arrival."
+    },
+    {
+      "time": "0:15-0:21",
+      "beat": "Instant quality filter",
+      "visual": "The strongest four candidates lift into the upper-left ""hero strip"" while weak candidates de-saturate to charcoal and drift outward; no confusion, just a ranked architecture of merit.",
+      "onscreen": "Only viable outputs stay bright.",
+      "motion": "A thin beam scans left to right, lifting preferred cards forward on a clean 45-degree glide.",
+      "audio": "Pulse shifts to a deeper tone, cleaner and more resolved."
+    },
+    {
+      "time": "0:21-0:26",
+      "beat": "Decision by structure",
+      "visual": "Three finalists rotate into a vertical command stack. One card locks into the center as others flatten into background glass.",
+      "onscreen": "Compare. Choose. Ship.",
+      "motion": "Quick rotational settle to single-axis focus, then a decisive hard stop.",
+      "audio": "One short riser, then silence between two decisive ticks."
+    },
+    {
+      "time": "0:26-0:30",
+      "beat": "Resolution",
+      "visual": "Final variation expands into full frame with a bold ZipZip wordmark revealed beneath, aligned like an institutional sign on a facade.",
+      "onscreen": "ZipZip — one prompt, many polished outcomes.",
+      "motion": "Final expand to cover frame, then a restrained hold with clean vignetting bloom.",
+      "audio": "Single low-frequency hit with a soft metallic tail."
+    }
+  ],
+  "closing_line": "One source. Many polished futures."
+}

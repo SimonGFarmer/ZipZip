@@ -1,0 +1,34 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#07090e","primaryColor":"#10151b","primaryTextColor":"#edf8f5","primaryBorderColor":"#65e8d6","lineColor":"#65e8d6","secondaryColor":"#141c25","tertiaryColor":"#0f1318","fontFamily":"Garamond, serif"}}}%%
+flowchart LR
+    classDef source fill:#10151b,stroke:#65e8d6,stroke-width:2.5px,color:#ebfff9
+    classDef pulse fill:#15172f,stroke:#b58bff,stroke-width:2px,color:#f2ebff
+    classDef path fill:#112128,stroke:#6de6c5,stroke-width:2px,color:#ecfff9
+    classDef gate fill:#1a2830,stroke:#8cc9ff,stroke-width:2px,color:#f0fbff,stroke-dasharray:5 4
+    classDef result fill:#173022,stroke:#88ffca,stroke-width:3px,color:#f4fffa
+
+    Z["ZipZip"]
+    S["single creative target"]
+    B{"split / radiate"}
+
+    subgraph Vault["symbolic field"]
+        I1["echoed motif"]
+        I2["threshold form"]
+        I3["memory map"]
+    end
+
+    R["usable idea"]
+
+    Z --> S
+    S --> B
+    B --> I1
+    B --> I2
+    B --> I3
+    I1 --> R
+    I2 --> R
+    I3 --> R
+
+    class Z source
+    class S pulse
+    class B gate
+    class I1,I2,I3 path
+    class R result

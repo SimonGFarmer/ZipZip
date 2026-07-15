@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 180" role="img" aria-labelledby="title desc">
+  <title id="title">ZipZip</title>
+  <desc id="desc">Card fan identity system: many possibilities and one selected outcome.</desc>
+
+  <rect x="0" y="0" width="960" height="180" fill="#090b0f" />
+
+  <g fill="none" stroke="#d6deeb" stroke-width="2.3" stroke-linejoin="round">
+    <rect data-card="true" x="130" y="38" width="120" height="74" rx="8" transform="rotate(-26 190 75)" />
+    <rect data-card="true" x="225" y="34" width="124" height="74" rx="8" transform="rotate(-17 287 71)" />
+    <rect data-card="true" x="325" y="30" width="122" height="74" rx="8" transform="rotate(-8 386 67)" />
+    <rect data-card="true" x="420" y="26" width="128" height="78" rx="9" fill="#6de8ff" data-selected="true" transform="rotate(1 484 65)" />
+    <rect data-card="true" x="519" y="32" width="124" height="76" rx="8" transform="rotate(9 581 70)" />
+    <rect data-card="true" x="617" y="38" width="122" height="74" rx="8" transform="rotate(18 678 75)" />
+    <rect data-card="true" x="707" y="44" width="116" height="70" rx="8" transform="rotate(26 765 79)" />
+  </g>
+
+  <text
+    x="480"
+    y="146"
+    text-anchor="middle"
+    fill="#eef2f7"
+    font-family="Futura, 'Avenir Next', 'Segoe UI', 'Trebuchet MS', sans-serif"
+    font-size="84"
+    font-weight="500"
+    letter-spacing="1"
+    style="font-stretch:expanded"
+  >
+    ZipZip
+  </text>
+</svg>

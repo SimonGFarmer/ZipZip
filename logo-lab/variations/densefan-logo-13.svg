@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 380" role="img" aria-labelledby="title" fill="none">
+  <title id="title">ZipZip</title>
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <rect x="500" y="78" width="88" height="132" data-card="true" fill="none" stroke="#b9d4ff" stroke-width="4.5" opacity="0.92" transform="rotate(-16 544 144)"/>
+    <rect x="552" y="78" width="88" height="132" data-card="true" fill="none" stroke="#8fb7ff" stroke-width="4.5" opacity="0.96" transform="rotate(-10 596 145)"/>
+    <rect x="604" y="78" width="88" height="132" data-card="true" fill="none" stroke="#a2c5ff" stroke-width="4.5" opacity="1" transform="rotate(-4 648 148)"/>
+    <rect x="656" y="78" width="88" height="132" data-card="true" fill="#7de2ff" data-selected="true" stroke="#96ecff" stroke-width="4.5" transform="rotate(2 700 151)"/>
+    <rect x="708" y="78" width="88" height="132" data-card="true" fill="none" stroke="#9ec2ff" stroke-width="4.5" opacity="0.95" transform="rotate(8 752 151)"/>
+    <rect x="760" y="78" width="88" height="132" data-card="true" fill="none" stroke="#b3d0ff" stroke-width="4.5" opacity="0.92" transform="rotate(14 804 149)"/>
+  </g>
+  <text
+    x="700"
+    y="305"
+    text-anchor="middle"
+    fill="#edf2ff"
+    font-family="Eurostile, 'Arial Black', 'Franklin Gothic Heavy', Impact, sans-serif"
+    font-size="172"
+    font-weight="800"
+    letter-spacing="-7"
+    dominant-baseline="alphabetic"
+  >ZipZip</text>
+</svg>

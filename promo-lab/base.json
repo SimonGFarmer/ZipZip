@@ -1,0 +1,50 @@
+{
+  "title": "One seam, many futures",
+  "concept": "A restrained screen-capture film where one stale code target fractures into a field of distinct creative possibilities, then resolves into one chosen result.",
+  "duration_seconds": 32,
+  "format": "16:9",
+  "tone": ["precise", "fast", "creative"],
+  "slides": [
+    {
+      "time": "0:00-0:04",
+      "beat": "The stale target",
+      "visual": "A single function sits alone in a dark editor. Everything else recedes.",
+      "onscreen": "One part isn't working yet.",
+      "motion": "Slow push toward the highlighted function.",
+      "audio": "One dry mechanical pulse."
+    },
+    {
+      "time": "0:04-0:09",
+      "beat": "The instruction",
+      "visual": "The command /zipzip make 16 variations appears beneath the target.",
+      "onscreen": "Ask for possibilities.",
+      "motion": "The command types quickly; the cursor snaps away.",
+      "audio": "A short rising sequence begins."
+    },
+    {
+      "time": "0:09-0:18",
+      "beat": "Creative divergence",
+      "visual": "The one target expands into a clean matrix of radically different visual outcomes.",
+      "onscreen": "16 perspectives. In parallel.",
+      "motion": "Tiles arrive in rhythmic waves rather than all at once.",
+      "audio": "Layered clicks become a light percussive pattern."
+    },
+    {
+      "time": "0:18-0:25",
+      "beat": "Viable by design",
+      "visual": "Broken candidates remain dim while working results move forward into a bright approved row.",
+      "onscreen": "Only working ideas move forward.",
+      "motion": "A thin gate sweeps across the matrix and reorganizes it.",
+      "audio": "The rhythm resolves into one confident tone."
+    },
+    {
+      "time": "0:25-0:32",
+      "beat": "Choose a future",
+      "visual": "One result expands to full frame, followed by the ZipZip name and two compact Z marks.",
+      "onscreen": "ZipZip — creative iteration at code speed.",
+      "motion": "The selected result fills the screen; hard cut to the end card.",
+      "audio": "Clean final hit and brief tail."
+    }
+  ],
+  "closing_line": "One target. Many futures."
+}

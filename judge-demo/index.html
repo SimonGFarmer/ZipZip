@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07090d" />
+    <title>ZipZip — Blind creative fan-out for Codex</title>
+    <link rel="icon" href="./assets/zipzip-logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="ZipZip home"><img src="./assets/zipzip-logo.svg" alt="ZipZip" /></a>
+      <nav aria-label="Demo sections"><a href="#demo">Demo</a><a href="#scenarios">Scenarios</a><a href="#try">Try it</a></nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <p class="kicker">OpenAI Build Week · Developer Tools</p>
+        <h1>One target.<br /><em>Many directions.</em></h1>
+        <p class="lede">Creative coding often converges on the first acceptable answer. ZipZip is a generation-only Codex skill that turns one narrow, repository-grounded target into parallel creative variations, then presents every returned artifact in a blind gallery.</p>
+        <div class="command" aria-label="ZipZip command syntax"><span>/zipzip</span> &lt;target&gt; — &lt;natural-language creative brief&gt; <b>--count &lt;n&gt;</b></div>
+        <div class="hero-facts"><span>Repository grounded</span><span>Parallel Spark workers</span><span>No scoring or ranking</span><span>Every return shown</span></div>
+      </section>
+
+      <section class="explanation" aria-labelledby="how-title">
+        <div><p class="section-no">01 / Workflow</p><h2 id="how-title">A narrow mutation surface stays understandable.</h2></div>
+        <ol>
+          <li><b>Resolve</b><span>Select one file, symbol, region, or inferred target.</span></li>
+          <li><b>Ground</b><span>Read the exact target and its surrounding repository contract.</span></li>
+          <li><b>Fan out</b><span>Give parallel Codex Spark workers one shared brief and distinct task-agnostic perspectives.</span></li>
+          <li><b>Collect</b><span>Save exact prompts and every returned artifact in a neutral gallery.</span></li>
+        </ol>
+      </section>
+
+      <section id="demo" class="gallery-section primary" aria-labelledby="primary-title">
+        <div class="section-heading">
+          <div><p class="section-no">02 / High-volume demonstration</p><h2 id="primary-title">16 tileEffect directions</h2></div>
+          <a class="open-link" href="./runs/tile-effect/">Open full gallery ↗</a>
+        </div>
+        <p class="section-copy">One GLSL function, one saved fragment harness, sixteen neutral candidates. The gallery uses the saved real run and renders all returned functions through one shared WebGL2 preview context.</p>
+        <iframe class="gallery-frame gallery-frame--large" src="./runs/tile-effect/" title="Sixteen tileEffect candidates"></iframe>
+      </section>
+
+      <section id="scenarios" class="scenario-section" aria-labelledby="scenario-title">
+        <div class="section-heading">
+          <div><p class="section-no">03 / Same skill, different artifacts</p><h2 id="scenario-title">Four compact scenarios</h2></div>
+          <p class="count-note">15 returned artifacts · no selection</p>
+        </div>
+        <div class="scenario-grid">
+          <article>
+            <div class="scenario-label"><span>A</span><div><h3>Interface Card</h3><p>Complete responsive HTML</p></div><a href="./runs/interface-card/">Open ↗</a></div>
+            <iframe class="gallery-frame" loading="lazy" src="./runs/interface-card/" title="Interface Card candidates"></iframe>
+          </article>
+          <article>
+            <div class="scenario-label"><span>B</span><div><h3>Metric Story</h3><p>Complete inline SVG</p></div><a href="./runs/metric-story/">Open ↗</a></div>
+            <iframe class="gallery-frame" loading="lazy" src="./runs/metric-story/" title="Metric Story candidates"></iframe>
+          </article>
+          <article>
+            <div class="scenario-label"><span>C</span><div><h3>Launch Email</h3><p>Self-contained HTML email</p></div><a href="./runs/launch-email/">Open ↗</a></div>
+            <iframe class="gallery-frame" loading="lazy" src="./runs/launch-email/" title="Launch Email candidates"></iframe>
+          </article>
+          <article>
+            <div class="scenario-label"><span>D</span><div><h3>Maze Policy</h3><p>One JavaScript function</p></div><a href="./runs/maze-policy/">Open ↗</a></div>
+            <iframe class="gallery-frame" loading="lazy" src="./runs/maze-policy/" title="Procedural Maze Policy candidates"></iframe>
+          </article>
+        </div>
+      </section>
+
+      <section id="try" class="try-section" aria-labelledby="try-title">
+        <div><p class="section-no">04 / Judge quick start</p><h2 id="try-title">Install once. Use in any repository.</h2><p>Requirements: Codex CLI, Node.js 18 or newer, and macOS, Linux, or Windows through WSL. Native Windows symlink creation may require Developer Mode or elevated permissions.</p></div>
+        <div class="steps">
+          <pre><code>git clone &lt;PUBLIC_REPOSITORY_URL&gt;
+cd ZipZip
+npm install
+npm run zipzip:install</code></pre>
+          <pre><code>cd your-project
+/zipzip src/card.html — Create four bold,
+accessible directions. --count 4</code></pre>
+          <pre><code># Browse this committed demo locally
+npm run judge-demo
+# http://127.0.0.1:4174/</code></pre>
+        </div>
+      </section>
+
+      <section class="model-note">
+        <p class="section-no">Model roles</p>
+        <p>This repository and submission package were built and refined through Codex using GPT-5.6. The installed skill’s fast candidate fan-out uses the separately configured <strong>Codex Spark</strong> model. They are distinct roles and distinct models.</p>
+      </section>
+    </main>
+
+    <footer><img src="./assets/zipzip-logo.svg" alt="ZipZip" /><p>Broaden the search space before choosing a direction.</p></footer>
+  </body>
+</html>

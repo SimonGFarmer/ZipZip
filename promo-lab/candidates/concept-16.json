@@ -1,0 +1,63 @@
+{
+  "title": "One cue, many spotlights",
+  "concept": "A stage-inspired screen choreography where a single ZipZip target is introduced with one dramatic pool of light, then invited into multiple timed variations before one version steps into the full stage for instant selection.",
+  "duration_seconds": 38,
+  "format": "16:9",
+  "tone": [
+    "dramatic",
+    "playful",
+    "high-contrast",
+    "experimental"
+  ],
+  "slides": [
+    {
+      "time": "0:00-0:06",
+      "beat": "Dark house, single entrance",
+      "visual": "The screen starts black. A single ZipZip prompt block glows into frame like a stage spotlight, while the rest stays deep shadow.",
+      "onscreen": "One idea enters.",
+      "motion": "Hard snap-in with slow orbital camera tilt around the prompt, holding on a precise silhouette.",
+      "audio": "Single low kick with tape hiss, then a faint shimmer tone."
+    },
+    {
+      "time": "0:06-0:12",
+      "beat": "Command as cue",
+      "visual": "A hand writes "/zipzip make 16" in a giant UI overlay; the words flicker in magenta then lock in place. Neon signage-style glow pulses around the text. ",
+      "onscreen": "Say it once. Watch it branch.",
+      "motion": "Text types in with staccato beats, then the cursor pauses and blinks like a held breath before release.",
+      "audio": "Percussive sequence begins: low clap, snap, metallic hi-hat, then a short rising arpeggio."
+    },
+    {
+      "time": "0:12-0:20",
+      "beat": "Controlled divergence",
+      "visual": "The target bursts into 8 visible variants arranged like a runway in darkness: bold color blocks, stark silhouettes, and UI variations arrive in timed diagonal sweeps.",
+      "onscreen": "8 directions. 8 ways to move. All intentional.",
+      "motion": "Tiles slide in from different edges with intentional pauses between arrivals; each lands, glows, and settles.",
+      "audio": "Layered clicks sync to each tile’s arrival, creating a playful syncopated rhythm."
+    },
+    {
+      "time": "0:20-0:27",
+      "beat": "Discard and keep",
+      "visual": "Broken/low-quality variants dim into the shadows while stable variants rise like dancers one step forward, still in negative space.",
+      "onscreen": "Only what works stays lit.",
+      "motion": "A narrow horizontal beam sweeps across, sweeping rejected cards into black and clearing space for winners.",
+      "audio": "Rhythm tightens; a low thud marks each elimination and a brighter tone marks each kept card."
+    },
+    {
+      "time": "0:27-0:32",
+      "beat": "Audience-ready edit",
+      "visual": "The surviving cards rotate into a circular arrangement; one stands at the center stage as the scene shifts to Op-Art geometry and disco gradients.",
+      "onscreen": "From many to one. Seamless.",
+      "motion": "Cyclic motion decelerates into a held center, then one finalist pulses forward with a slow, theatrical zoom.",
+      "audio": "Percussion drops to a single sustained bright tone with subtle reverb."
+    },
+    {
+      "time": "0:32-0:38",
+      "beat": "Exit with identity",
+      "visual": "Final version expands to full frame as surrounding stage lights go dark one by one, ending in sharp ZipZip lockup with two compact Z marks and a neon stroke underline.",
+      "onscreen": "ZipZip — one idea. Infinite clean exits.",
+      "motion": "Everything collapses to black except the final card, then a soft fade-out beat leaves a clean afterimage of the logo.",
+      "audio": "Single dramatic hit, brief decay, then one final heartbeat-like click."
+    }
+  ],
+  "closing_line": "One cue. Many spotlights. ZipZip gives every idea a stage."
+}

@@ -1,0 +1,58 @@
+{
+  "title": "One prompt, many rooms",
+  "concept": "A people-first cinematic film where a single starting target becomes a shared board of expressive, practical candidate outcomes, ending in one polished release-ready direction.",
+  "duration_seconds": 34,
+  "format": "16:9",
+  "tone": ["welcoming", "rhythmic", "confident", "human"],
+  "slides": [
+    {
+      "time": "0:00-0:05",
+      "beat": "Entry portal",
+      "visual": "A single blank project frame appears in a quiet, warmly lit workspace. A small group of floating icons pulses like an invitation, all eyes settling on one central task card.",
+      "onscreen": "One direction, one starting point.",
+      "motion": "Slow push-in to the task card, then a gentle reveal of guiding lines radiating outward.",
+      "audio": "Single soft bell tone, then subtle ambient room tone."
+    },
+    {
+      "time": "0:05-0:11",
+      "beat": "The catalyst",
+      "visual": "A simple command phrase is typed with a confident hand gesture; the command echoes through the frame like a ripple.",
+      "onscreen": "Ask ZipZip. Show results.",
+      "motion": "Text types, then the ripple expands into a radial grid formation.",
+      "audio": "Short synth rise with gentle percussive ticks."
+    },
+    {
+      "time": "0:11-0:19",
+      "beat": "Collective variation",
+      "visual": "From the center, 12 thumbnails emerge, each a different style direction (editor-first, cinematic, playful, minimal), arranged as a welcoming circle that gradually pulses like a choir response.",
+      "onscreen": "Many directions, one intent.",
+      "motion": "Tiles bloom in concentric waves, each settling with a tiny overshoot and settling into a stable rhythm.",
+      "audio": "Layered clicks form a warm, syncopated groove."
+    },
+    {
+      "time": "0:19-0:26",
+      "beat": "Quality choreography",
+      "visual": "Three weak candidates fade while the strongest six brighten; a slim path of light draws through the passing options toward a clear shortlist.",
+      "onscreen": "Only useful results move forward.",
+      "motion": "The grid sorts from left to right in a calm, linear sweep like traffic lanes, then snaps into a focused row.",
+      "audio": "The groove tightens, adding a lower pad and clearer pulse."
+    },
+    {
+      "time": "0:26-0:31",
+      "beat": "Deliberate pick",
+      "visual": "One finalist grows from the row into the full frame; the team cursor settles over a single card and confirms.",
+      "onscreen": "Pick one. Launch with intent.",
+      "motion": "The chosen frame scales smoothly from tile to hero while surrounding options blur and drift aside.",
+      "audio": "A warm riser resolves into one bright chord."
+    },
+    {
+      "time": "0:31-0:34",
+      "beat": "Open invitation",
+      "visual": "Final shot: ZipZip mark appears with three small successful variations arranged in a supportive rail below it, inviting iteration.",
+      "onscreen": "ZipZip: many futures, one clear path.",
+      "motion": "Clean hard cut to centered logo, then a gentle breathing scale and fade-out.",
+      "audio": "Single bright hit and soft tail."
+    }
+  ],
+  "closing_line": "One idea. Many possibilities. One team."
+}

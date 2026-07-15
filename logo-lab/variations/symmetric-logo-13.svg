@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 320" role="img" aria-labelledby="title">
+  <title id="title">ZipZip</title>
+  <defs>
+    <linearGradient id="mechanism-coolant" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9de6ff" />
+      <stop offset="45%" stop-color="#67f0d4" />
+      <stop offset="100%" stop-color="#f7fcff" />
+    </linearGradient>
+    <g id="zip-symmetry-module" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path
+        d="M24 24 L228 24 L300 96 L228 168 L24 168 L0 96 Z"
+        fill="#05080f"
+        stroke="#6ef4ff"
+        stroke-width="10"
+      />
+      <path
+        d="M48 96 L276 96"
+        stroke="#f8fbff"
+        stroke-width="7"
+        opacity="0.88"
+      />
+      <path
+        d="M72 24 V168"
+        stroke="#9ef2ff"
+        stroke-width="5"
+        opacity="0.65"
+      />
+      <path
+        d="M252 24 V168"
+        stroke="#9ef2ff"
+        stroke-width="5"
+        opacity="0.65"
+      />
+      <circle cx="24" cy="96" r="12" fill="url(#mechanism-coolant)" stroke="none" />
+      <circle cx="300" cy="96" r="12" fill="url(#mechanism-coolant)" stroke="none" />
+      <path
+        d="M96 44 H204 A14 14 0 0 1 218 58 V134 A14 14 0 0 1 204 148 H96 A14 14 0 0 1 82 134 V58 A14 14 0 0 1 96 44 Z"
+        fill="#0a101d"
+        stroke="#89f3ff"
+        stroke-width="5"
+        opacity="0.9"
+      />
+      <path
+        d="M132 44 C118 61 124 82 132 86"
+        stroke="#d6faff"
+        stroke-width="4"
+        fill="none"
+        opacity="0.85"
+      />
+      <path
+        d="M168 44 C182 61 176 82 168 86"
+        stroke="#d6faff"
+        stroke-width="4"
+        fill="none"
+        opacity="0.85"
+      />
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="320" fill="#06080d" />
+
+  <g>
+    <g transform="translate(180 76)">
+      <use href="#zip-symmetry-module" />
+    </g>
+    <g transform="translate(1600 76) scale(-1 1)">
+      <use href="#zip-symmetry-module" />
+    </g>
+  </g>
+
+  <text
+    x="50%"
+    y="205"
+    text-anchor="middle"
+    fill="#f6fbff"
+    font-family="Segoe UI, Arial, Helvetica, sans-serif"
+    font-size="146"
+    font-weight="700"
+    letter-spacing="-5"
+    dominant-baseline="middle"
+  >ZipZip</text>
+</svg>

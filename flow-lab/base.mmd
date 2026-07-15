@@ -1,0 +1,13 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#080a0f","primaryColor":"#101a1d","primaryTextColor":"#eef7f3","primaryBorderColor":"#76e8c1","lineColor":"#76e8c1","secondaryColor":"#17232a","tertiaryColor":"#0d1318","fontFamily":"Arial"}}}%%
+flowchart LR
+    Z["ZipZip<br/>one creative target"] --> V{"many distinct<br/>variations"}
+    V --> G["viability gate"]
+    G --> P["approved ideas"]
+    classDef source fill:#101a1d,stroke:#76e8c1,stroke-width:2px,color:#eef7f3
+    classDef burst fill:#1b1430,stroke:#b691ff,stroke-width:2px,color:#f2ecff
+    classDef gate fill:#17232a,stroke:#78c9ff,stroke-width:2px,color:#e9f7ff
+    classDef result fill:#10231d,stroke:#a6ffd9,stroke-width:3px,color:#f1fff9
+    class Z source
+    class V burst
+    class G gate
+    class P result

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" role="img" aria-labelledby="title desc">
+  <title id="title">ZipZip</title>
+  <desc>Refined ZipZip identity lockup with a disciplined two-Z technical symbol and typographic wordmark.</desc>
+
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <g stroke="#8f9692" stroke-width="1.5" opacity="0.18">
+      <path d="M210 88 H690" />
+      <path d="M450 44 V132" />
+    </g>
+
+    <g stroke="#adb6af" stroke-width="20">
+      <path d="M210 44 L370 44 L270 132 L430 132" />
+      <path d="M690 44 L530 44 L630 132 L470 132" />
+    </g>
+
+    <g stroke="#f1f4f0" stroke-width="7.2" opacity="0.96">
+      <path d="M210 44 L370 44 L270 132 L430 132" />
+      <path d="M690 44 L530 44 L630 132 L470 132" />
+    </g>
+
+    <g stroke="#8d9690" stroke-width="2.2" opacity="0.82">
+      <path d="M214 36 L228 36" />
+      <path d="M352 36 L366 36" />
+      <path d="M414 140 L428 140" />
+      <path d="M272 140 L286 140" />
+      <path d="M474 140 L488 140" />
+      <path d="M612 140 L626 140" />
+      <path d="M686 36 L700 36" />
+      <path d="M548 36 L562 36" />
+    </g>
+
+    <g fill="#d7ddd8" opacity="0.84">
+      <circle cx="210" cy="44" r="2.3" />
+      <circle cx="370" cy="44" r="2.3" />
+      <circle cx="270" cy="132" r="2.3" />
+      <circle cx="430" cy="132" r="2.3" />
+      <circle cx="690" cy="44" r="2.3" />
+      <circle cx="530" cy="44" r="2.3" />
+      <circle cx="630" cy="132" r="2.3" />
+      <circle cx="470" cy="132" r="2.3" />
+    </g>
+  </g>
+
+  <text
+    x="450"
+    y="224"
+    text-anchor="middle"
+    fill="#eef3ee"
+    font-family="'Bahnschrift', 'Segoe UI', 'Avenir Next', 'Avenir', 'Trebuchet MS', Arial, sans-serif"
+    font-size="78"
+    font-weight="500"
+    letter-spacing="0.08em"
+  >ZipZip</text>
+</svg>

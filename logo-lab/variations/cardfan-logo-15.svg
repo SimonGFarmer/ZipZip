@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 420" role="img" aria-labelledby="zipzip-title">
+  <title id="zipzip-title">ZipZip</title>
+
+  <defs>
+    <linearGradient id="cardStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b7ecff" />
+      <stop offset="100%" stop-color="#82bdff" />
+    </linearGradient>
+  </defs>
+
+  <g fill="none" stroke="url(#cardStroke)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect data-card="true" x="190" y="88" width="178" height="236" rx="22" transform="rotate(-30 279 206)" />
+    <rect data-card="true" x="320" y="78" width="176" height="236" rx="22" transform="rotate(-18 408 196)" />
+    <rect data-card="true" x="455" y="68" width="176" height="236" rx="22" transform="rotate(-8 543 190)" />
+    <rect data-card="true" data-selected="true" x="586" y="48" width="188" height="244" rx="22" fill="#f0f5c9" stroke="#f8ffd8" stroke-width="7" transform="rotate(-1 680 170)" />
+    <rect data-card="true" x="722" y="76" width="176" height="236" rx="22" transform="rotate(9 810 194)" />
+    <rect data-card="true" x="870" y="82" width="178" height="236" rx="22" transform="rotate(21 959 200)" />
+  </g>
+
+  <text
+    x="700"
+    y="356"
+    text-anchor="middle"
+    fill="#eef7ff"
+    font-family="Impact, 'Arial Black', 'Trebuchet MS', 'Helvetica Neue', sans-serif"
+    font-size="142"
+    font-weight="700"
+    letter-spacing="-7"
+    dominant-baseline="middle"
+  >ZipZip</text>
+</svg>

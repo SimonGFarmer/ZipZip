@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05080a" />
+    <meta
+      name="description"
+      content="A WebGL2 hero-shader harness built around one replaceable tileEffect function."
+    />
+    <title>ZipZip — Tile Effect Harness</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="shader-canvas" aria-hidden="true"></canvas>
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="wordmark" href="#top" aria-label="ZipZip home">
+          <span class="wordmark-mark" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </span>
+          <span>ZIPZIP</span>
+        </a>
+
+        <div class="runtime-pill" id="runtime-pill" role="status" aria-live="polite">
+          <span class="runtime-light"></span>
+          <span id="runtime-label">INITIALIZING</span>
+          <span class="runtime-divider"></span>
+          <span id="fps-label">-- FPS</span>
+        </div>
+      </header>
+
+      <main id="top" class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span>01</span> Single-function shader laboratory</p>
+          <h1>One seam.<br /><em>Endless surfaces.</em></h1>
+          <p class="hero-deck">
+            A stable WebGL2 field carries timing, traversal, and rendering. The geometry,
+            material, and light inside every tile belong to one replaceable function.
+          </p>
+          <div class="hero-actions">
+            <button class="primary-action" id="focus-target" type="button">
+              Inspect target
+              <span aria-hidden="true">↗</span>
+            </button>
+            <div class="target-caption">
+              <span>Mutation seam</span>
+              <code>tileEffect(TileContext)</code>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-index" aria-hidden="true">
+          <span>WEBGL2 / GLSL ES 3.00</span>
+          <span>FUNCTION-LEVEL VARIATION</span>
+          <span>HOT-SWAP SAFE</span>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <p>Move the pointer through the field.</p>
+        <p><kbd>R</kbd> reload <kbd>D</kbd> debug <kbd>Space</kbd> pause</p>
+      </footer>
+    </div>
+
+    <aside class="lab-panel" id="lab-panel" aria-label="Shader harness controls">
+      <div class="panel-heading">
+        <div>
+          <p class="panel-kicker">Harness controls</p>
+          <h2>Tile field</h2>
+        </div>
+        <button class="icon-button" id="toggle-panel" type="button" aria-label="Collapse controls">
+          <span aria-hidden="true">−</span>
+        </button>
+      </div>
+
+      <div class="panel-body">
+        <div class="control-row">
+          <label for="tile-size">Tile size</label>
+          <output id="tile-size-value" for="tile-size">58 px</output>
+          <input id="tile-size" type="range" min="30" max="92" step="1" value="58" />
+        </div>
+
+        <div class="control-row">
+          <label for="speed">Wave speed</label>
+          <output id="speed-value" for="speed">0.11</output>
+          <input id="speed" type="range" min="0.025" max="0.28" step="0.005" value="0.11" />
+        </div>
+
+        <div class="control-row">
+          <label for="direction">Direction</label>
+          <output id="direction-value" for="direction">32°</output>
+          <input id="direction" type="range" min="-180" max="180" step="1" value="32" />
+        </div>
+
+        <div class="control-row">
+          <label for="wave-width">Wave width</label>
+          <output id="wave-width-value" for="wave-width">0.13</output>
+          <input id="wave-width" type="range" min="0.055" max="0.24" step="0.005" value="0.13" />
+        </div>
+
+        <div class="control-row">
+          <label for="intensity">Tile intensity</label>
+          <output id="intensity-value" for="intensity">1.00</output>
+          <input id="intensity" type="range" min="0.25" max="1.55" step="0.05" value="1" />
+        </div>
+
+        <div class="panel-actions">
+          <button class="panel-button" id="pause-button" type="button">
+            <span class="button-icon" aria-hidden="true">Ⅱ</span>
+            <span id="pause-label">Pause</span>
+          </button>
+          <button class="panel-button" id="reload-button" type="button">
+            <span class="button-icon" aria-hidden="true">↻</span>
+            Reload
+          </button>
+          <button class="panel-button panel-button-wide" id="debug-button" type="button">
+            <span class="button-icon" aria-hidden="true">◫</span>
+            <span>View:</span>
+            <strong id="debug-label">Beauty</strong>
+          </button>
+        </div>
+
+        <label class="toggle-row" for="auto-reload">
+          <span>
+            <strong>Watch shader file</strong>
+            <small>Keep the last valid program on compile errors</small>
+          </span>
+          <input id="auto-reload" type="checkbox" checked />
+          <i aria-hidden="true"></i>
+        </label>
+
+        <button class="target-card" id="target-card" type="button">
+          <span class="target-card-topline">
+            <span><i></i> Active target</span>
+            <span>GLSL</span>
+          </span>
+          <code>shaders/hero.frag.glsl</code>
+          <strong>tileEffect(TileContext tile)</strong>
+          <span class="target-card-foot">Geometry · material · lighting · opacity</span>
+        </button>
+      </div>
+    </aside>
+
+    <section class="contract-drawer" id="contract-drawer" aria-hidden="true">
+      <button class="drawer-scrim" id="drawer-scrim" type="button" aria-label="Close target contract"></button>
+      <div class="drawer-card" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+        <div class="drawer-header">
+          <div>
+            <p class="panel-kicker">Spark mutation contract</p>
+            <h2 id="drawer-title">Only replace <code>tileEffect</code></h2>
+          </div>
+          <button class="icon-button" id="close-drawer" type="button" aria-label="Close target contract">×</button>
+        </div>
+        <div class="contract-grid">
+          <div>
+            <span>Input</span>
+            <strong><code>TileContext</code></strong>
+            <p>Square-local coordinates, tile identity, persistent state endpoints, pointer, time, phase, wave, and morph.</p>
+          </div>
+          <div>
+            <span>Output</span>
+            <strong><code>vec4(rgb, opacity)</code></strong>
+            <p>Finite linear RGB and straight alpha. The harness owns final compositing and color output.</p>
+          </div>
+          <div>
+            <span>Freedom</span>
+            <strong>Full tile design</strong>
+            <p>Compose provided SDF helpers or inline math; calculate geometry, materials, and lighting here.</p>
+          </div>
+          <div>
+            <span>Invariant</span>
+            <strong>Function boundary</strong>
+            <p>Do not alter uniforms, context construction, traversal, debug views, or the final render pipeline.</p>
+          </div>
+        </div>
+        <pre><code><span>vec4</span> tileEffect(TileContext tile) {
+  <i>// This body is the complete ZipZip target.</i>
+  <i>// Return straight-alpha color in linear space.</i>
+}</code></pre>
+        <p class="drawer-note">File changes reload automatically. A failed shader compile leaves the last valid render running.</p>
+      </div>
+    </section>
+
+    <section class="shader-error" id="shader-error" aria-hidden="true" aria-live="assertive">
+      <div class="error-heading">
+        <div><span></span> Shader compile error — last valid version retained</div>
+        <button id="dismiss-error" type="button">Dismiss</button>
+      </div>
+      <pre id="shader-error-log"></pre>
+    </section>
+
+    <section class="fatal-message" id="fatal-message" aria-hidden="true" role="alert">
+      <p>WEBGL2 UNAVAILABLE</p>
+      <h2>This harness needs a browser with WebGL2 enabled.</h2>
+      <pre id="fatal-log"></pre>
+    </section>
+
+    <button class="variation-launcher" id="variation-launcher" type="button" aria-haspopup="dialog">
+      <span class="variation-launcher-light" aria-hidden="true"></span>
+      Variations
+      <strong id="variation-count">0</strong>
+    </button>
+
+    <section class="variation-wall" id="variation-wall" aria-hidden="true">
+      <div class="variation-wall-header">
+        <div>
+          <p class="panel-kicker">Live output discovery</p>
+          <h2>Variation wall <span id="variation-wall-count">0 ready</span></h2>
+        </div>
+        <div class="variation-wall-actions">
+          <span id="variation-watch-status"><i></i> Evaluating <code>candidates/*.glsl</code></span>
+          <button class="icon-button" id="close-variation-wall" type="button" aria-label="Close variation wall">×</button>
+        </div>
+      </div>
+      <div class="variation-stage" id="variation-stage">
+        <canvas id="variation-canvas" aria-label="Live previews of generated shader variations"></canvas>
+        <div class="variation-grid" id="variation-grid"></div>
+        <div class="variation-empty" id="variation-empty">
+          <strong>Waiting for functions</strong>
+          <span>Write a complete <code>tileEffect</code> function to <code>variations/name.glsl</code>.</span>
+        </div>
+      </div>
+    </section>
+
+    <script type="module" src="./app.js"></script>
+    <script type="module" src="./variant-wall.js"></script>
+  </body>
+</html>

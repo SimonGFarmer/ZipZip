@@ -1,0 +1,29 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#080a0f","primaryColor":"#111923","primaryTextColor":"#e9fff8","primaryBorderColor":"#6de5bf","lineColor":"#6de5bf","fontFamily":"Source Sans 3","edgeLabelBackground":"#06080c"}}}%%
+flowchart LR
+    Seed["ZipZip Core Concept"] -->|split| Lattice[["Mechanism Lattice"]]
+    subgraph BurstField["Mechanism Burst"]
+        Lattice -->|material| Material["Material Fork"]
+        Lattice -->|motion| Motion["Motion Fork"]
+        Lattice -->|join| Joint["Joint Fork"]
+    end
+    Material --> Gate{"Ready?"}
+    Motion --> Gate
+    Joint --> Gate
+    Gate -->|clear| ZipSet["ZipZip Viable Results"]
+
+    classDef source fill:#0f1820,stroke:#6de5bf,stroke-width:2px,color:#e8fff8,stroke-dasharray:2 2
+    classDef lattice fill:#151e2b,stroke:#8ef7d8,stroke-width:2px,color:#d7fff2
+    classDef branch fill:#0b151e,stroke:#5fc5ff,stroke-width:2px,color:#edfaff
+    classDef gate fill:#111f18,stroke:#7dffb0,stroke-width:3px,color:#eafff4
+    classDef output fill:#17252f,stroke:#6de5bf,stroke-width:3px,color:#f4fffb
+
+    class Seed source
+    class Lattice lattice
+    class Material,Motion,Joint branch
+    class Gate gate
+    class ZipSet output
+
+    linkStyle 0 stroke:#6de5bf,stroke-width:2px
+    linkStyle 1,2,3 stroke:#5fc5ff,stroke-width:2px,stroke-dasharray:2 3
+    linkStyle 4,5,6 stroke:#7dffb0,stroke-width:2px
+    linkStyle 7 stroke:#99ffb4,stroke-width:3px

@@ -1,0 +1,62 @@
+{
+  "title": "One grain, many voices",
+  "concept": "A restrained, materially poetic film where one rough scan becomes a living object: each generated variation reveals a different age, touch, and character, then distills to one result that feels like the right choice, not just the sharpest.",
+  "duration_seconds": 36,
+  "format": "16:9",
+  "tone": [
+    "textured",
+    "intentional",
+    "fast"
+  ],
+  "slides": [
+    {
+      "time": "0:00-0:05",
+      "beat": "The starting mark",
+      "visual": "A single rough texture card fills the screen: a hand-drawn seam, faint scratches, and soft light catching old varnish in a narrow editor frame, with the rest of the screen in subdued shadows.",
+      "onscreen": "One object. Many futures.",
+      "motion": "Slow macro dolly-in over the seam and a barely visible breath-like shimmer in the material.",
+      "audio": "A low breath pulse with one soft stone-on-stone tick."
+    },
+    {
+      "time": "0:05-0:11",
+      "beat": "One prompt, many outcomes",
+      "visual": "The typed line appears: '/zipzip make 7 variations'. It lands in the UI like ink, then the object fractures into seven imperfect, hand-touched branches radiating outward.",
+      "onscreen": "Ask once. Watch it bloom.",
+      "motion": "Branches unfold in a staggered arc, each drifting into place with slight asymmetry and different material grain.",
+      "audio": "Seven short clicks, each offset by breath-length timing."
+    },
+    {
+      "time": "0:11-0:18",
+      "beat": "Material truths",
+      "visual": "Cards resolve into concrete variations: weathered paper, cracked plaster, matte metal, soft resin, brushed ceramic, damp stone, and aged timber. Each carries visible touch marks and subtle irregular edges.",
+      "onscreen": "Every variation has a history.",
+      "motion": "A gentle clockwise swirl slows into a hand-held style settle, like a studio tabletop camera.",
+      "audio": "Soft taps become a warm, irregular rhythm with muted glassy overtones."
+    },
+    {
+      "time": "0:18-0:25",
+      "beat": "Quiet test",
+      "visual": "A slim viability ring sweeps across cards: unstable frames blur at the edge, valid shots sharpen and glow with true shadow depth and legible forms.",
+      "onscreen": "Only viable ideas move forward.",
+      "motion": "Gate-like sweep, cards rejected sink into dusted blur while the strongest candidates hold and rise a little.",
+      "audio": "Percussive ticks narrow into a cleaner low tone with metallic resonance."
+    },
+    {
+      "time": "0:25-0:31",
+      "beat": "Intentional choice",
+      "visual": "Three survivors remain, each showing a different emotional register: calm, weathered, and tender. The final pick expands gently to full frame and retains its subtle flaws.",
+      "onscreen": "Choose the one that feels real.",
+      "motion": "Slow magnetic pull to center, with a soft landing breath and micro-rattle settling into stillness.",
+      "audio": "A single low swell resolves into a warm, ringing note."
+    },
+    {
+      "time": "0:31-0:36",
+      "beat": "Signature",
+      "visual": "Final frame: chosen result beside the ZipZip wordmark, flanked by two imperfect Z marks etched into brushed metal, faint fingerprints still visible.",
+      "onscreen": "ZipZip — one prompt, many grounded possibilities.",
+      "motion": "Gentle hold, then tiny paper-texture grain rolls inward and fades to clean dark.",
+      "audio": "A final soft chime with a short wooden decay."
+    }
+  ],
+  "closing_line": "Precision gives form. Imperfection gives meaning."
+}

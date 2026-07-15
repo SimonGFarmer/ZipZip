@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" role="img" aria-labelledby="title">
+  <title id="title">ZipZip</title>
+
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <g transform="translate(0 0)">
+      <path d="M220 62 L420 62 L320 160 L520 160" stroke="#6f756f" stroke-width="2.4" opacity="0.24" />
+      <path d="M740 62 L540 62 L640 160 L440 160" stroke="#6f756f" stroke-width="2.4" opacity="0.24" />
+
+      <path d="M222 54 L432 54 L326 168 L536 168" stroke="#9fa5a0" stroke-width="14" />
+      <path d="M738 54 L548 54 L654 168 L454 168" stroke="#9fa5a0" stroke-width="14" />
+
+      <path d="M220 50 L430 50 L322 172 L532 172" stroke="#ecf2ec" stroke-width="7.6" opacity="0.97" />
+      <path d="M740 50 L528 50 L636 172 L444 172" stroke="#ecf2ec" stroke-width="7.6" opacity="0.97" />
+    </g>
+
+    <g stroke="#8b928d" stroke-width="2.0" opacity="0.72">
+      <path d="M224 42 L238 42" />
+      <path d="M402 42 L416 42" />
+      <path d="M424 182 L438 182" />
+      <path d="M246 182 L260 182" />
+      <path d="M736 42 L720 42" />
+      <path d="M558 42 L572 42" />
+      <path d="M740 182 L754 182" />
+      <path d="M512 182 L526 182" />
+    </g>
+  </g>
+
+  <text
+    x="480"
+    y="204"
+    text-anchor="middle"
+    dominant-baseline="alphabetic"
+    fill="#edf4ed"
+    font-family=""Avenir Next", "Avenir", "Nunito Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif"
+    font-size="56"
+    font-weight="560"
+    letter-spacing="0.7"
+  >
+    ZipZip
+  </text>
+</svg>

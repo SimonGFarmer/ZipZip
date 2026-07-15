@@ -1,0 +1,30 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#090b12","primaryColor":"#0f141c","primaryTextColor":"#eaf8fb","primaryBorderColor":"#5de2c6","lineColor":"#76e6ff","fontFamily":""},"flowchart":{"curve":"basis","padding":18,"nodeSpacing":60,"rankSpacing":60}}}%%
+flowchart LR
+    S["ZipZip\none target"] --> F{"distorted\nidea field"}
+    F --> P((constraint\noperators))
+    P --> C{{"branching\npressure"}}
+    C --> V["viable\nforms"]
+    C --> R["ambient\nnoise"]
+    R -.-> P
+    V --> U["usable\noutcomes"]
+
+    classDef source fill:#0f141c,stroke:#5de2c6,stroke-width:2px,color:#eaf8fb
+    classDef field fill:#141226,stroke:#8ea6ff,stroke-width:2px,color:#ecf2ff
+    classDef kernel fill:#142a2f,stroke:#74e7c0,stroke-width:2px,color:#e8f8f2
+    classDef decision fill:#2d1f3a,stroke:#ff7bc8,stroke-width:2.5px,color:#ffe6f9
+    classDef result fill:#112b1e,stroke:#7cf6a8,stroke-width:3px,color:#eaffef
+    classDef residue fill:#12151f,stroke:#5c6772,stroke-width:1.5px,color:#aeb9c3
+
+    class S source
+    class F field
+    class P kernel
+    class C decision
+    class V result
+    class R residue
+    class U result
+
+    linkStyle 1 stroke:#8ea6ff,stroke-width:2px
+    linkStyle 2 stroke:#74e7c0,stroke-width:2px
+    linkStyle 3 stroke:#ff7bc8,stroke-width:2px
+    linkStyle 4 stroke:#6f7680,stroke-width:1.8px,stroke-dasharray:4 4
+    linkStyle 5 stroke:#7cf6a8,stroke-width:2.5px

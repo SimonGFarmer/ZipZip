@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 300" role="img" aria-labelledby="title">
+  <title>ZipZip</title>
+  <defs>
+    <linearGradient id="sigPrimary" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b6f2ff" />
+      <stop offset="55%" stop-color="#7fe7ff" />
+      <stop offset="100%" stop-color="#ffdca6" />
+    </linearGradient>
+    <linearGradient id="sigSecondary" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#93d8ff" />
+      <stop offset="50%" stop-color="#5fc5ff" />
+      <stop offset="100%" stop-color="#9aeeff" />
+    </linearGradient>
+  </defs>
+
+  <g fill="none" transform="translate(80 0)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 180 C120 70 220 70 300 180 C380 290 500 290 580 180 C650 84 760 72 830 160 C900 248 1010 248 1080 178" stroke="url(#sigSecondary)" stroke-width="28" opacity="0.55" />
+    <path d="M40 180 C120 70 220 70 300 180 C380 290 500 290 580 180 C650 84 760 72 830 160 C900 248 1010 248 1080 178" stroke="url(#sigPrimary)" stroke-width="16" />
+    <path d="M220 210 C300 120 420 180 490 180 C560 180 620 120 690 210" stroke="#f2fbff" stroke-width="6" opacity="0.8" />
+
+    <circle cx="300" cy="180" r="8" fill="#f2fbff" />
+    <circle cx="580" cy="180" r="8" fill="#f2fbff" />
+    <circle cx="830" cy="160" r="8" fill="#ffdca6" />
+    <circle cx="1030" cy="178" r="10" fill="#ffdca6" />
+  </g>
+
+  <g fill="none" transform="translate(0 16)" stroke="#f5f9ff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M560 74 H704 L578 226 H708" />
+    <path d="M744 74 V226" />
+    <path d="M726 64 H762" />
+    <circle cx="744" cy="42" r="7" fill="#f5f9ff" />
+
+    <path d="M784 74 V226 M784 74 H906 C976 74 976 226 906 226 H784" />
+
+    <path d="M958 74 H1088 L976 226 H1090" />
+
+    <path d="M1128 74 V226" />
+    <path d="M1110 64 H1150" />
+    <circle cx="1130" cy="42" r="7" fill="#f5f9ff" />
+
+    <path d="M1178 74 V226 M1230 74 C1322 74 1322 226 1230 226 H1178" />
+    <path d="M1160 226 H1315" />
+  </g>
+</svg>

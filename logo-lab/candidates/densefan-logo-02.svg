@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 250" role="img" aria-labelledby="title">
+  <title>ZipZip</title>
+  <defs>
+    <style>
+      .cards {
+        fill: none;
+        stroke: #d8e4f5;
+        stroke-width: 3.4;
+        stroke-linecap: butt;
+        stroke-linejoin: bevel;
+      }
+      .selected {
+        fill: #f3f5f8;
+      }
+      .word {
+        fill: #f4f6f9;
+        font-family: "Averia Serif Libre", "Optima", "Garamond", "Baskerville", "Times New Roman", serif;
+        font-size: 150;
+        font-weight: 600;
+        letter-spacing: -9;
+      }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1000" height="250" fill="#0b0f14" />
+  <g transform="translate(500 108)">
+    <rect data-card="true" x="-300" y="-108" width="72" height="112" rx="3" class="cards" transform="rotate(-21)"/>
+    <rect data-card="true" x="-248" y="-111" width="72" height="112" rx="3" class="cards" transform="rotate(-12)"/>
+    <rect data-card="true" x="-196" y="-115" width="72" height="112" rx="3" class="cards" transform="rotate(-4)"/>
+    <rect data-card="true" x="-144" y="-116" width="72" height="112" rx="3" class="cards selected" data-selected="true" transform="rotate(1)"/>
+    <rect data-card="true" x="-92" y="-111" width="72" height="112" rx="3" class="cards" transform="rotate(10)"/>
+    <rect data-card="true" x="-40" y="-106" width="72" height="112" rx="3" class="cards" transform="rotate(20)"/>
+  </g>
+  <text x="500" y="204" text-anchor="middle" dominant-baseline="middle" class="word">ZipZip</text>
+</svg>

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-07-14T12-37-55-085Z-reinterpret-the-composition-visual-hierarchy",
+  "created_at": "2026-07-14T12:38:08.517Z",
+  "request": "Reinterpret the composition, visual hierarchy, and data-story direction of this complete SVG panel using only inline vectors and typography. Preserve every label, the July 8–14 period, and the exact values 128 builds, 96.8% successful, 2m 14s median build, and 42 deployments. Return complete SVG documents.",
+  "target": {
+    "source": "scenario-lab/metric-story/metric-story.svg",
+    "symbol": null,
+    "snapshot": "./target/source.svg"
+  },
+  "generation": {
+    "requested_count": 4,
+    "model": "gpt-5.3-codex-spark",
+    "reasoning_effort": "medium",
+    "specialist_resource": "zipzip.task-agnostic-specialists.v1"
+  },
+  "outputs": [
+    {
+      "id": "01",
+      "file": "./outputs/01.svg",
+      "kind": "image",
+      "specialist_id": "systems-architect"
+    },
+    {
+      "id": "02",
+      "file": "./outputs/02.svg",
+      "kind": "image",
+      "specialist_id": "field-theorist"
+    },
+    {
+      "id": "04",
+      "file": "./outputs/04.svg",
+      "kind": "image",
+      "specialist_id": "visual-provocateur"
+    }
+  ]
+}

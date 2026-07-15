@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+  <title id="title">ZipZip</title>
+  <desc id="desc">Dense six-card fan lockup above a centered ZipZip wordmark.</desc>
+
+  <rect x="0" y="0" width="1200" height="300" fill="#0b0d11" />
+
+  <defs>
+    <linearGradient id="selFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6d9ec5" />
+      <stop offset="100%" stop-color="#d9cfb0" />
+    </linearGradient>
+    <linearGradient id="cardStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8e2d6" />
+      <stop offset="100%" stop-color="#9aa7bb" />
+    </linearGradient>
+  </defs>
+
+  <g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.95">
+    <g transform="translate(600 42)">
+      <rect data-card="true" x="-333.5" y="0" width="94" height="126" rx="8" transform="rotate(-18)" fill="none" stroke="url(#cardStroke)" />
+      <rect data-card="true" x="-232.5" y="4" width="94" height="126" rx="8" transform="rotate(-11)" fill="none" stroke="url(#cardStroke)" />
+      <rect data-card="true" x="-131.5" y="3" width="94" height="126" rx="8" transform="rotate(-4)" fill="none" stroke="url(#cardStroke)" />
+      <rect data-card="true" x="-30.5" y="2" width="94" height="126" rx="8" transform="rotate(4)" fill="none" stroke="url(#cardStroke)" />
+      <rect data-card="true" data-selected="true" x="70.5" y="-6" width="94" height="126" rx="8" transform="rotate(11)" fill="url(#selFill)" stroke="#efe6c9" />
+      <rect data-card="true" x="171.5" y="0" width="94" height="126" rx="8" transform="rotate(18)" fill="none" stroke="url(#cardStroke)" />
+    </g>
+  </g>
+
+  <text x="600" y="234" text-anchor="middle" fill="#f7f1e6" font-family="Bodoni MT, Didot, 'Times New Roman', Georgia, serif" font-size="150" font-weight="700" letter-spacing="-8" dominant-baseline="middle">ZipZip</text>
+</svg>

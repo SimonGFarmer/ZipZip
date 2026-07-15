@@ -1,0 +1,1 @@
+The complete HTML email document is the mutation target. Preserve every factual statement and required call-to-action. Keep it self-contained, accessible, email-friendly, and free of remote assets, external fonts, trademarks, and copyrighted imagery.

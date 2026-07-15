@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 280" role="img" aria-labelledby="title">
+  <title>ZipZip</title>
+  <defs>
+    <linearGradient id="signalCore" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dff5ff" />
+      <stop offset="50%" stop-color="#8ad0ff" />
+      <stop offset="100%" stop-color="#ffd9a3" />
+    </linearGradient>
+    <linearGradient id="signalRing" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#8de1ff" />
+    </linearGradient>
+    <linearGradient id="wordMark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f4f8ff" />
+      <stop offset="100%" stop-color="#a7dbff" />
+    </linearGradient>
+  </defs>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path
+      d="M96 140 C154 50 256 50 314 140 C372 230 474 230 532 140"
+      stroke="url(#signalCore)"
+      stroke-width="18"
+    />
+    <path
+      d="M96 140 C154 230 256 230 314 140 C372 50 474 50 532 140"
+      stroke="url(#signalCore)"
+      stroke-width="18"
+    />
+    <path
+      d="M196 140 C236 100 278 100 318 140 C358 180 400 180 440 140"
+      stroke="url(#signalRing)"
+      stroke-width="8"
+      opacity="0.7"
+    />
+
+    <path
+      d="M314 50 C310 72 290 100 260 122 C220 152 220 184 260 204"
+      stroke="url(#signalCore)"
+      stroke-width="7"
+      opacity="0.9"
+    />
+    <path
+      d="M314 230 C318 208 338 180 368 158 C408 128 408 96 368 76"
+      stroke="url(#signalCore)"
+      stroke-width="7"
+      opacity="0.9"
+    />
+
+    <circle cx="314" cy="140" r="62" stroke="url(#signalRing)" stroke-width="4" stroke-dasharray="12 18" opacity="0.65" />
+    <circle cx="314" cy="140" r="26" stroke="url(#signalCore)" stroke-width="3" opacity="0.9" />
+
+    <circle cx="220" cy="140" r="8" fill="#eaf8ff" />
+    <circle cx="314" cy="140" r="8" fill="#eaf8ff" />
+    <circle cx="406" cy="140" r="8" fill="#eaf8ff" />
+  </g>
+
+  <text
+    x="640"
+    y="180"
+    fill="url(#wordMark)"
+    font-family="Didot, 'Bodoni MT', 'Times New Roman', Georgia, serif"
+    font-size="150"
+    font-weight="500"
+    letter-spacing="-6"
+    >
+    ZipZip
+  </text>
+</svg>

@@ -1,0 +1,33 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#080a0f","primaryColor":"#101723","primaryTextColor":"#eff6ff","primaryBorderColor":"#66f2d8","lineColor":"#80f3ff","secondaryColor":"#182535","tertiaryColor":"#0d1118","edgeLabelBackground":"#080a0f","fontFamily":"Avenir Next, 'Segoe UI', Arial","fontSize":"17px"}}}%%
+flowchart TD
+    Z["ZipZip seed"]:::seed
+    B{"one beat becomes many directions"}:::burst
+    P1["echo form"]:::idea
+    P2["drift form"]:::idea
+    P3["lightning form"]:::idea
+    V["viable form"]:::filter
+    U["usable result"]:::result
+
+    Z -->|focus| B
+    B --> P1
+    B --> P2
+    B --> P3
+    P1 --> V
+    P2 --> V
+    P3 --> V
+    V --> U
+
+    classDef seed fill:#101723,stroke:#66f2d8,stroke-width:2px,color:#eff6ff;
+    classDef burst fill:#20152f,stroke:#ff79da,stroke-width:2px,color:#ffeefe;
+    classDef idea fill:#1d2f44,stroke:#7ce6ff,stroke-width:2px,color:#e8fbff;
+    classDef filter fill:#1a2a1e,stroke:#8effb8,stroke-width:2px,color:#ebfff4;
+    classDef result fill:#14231a,stroke:#9ef2a8,stroke-width:3px,color:#f5fff9;
+
+    class Z seed
+    class B burst
+    class P1,P2,P3 idea
+    class V filter
+    class U result
+
+    linkStyle 0,1,2,3,4,5,6 stroke:#7ff2ee,stroke-width:1.8px;
+    linkStyle 1,2,3 stroke:#ff98d6,stroke-width:2px,stroke-dasharray:5 3;

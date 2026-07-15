@@ -1,0 +1,74 @@
+{
+  "variations": [
+    {
+      "id": "concept-01",
+      "name": "Concept 01",
+      "url": "./variations/concept-01.json"
+    },
+    {
+      "id": "concept-02",
+      "name": "Concept 02",
+      "url": "./variations/concept-02.json"
+    },
+    {
+      "id": "concept-04",
+      "name": "Concept 03",
+      "url": "./variations/concept-04.json"
+    },
+    {
+      "id": "concept-05",
+      "name": "Concept 04",
+      "url": "./variations/concept-05.json"
+    },
+    {
+      "id": "concept-06",
+      "name": "Concept 05",
+      "url": "./variations/concept-06.json"
+    },
+    {
+      "id": "concept-07",
+      "name": "Concept 06",
+      "url": "./variations/concept-07.json"
+    },
+    {
+      "id": "concept-08",
+      "name": "Concept 07",
+      "url": "./variations/concept-08.json"
+    },
+    {
+      "id": "concept-09",
+      "name": "Concept 08",
+      "url": "./variations/concept-09.json"
+    },
+    {
+      "id": "concept-10",
+      "name": "Concept 09",
+      "url": "./variations/concept-10.json"
+    },
+    {
+      "id": "concept-11",
+      "name": "Concept 10",
+      "url": "./variations/concept-11.json"
+    },
+    {
+      "id": "concept-12",
+      "name": "Concept 11",
+      "url": "./variations/concept-12.json"
+    },
+    {
+      "id": "concept-13",
+      "name": "Concept 12",
+      "url": "./variations/concept-13.json"
+    },
+    {
+      "id": "concept-14",
+      "name": "Concept 13",
+      "url": "./variations/concept-14.json"
+    },
+    {
+      "id": "concept-15",
+      "name": "Concept 14",
+      "url": "./variations/concept-15.json"
+    }
+  ]
+}

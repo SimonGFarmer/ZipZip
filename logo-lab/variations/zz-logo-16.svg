@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 250" role="img">
+  <title>ZipZip</title>
+  <defs>
+    <linearGradient id="zA" x1="120" y1="58" x2="420" y2="192" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9df2ff"/>
+      <stop offset="100%" stop-color="#48d3ff"/>
+    </linearGradient>
+    <linearGradient id="zB" x1="540" y1="58" x2="840" y2="192" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d7a7ff"/>
+      <stop offset="100%" stop-color="#8c64ff"/>
+    </linearGradient>
+  </defs>
+
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <g stroke="#283041" stroke-width="2" opacity="0.42">
+      <line x1="120" y1="42" x2="840" y2="42"/>
+      <line x1="120" y1="208" x2="840" y2="208"/>
+      <line x1="480" y1="42" x2="480" y2="208" opacity="0.28"/>
+      <line x1="130" y1="42" x2="130" y2="208" opacity="0.16"/>
+      <line x1="830" y1="42" x2="830" y2="208" opacity="0.16"/>
+    </g>
+
+    <g opacity="0.35" stroke="#d7e8ff" stroke-width="7">
+      <path d="M130 58 L420 58 L130 192 L420 192"/>
+      <path d="M540 58 L840 58 L540 192 L840 192"/>
+    </g>
+
+    <g stroke-width="18">
+      <path d="M130 58 L420 58 L130 192 L420 192" stroke="url(#zA)"/>
+      <path d="M540 58 L840 58 L540 192 L840 192" stroke="url(#zB)"/>
+    </g>
+
+    <g stroke="#eff7ff" stroke-width="3">
+      <path d="M170 58 L380 192"/>
+      <path d="M580 58 L790 192"/>
+      <line x1="400" y1="95" x2="540" y2="95"/>
+      <line x1="400" y1="155" x2="540" y2="155"/>
+    </g>
+
+    <g fill="#d8ebff" fill-opacity="0.85">
+      <circle cx="130" cy="58" r="3"/>
+      <circle cx="420" cy="58" r="3"/>
+      <circle cx="130" cy="192" r="3"/>
+      <circle cx="420" cy="192" r="3"/>
+      <circle cx="540" cy="58" r="3"/>
+      <circle cx="840" cy="58" r="3"/>
+      <circle cx="540" cy="192" r="3"/>
+      <circle cx="840" cy="192" r="3"/>
+    </g>
+  </g>
+</svg>

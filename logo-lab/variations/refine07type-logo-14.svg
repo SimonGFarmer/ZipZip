@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" role="img" aria-labelledby="title">
+  <title id="title">ZipZip</title>
+  <desc>Refined two-Z lockup with engineered wordmark.</desc>
+
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <g stroke="#8d948f" stroke-width="1" opacity="0.24">
+      <path d="M420 88 H540" />
+    </g>
+
+    <g stroke="#9ea8a1" stroke-width="3">
+      <path d="M235 52 H375 L300 132 H440" />
+      <path d="M725 52 H585 L660 132 H520" />
+      <line x1="420" y1="52" x2="420" y2="132" />
+      <path d="M235 132 H520" opacity="0.65" />
+    </g>
+
+    <g stroke="#d8e2d8" stroke-width="12.5">
+      <path d="M220 52 L380 52 L300 132 L460 132" />
+      <path d="M740 52 L580 52 L660 132 L500 132" />
+    </g>
+
+    <g stroke="#f4f8f3" stroke-width="5.4">
+      <path d="M220 52 L380 52 L300 132 L460 132" />
+      <path d="M740 52 L580 52 L660 132 L500 132" />
+    </g>
+
+    <g stroke="#8f968f" stroke-width="2">
+      <path d="M224 44 L236 44" />
+      <path d="M364 44 L376 44" />
+      <path d="M444 140 L456 140" />
+      <path d="M284 140 L296 140" />
+      <path d="M736 44 L748 44" />
+      <path d="M596 44 L608 44" />
+      <path d="M496 140 L508 140" />
+      <path d="M656 140 L668 140" />
+      <path d="M420 88 H540" />
+    </g>
+
+    <g fill="#dce2dc" opacity="0.9">
+      <circle cx="220" cy="52" r="2.5" />
+      <circle cx="380" cy="52" r="2.5" />
+      <circle cx="300" cy="132" r="2.5" />
+      <circle cx="460" cy="132" r="2.5" />
+      <circle cx="740" cy="52" r="2.5" />
+      <circle cx="580" cy="52" r="2.5" />
+      <circle cx="660" cy="132" r="2.5" />
+      <circle cx="500" cy="132" r="2.5" />
+      <circle cx="420" cy="52" r="2.0" opacity="0.5" />
+      <circle cx="420" cy="132" r="2.0" opacity="0.5" />
+    </g>
+  </g>
+
+  <text
+    x="555"
+    y="152"
+    fill="#edf4ee"
+    font-family="Aptos, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+    font-size="84"
+    font-weight="530"
+    letter-spacing="-0.025em"
+    text-anchor="start"
+    dominant-baseline="middle">
+    ZipZip
+  </text>
+</svg>

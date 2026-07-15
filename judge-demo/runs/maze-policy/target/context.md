@@ -1,0 +1,1 @@
+Only the exported chooseMove function is the mutation target. Cells use 0 for open and 1 for blocked. The fixed non-mutated harness checks the exact { dx, dy } return shape, integer orthogonal steps, passable destinations, and input immutability.

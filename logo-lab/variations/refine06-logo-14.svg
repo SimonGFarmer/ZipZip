@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 180" role="img">
+  <title>ZipZip</title>
+  <desc>Refined two-Z identity mark with compact paired geometry.</desc>
+
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <g stroke="#6d7370" stroke-width="1.2" opacity="0.20">
+      <path d="M170 24H730" />
+      <path d="M170 156H730" />
+    </g>
+
+    <g stroke="#111513" stroke-width="20" opacity="0.08">
+      <path d="M190 34 L326 34 L256 146 L392 146" />
+      <path d="M508 146 L644 146 L574 34 L710 34" />
+    </g>
+
+    <g stroke="#eef1ec" stroke-width="12">
+      <path d="M190 34 L326 34 L256 146 L392 146" />
+      <path d="M508 146 L644 146 L574 34 L710 34" />
+    </g>
+
+    <g stroke="#c2c8c3" stroke-width="3.4" opacity="0.95">
+      <path d="M190 34 L326 34 L256 146 L392 146" />
+      <path d="M508 146 L644 146 L574 34 L710 34" />
+    </g>
+
+    <g stroke="#9ca49d" stroke-width="2" opacity="0.85">
+      <path d="M190 30 L198 30" />
+      <path d="M318 30 L326 30" />
+      <path d="M252 150 L244 150" />
+      <path d="M384 150 L392 150" />
+
+      <path d="M508 150 L516 150" />
+      <path d="M640 150 L644 150" />
+      <path d="M574 30 L582 30" />
+      <path d="M702 30 L710 30" />
+
+      <path d="M258 84 L334 84" opacity="0.5" />
+      <path d="M566 96 L642 96" opacity="0.5" />
+    </g>
+
+    <g fill="#9ca49d" stroke="none">
+      <circle cx="190" cy="34" r="2.2" />
+      <circle cx="326" cy="34" r="2.2" />
+      <circle cx="256" cy="146" r="2.2" />
+      <circle cx="392" cy="146" r="2.2" />
+
+      <circle cx="508" cy="146" r="2.2" />
+      <circle cx="644" cy="146" r="2.2" />
+      <circle cx="574" cy="34" r="2.2" />
+      <circle cx="710" cy="34" r="2.2" />
+    </g>
+  </g>
+</svg>

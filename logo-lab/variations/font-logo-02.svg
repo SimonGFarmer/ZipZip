@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" role="img" aria-labelledby="title">
+  <title id="title">ZipZip</title>
+  <defs>
+    <linearGradient id="fieldGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6fffd2"/>
+      <stop offset="50%" stop-color="#83d0ff"/>
+      <stop offset="100%" stop-color="#8b8dff"/>
+    </linearGradient>
+    <linearGradient id="edgeGlow" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f3fff6"/>
+      <stop offset="100%" stop-color="#94ffe0"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="24" y="24" width="1152" height="192" rx="12" fill="none" stroke="#1a2230" stroke-width="2" opacity="0.35"/>
+
+  <g transform="translate(24 48)" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M72 108 C72 56 100 40 144 40 C188 40 216 56 216 108 C216 160 188 176 144 176 C100 176 72 160 72 108 Z" fill="none" stroke="#7fffd0" stroke-opacity="0.2"/>
+
+    <path d="M72 108 C72 56 100 40 144 40 C188 40 216 56 216 108" stroke="url(#edgeGlow)" stroke-width="4"/>
+    <path d="M72 108 C72 160 100 176 144 176 C188 176 216 160 216 108" stroke="url(#edgeGlow)" stroke-width="4"/>
+
+    <path d="M72 108 C144 108 216 108 288 108" stroke="url(#fieldGradient)"/>
+    <path d="M288 108 C360 108 390 74 438 74" stroke="url(#fieldGradient)"/>
+    <path d="M438 74 C486 74 498 108 498 150" stroke="url(#fieldGradient)"/>
+    <path d="M498 150 C498 186 522 186 558 186 C594 186 618 186 618 150" stroke="url(#fieldGradient)"/>
+    <path d="M618 150 C618 114 648 84 690 84 C732 84 762 114 762 150" stroke="url(#fieldGradient)"/>
+    <path d="M762 150 C822 150 822 86 882 86 C942 86 942 150 1002 150 C1062 150 1062 86 1122 86" stroke="url(#fieldGradient)"/>
+
+    <path d="M88 108 H216" stroke="#d7f7ff" stroke-width="2" opacity="0.4"/>
+    <path d="M276 108 L360 108" stroke="#d7f7ff" stroke-width="2" opacity="0.4"/>
+    <path d="M420 74 L474 150" stroke="#d7f7ff" stroke-width="2" opacity="0.4"/>
+    <path d="M474 150 L540 150" stroke="#d7f7ff" stroke-width="2" opacity="0.4"/>
+    <path d="M582 150 L690 84" stroke="#d7f7ff" stroke-width="2" opacity="0.4"/>
+    <path d="M690 84 L762 150" stroke="#d7f7ff" stroke-width="2" opacity="0.4"/>
+
+    <path d="M96 84 C128 132 200 132 232 84" stroke="#7fffd0" stroke-width="2" opacity="0.45"/>
+    <path d="M96 132 C128 84 200 84 232 132" stroke="#7fffd0" stroke-width="2" opacity="0.45"/>
+    <path d="M260 84 C292 132 348 132 380 84" stroke="#7fffd0" stroke-width="2" opacity="0.35"/>
+  </g>
+
+  <text
+    x="332"
+    y="174"
+    fill="#e6fbff"
+    font-family="'Trebuchet MS', 'Segoe UI', 'Fira Sans', 'Avenir Next', sans-serif"
+    font-size="112"
+    font-weight="700"
+    letter-spacing="2"
+    textLength="730"
+    lengthAdjust="spacing"
+  >ZipZip</text>
+</svg>

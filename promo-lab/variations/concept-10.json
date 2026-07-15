@@ -1,0 +1,58 @@
+{
+  "title": "One signal, many gentle directions",
+  "concept": "A restrained, tactile promo where a single creative brief matures into a curated field of polished outcomes, then narrows to a few ready-to-review choices, emphasizing craft, care, and control.",
+  "duration_seconds": 34,
+  "format": "16:9",
+  "tone": ["quiet", "tactile", "intentional", "creative"],
+  "slides": [
+    {
+      "time": "0:00-0:05",
+      "beat": "Single source",
+      "visual": "A single prompt card appears on screen: one sentence typed into the ZipZip panel. The background is warm linen texture and soft neutral tones, with a handcrafted UI shell framing the text.",
+      "onscreen": "One brief. One beginning.",
+      "motion": "Subtle push-in with a short parallax drift, as if the card is being lifted from a workbench.",
+      "audio": "Soft woodwind note and a quiet page-turn texture."
+    },
+    {
+      "time": "0:05-0:11",
+      "beat": "Intent is issued",
+      "visual": "The command `/zipzip make 6 directions` is typed with a calm typewriter-like rhythm, then a warm radial pulse radiates from the button.",
+      "onscreen": "Run once.",
+      "motion": "UI elements bloom outward and snap into a six-point geometry, like threads pulling from a center.",
+      "audio": "A low percussive sequence starts, like soft knitting needles tapping once per beat."
+    },
+    {
+      "time": "0:11-0:18",
+      "beat": "Many possibilities",
+      "visual": "Six candidate visuals grow from the center in measured sequence: cozy interior, woven pattern system, botanical print layout, ceramic table setting, soft product pack spread, and editorial board.",
+      "onscreen": "One source, six crafted directions.",
+      "motion": "Tiles slide in with overlapping but orderly timing, each arriving like a carefully placed tile in a mosaic.",
+      "audio": "Layered chimes and light percussion weave into a steady, warm rhythm."
+    },
+    {
+      "time": "0:18-0:24",
+      "beat": "Quality gate",
+      "visual": "Two candidates misalign and dim as a soft error tint appears; four remain crisp, with status labels in minimal sans-serif type: `stable`, `balanced`, `ready for review`, `polished`.",
+      "onscreen": "Only viable ideas stay.",
+      "motion": "A narrow matte bar sweeps across the row and stacks the working results to the front of the frame.",
+      "audio": "The rhythm tightens, then lands on a low, steady tone each time a row is approved."
+    },
+    {
+      "time": "0:24-0:29",
+      "beat": "Fast inspect loop",
+      "visual": "Two ready variants are enlarged at once, showing quick compare of color, texture, and typographic balance with tiny annotations appearing like studio notes.",
+      "onscreen": "Compare. Choose. Trust the details.",
+      "motion": "Horizontal wipe reveals before/after metadata strips, then pauses on a highlighted checkmark.",
+      "audio": "A gentle brush-on-brush-off sound, then a clear, brighter tone."
+    },
+    {
+      "time": "0:29-0:34",
+      "beat": "Chosen path",
+      "visual": "One final concept expands to full frame in high contrast, then recedes into the ZipZip mark and a subtle woven pattern border that remains as secondary texture.",
+      "onscreen": "ZipZip — many thoughtful outcomes from one idea.",
+      "motion": "Confident final expand, then a calm settle into logo lock-up and two compact Z marks.",
+      "audio": "One warm bell tone and a soft fade-out with ambient room tone."
+    }
+  ],
+  "closing_line": "One seed. Many careful futures."
+}

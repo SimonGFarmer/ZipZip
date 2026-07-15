@@ -1,0 +1,21 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#07090f","primaryColor":"#0e151d","primaryTextColor":"#e8f2ef","primaryBorderColor":"#79c8a8","lineColor":"#78b8ff","secondaryColor":"#141c25","tertiaryColor":"#0f1319","fontFamily":"Merriweather, Georgia, serif"}}}%%
+flowchart LR
+    classDef seed fill:#0f1b24,stroke:#7bc2a0,stroke-width:2px,color:#eff8f4;
+    classDef burst fill:#171f2c,stroke:#8db8ff,stroke-width:2px,color:#ecf5ff;
+    classDef forge fill:#111a18,stroke:#9ed39d,stroke-width:2px,color:#e8ffee;
+    classDef result fill:#1a2519,stroke:#ffd56b,stroke-width:3px,color:#fff6db;
+
+    Z["ZipZip\nsingle creative seed"]:::seed --> V{"becomes\nmany"}:::burst
+    V --> V1["form\nbranches"]:::burst
+    V --> V2["texture\nbranches"]:::burst
+    V --> V3["gesture\nbranches"]:::burst
+
+    V1 --> G["quiet\nviability"]:::forge
+    V2 --> G
+    V3 --> G
+    G --> R["usable\nidea"]:::result
+
+    class V1,V2,V3 forge
+    class G forge
+    linkStyle 0 stroke:#75b59a,stroke-width:2px
+    linkStyle 1,2,3,4,5,6 stroke:#7ab1ff,stroke-width:2px

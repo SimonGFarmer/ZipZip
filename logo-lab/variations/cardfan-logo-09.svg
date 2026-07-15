@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="title">
+  <title>ZipZip</title>
+
+  <g fill="none" stroke="#d8e1f2" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">
+    <rect data-card="true" x="120" y="84" width="150" height="190" rx="12" fill="none" transform="rotate(-28 195 179)"/>
+    <rect data-card="true" x="245" y="72" width="154" height="188" rx="12" fill="none" transform="rotate(-18 322 166)"/>
+    <rect data-card="true" x="378" y="62" width="158" height="196" rx="12" fill="none" transform="rotate(-8 457 160)"/>
+    <rect data-card="true" data-selected="true" x="525" y="34" width="150" height="208" rx="12" fill="#8aa5df" transform="rotate(0 600 138)"/>
+    <rect data-card="true" x="656" y="62" width="158" height="196" rx="12" fill="none" transform="rotate(8 735 160)"/>
+    <rect data-card="true" x="799" y="72" width="154" height="188" rx="12" fill="none" transform="rotate(18 876 166)"/>
+    <rect data-card="true" x="925" y="84" width="150" height="190" rx="12" fill="none" transform="rotate(28 1000 179)"/>
+  </g>
+
+  <text
+    x="600"
+    y="250"
+    text-anchor="middle"
+    fill="#edf2ff"
+    font-family='Baskerville, "Times New Roman", Georgia, serif'
+    font-size="132"
+    font-weight="500"
+    letter-spacing="-1.5"
+    dominant-baseline="middle"
+  >
+    ZipZip
+  </text>
+</svg>

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "zipzip.tile-effect",
+  "generation": {
+    "count": 16,
+    "model": "gpt-5.6-sol",
+    "reasoning_effort": "low",
+    "service_tier": "priority",
+    "lens_source": "coders",
+    "output_root": ".zipzip"
+  },
+  "interaction": {
+    "mode": "best-effort",
+    "default_count": 16,
+    "maximum_questions_at_once": 1,
+    "ask_only_for_material_ambiguity": true,
+    "prefer_current_selection": true,
+    "allow_quarantined_unverified_candidates": true,
+    "allow_unverified_publication": false
+  },
+  "target": {
+    "kind": "function",
+    "language": "glsl-es-300",
+    "source": "shaders/hero.frag.glsl",
+    "start_marker": "// ZIPZIP_TARGET_START: tileEffect",
+    "end_marker": "// ZIPZIP_TARGET_END: tileEffect",
+    "signature": "vec4 tileEffect(TileContext tile)"
+  },
+  "pipeline": {
+    "candidate_dir": "candidates",
+    "approved_dir": "variations",
+    "evaluation_dir": "artifacts/evaluations"
+  },
+  "evaluator": {
+    "id": "webgl2-tile-effect-v1",
+    "type": "browser-adapter",
+    "entrypoint": "variant-wall.js",
+    "required_checks": [
+      "mutation-contract",
+      "webgl2-compile-link",
+      "webgl2-smoke-draw"
+    ],
+    "promotion_endpoint": "/api/candidates/evaluate"
+  },
+  "presentation": {
+    "source_dir": "variations",
+    "maximum_items": 16,
+    "hide_failed": true
+  }
+}

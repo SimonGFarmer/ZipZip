@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img">
+  <title>ZipZip</title>
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M140 94 H418 L252 186 H530" stroke="#f3f7ff" stroke-width="34" />
+    <path d="M430 94 H708 L542 186 H820" stroke="#94a4bb" stroke-width="34" />
+    <path d="M157 94 H404 L252 186 H499" stroke="#ffffff" stroke-opacity="0.25" stroke-width="9" />
+    <path d="M447 94 H694 L542 186 H789" stroke="#ffffff" stroke-opacity="0.25" stroke-width="9" />
+    <path d="M124 66 H835" stroke="#c7d4e8" stroke-width="2" opacity="0.28" />
+    <path d="M124 214 H835" stroke="#c7d4e8" stroke-width="2" opacity="0.28" />
+    <path d="M124 70 C250 40 710 40 836 70" fill="none" stroke="#c7d4e8" stroke-width="2" opacity="0.2" />
+    <path d="M124 210 C250 240 710 240 836 210" fill="none" stroke="#c7d4e8" stroke-width="2" opacity="0.2" />
+    <circle cx="140" cy="94" r="4.5" fill="#f3f7ff" />
+    <circle cx="418" cy="94" r="3" fill="#f3f7ff" />
+    <circle cx="530" cy="186" r="3" fill="#f3f7ff" />
+    <circle cx="430" cy="94" r="4.5" fill="#94a4bb" />
+    <circle cx="708" cy="94" r="3" fill="#94a4bb" />
+    <circle cx="820" cy="186" r="3" fill="#94a4bb" />
+  </g>
+</svg>

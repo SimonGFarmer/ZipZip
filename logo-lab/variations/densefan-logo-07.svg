@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 420" role="img" aria-labelledby="title desc">
+  <title>ZipZip</title>
+  <desc id="desc">Compact six-card fan above a centered ZipZip wordmark.</desc>
+
+  <rect x="0" y="0" width="1400" height="420" fill="#0b0f16" />
+
+  <g id="card-fan" transform="translate(0 4)">
+    <rect data-card="true" data-selected="false" x="445" y="38" width="150" height="235" rx="12" fill="none" stroke="#9bd3ff" stroke-width="8" transform="rotate(-16 520 155)" />
+    <rect data-card="true" data-selected="false" x="515" y="32" width="150" height="235" rx="12" fill="none" stroke="#95cffc" stroke-width="8" transform="rotate(-8 590 149.5)" />
+    <rect data-card="true" data-selected="false" x="585" y="26" width="150" height="235" rx="12" fill="none" stroke="#8fc9f7" stroke-width="8" transform="rotate(-2 660 143.5)" />
+    <rect data-card="true" data-selected="true" x="655" y="22" width="150" height="235" rx="12" fill="#7dd4ff" stroke="#ddf8ff" stroke-width="8" transform="rotate(4 730 139.5)" />
+    <rect data-card="true" data-selected="false" x="725" y="28" width="150" height="235" rx="12" fill="none" stroke="#95cffc" stroke-width="8" transform="rotate(10 800 145.5)" />
+    <rect data-card="true" data-selected="false" x="795" y="34" width="150" height="235" rx="12" fill="none" stroke="#9bd3ff" stroke-width="8" transform="rotate(18 870 151.5)" />
+  </g>
+
+  <text
+    x="700"
+    y="344"
+    text-anchor="middle"
+    fill="#eff6ff"
+    font-family="'Avenir Next', 'Segoe UI', 'Gill Sans', 'Segoe UI Variable', 'Arial', sans-serif"
+    font-size="206"
+    font-weight="700"
+    letter-spacing="-10"
+  >
+    ZipZip
+  </text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 280" role="img" aria-labelledby="zipzip-title">
+  <title id="zipzip-title">ZipZip</title>
+  <defs>
+    <linearGradient id="zip-sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8f4ec"/>
+      <stop offset="100%" stop-color="#c8c2b6"/>
+    </linearGradient>
+    <linearGradient id="zip-thread" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#efe8dd"/>
+      <stop offset="100%" stop-color="#d7c6b3"/>
+    </linearGradient>
+    <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#111317" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <g fill="none" transform="translate(30 0)">
+    <path
+      d="M60 190 C130 70 210 70 280 190 C350 310 430 70 500 190 C570 310 650 70 720 190 C790 310 870 70 940 190"
+      stroke="#1b1e24" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"
+    />
+    <path
+      d="M60 190 C130 110 210 110 280 190 C350 270 430 110 500 190 C570 270 650 110 720 190 C790 270 870 110 940 190"
+      stroke="url(#zip-sheen)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity="0.96"
+    />
+    <path
+      d="M94 190 C145 145 200 145 250 190 C300 235 355 235 406 190 C457 145 512 145 563 190 C614 235 669 235 720 190 C771 145 826 145 877 190 C928 235 983 235 1034 190"
+      stroke="url(#zip-thread)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"
+    />
+
+    <path
+      d="M150 80 L130 128 M240 80 L220 128 M333 80 L313 128 M426 80 L406 128 M510 80 L490 128 M603 80 L583 128 M687 80 L667 128 M779 80 L759 128 M868 80 L848 128"
+      stroke="url(#zip-thread)"
+      stroke-width="5"
+      stroke-linecap="round"
+      opacity="0.8"
+    />
+    <path
+      d="M150 300 L130 252 M240 300 L220 252 M333 300 L313 252 M426 300 L406 252 M510 300 L490 252 M603 300 L583 252 M687 300 L667 252 M779 300 L759 252 M868 300 L848 252"
+      stroke="url(#zip-thread)"
+      stroke-width="5"
+      stroke-linecap="round"
+      opacity="0.8"
+    />
+  </g>
+
+  <text
+    x="1010"
+    y="208"
+    fill="#f4efe6"
+    font-family="Avenir Next, Avenir, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+    font-size="170"
+    font-weight="620"
+    letter-spacing="-6"
+    filter="url(#soft-shadow)"
+    textLength="360"
+    lengthAdjust="spacing"
+  >ZipZip</text>
+</svg>

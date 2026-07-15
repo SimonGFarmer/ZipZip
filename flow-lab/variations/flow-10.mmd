@@ -1,0 +1,30 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#080a0f","primaryColor":"#0f1318","primaryTextColor":"#d6e8df","primaryBorderColor":"#7bc5a8","lineColor":"#76e8c1","edgeLabelBackground":"#0f1318","fontFamily":""}}}%%
+flowchart TB
+    A((ZipZip Seed)) --> B["soft cue" ]
+    B --> C{"variation
+sprouts"}
+    C -->|selective resonance| D["viable forms"]
+    C -->|discarded echoes| E["ambient noise"]
+    D --> F["ready to use
+experience"]
+    F --> A2["next ZipZip
+iteration"]
+
+    classDef calm fill:#0e171a,stroke:#7bc5a8,stroke-width:2px,color:#d6e8df
+    classDef bloom fill:#17222a,stroke:#5fb7d5,stroke-width:2px,color:#eaf7ff
+    classDef weave fill:#1b2a22,stroke:#9ad7b7,stroke-width:2px,color:#ecfff5
+    classDef result fill:#0f1f1a,stroke:#b3f2d0,stroke-width:3px,color:#f4fffb
+
+    class A calm
+    class B bloom
+    class C weave
+    class D result
+    class E calm
+    class F result
+
+    linkStyle 0 stroke:#7bc5a8,stroke-width:2px
+    linkStyle 1 stroke:#5fb7d5,stroke-width:2px,stroke-dasharray:4 4
+    linkStyle 2 stroke:#9ad7b7,stroke-width:2.5px
+    linkStyle 3 stroke:#8f95d9,stroke-width:1.5px
+    linkStyle 4 stroke:#b3f2d0,stroke-width:2.5px
+    linkStyle 5 stroke:#5fb7d5,stroke-width:2px
