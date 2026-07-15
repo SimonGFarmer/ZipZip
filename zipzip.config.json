@@ -2,10 +2,10 @@
   "schema_version": 1,
   "generation": {
     "count": 16,
-    "model": "gpt-5.6-terra",
+    "model": "gpt-5.6-luna",
     "reasoning_effort": "low",
-    "service_tier": null,
-    "lens_source": "archetypes",
+    "service_tier": "priority",
+    "lens_source": "poets",
     "output_root": ".zipzip"
   }
 }

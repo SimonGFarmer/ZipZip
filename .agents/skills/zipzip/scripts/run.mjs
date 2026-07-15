@@ -7,9 +7,48 @@ const scriptRoot = dirname(fileURLToPath(import.meta.url));
 const skillRoot = resolve(scriptRoot, "..");
 const projectRoot = process.cwd();
 
+const acceptedOptions = new Set([
+  "--target",
+  "--request",
+  "--worker-request",
+  "--context",
+  "--context-file",
+  "--count",
+  "--model",
+  "--reasoning",
+  "--service-tier",
+  "--lens",
+  "--lens-file",
+  "--extension"
+]);
+
+function parseArguments(values) {
+  const options = new Map();
+  const positionals = [];
+
+  for (let index = 0; index < values.length; index += 1) {
+    const value = values[index];
+    if (!value.startsWith("-")) {
+      positionals.push(value);
+      continue;
+    }
+    if (!acceptedOptions.has(value)) throw new Error(`Unknown option: ${value}`);
+    if (options.has(value)) throw new Error(`Option provided more than once: ${value}`);
+    const optionValue = values[index + 1];
+    if (optionValue === undefined || optionValue.startsWith("--")) {
+      throw new Error(`${value} requires a value`);
+    }
+    options.set(value, optionValue);
+    index += 1;
+  }
+
+  return { options, positionals };
+}
+
+const cli = parseArguments(process.argv.slice(2));
+
 function option(name) {
-  const index = process.argv.indexOf(name);
-  return index >= 0 ? process.argv[index + 1] : null;
+  return cli.options.get(name) ?? null;
 }
 
 function slug(value) {
@@ -46,15 +85,71 @@ function outputKind(extension) {
   return "file";
 }
 
+async function readCodexModelCatalog() {
+  return new Promise((resolveCatalog) => {
+    const child = spawn("codex", ["debug", "models"], {
+      cwd: projectRoot,
+      stdio: ["ignore", "pipe", "ignore"]
+    });
+    let output = "";
+    let overflowed = false;
+
+    child.stdout.setEncoding("utf8");
+    child.stdout.on("data", (chunk) => {
+      output += chunk;
+      if (output.length > 2_000_000) {
+        overflowed = true;
+        child.kill("SIGTERM");
+      }
+    });
+    child.once("error", () => resolveCatalog([]));
+    child.once("close", (code) => {
+      if (code !== 0 || overflowed) return resolveCatalog([]);
+      try {
+        const catalog = JSON.parse(output);
+        resolveCatalog(Array.isArray(catalog.models)
+          ? catalog.models.filter((model) => model.visibility === "list")
+          : []);
+      } catch {
+        resolveCatalog([]);
+      }
+    });
+  });
+}
+
+function normalizeModelName(value) {
+  return String(value).toLowerCase().replace(/^gpt[- ]?/, "").replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+function resolveCatalogModel(selection, catalog) {
+  const requested = normalizeModelName(selection);
+  return catalog.find((model) => [model.slug, model.display_name].some((name) => {
+    const available = normalizeModelName(name);
+    return available === requested || available.endsWith(` ${requested}`);
+  }));
+}
+
+function singularWorkerRequest(value) {
+  const count = "(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|many|several)";
+  const outputKinds = "(?:variations?|alternatives?|iterations?|directions?|versions?)";
+  const fanOut = new RegExp(`\\b(?:make|create|generate|produce)\\s+(?:(?:another|about|up to)\\s+)?(?:${count}\\s+)?(?:(?:new|more|fresh)\\s+)?${outputKinds}\\s+(?:of|for|on)\\s+`, "i");
+  const countedOutputs = new RegExp(`\\b${count}\\s+${outputKinds}\\b`, "ig");
+  return String(value)
+    .replace(/^\s*(?:[/@$])?zipzip\b[\s:,-]*/i, "")
+    .replace(/\s*(?:--\s*)?(?:use|using)\s+(?:the\s+)?(?:archetypes|poets|coders)(?:\s+lens)?\s*$/i, "")
+    .replace(fanOut, "Create one distinct version of ")
+    .replace(countedOutputs, "one distinct version")
+    .trim();
+}
+
 const config = await readJson(join(projectRoot, "zipzip.config.json"), {});
 const generation = config?.generation || {};
 const targetSpec = option("--target");
-const request = option("--request") || process.argv.slice(2).filter((value, index, values) => {
-  const previous = values[index - 1];
-  return !value.startsWith("--") && !["--target", "--context", "--context-file", "--count", "--model", "--reasoning", "--service-tier", "--specialists", "--extension"].includes(previous);
-}).join(" ").trim();
+const request = option("--request") || cli.positionals.join(" ").trim();
 
 if (!request) throw new Error("ZipZip requires --request <creative brief>");
+const workerRequest = (option("--worker-request") || singularWorkerRequest(request)).trim();
+if (!workerRequest) throw new Error("ZipZip requires a single-artifact worker request");
 
 let targetPath = null;
 let targetSource = "";
@@ -72,45 +167,71 @@ const contextFile = option("--context-file");
 const context = option("--context")
   || (contextFile ? await readFile(isAbsolute(contextFile) ? contextFile : resolve(projectRoot, contextFile), "utf8") : "")
   || (targetPath
-    ? "No additional context was supplied. Preserve the apparent host contract visible in the target source."
-    : "No source target was supplied. Create the requested artifact as a complete standalone file.");
+    ? "Use the target source as the complete host context and preserve its apparent contract."
+    : "Create the requested artifact as a complete standalone file from the request and supplied context.");
 
-const specialistPathInput = option("--specialists") || generation.specialists;
-const selectedLensSource = generation.lens_source || "archetypes";
+const lensNameInput = option("--lens");
+const lensFileOption = option("--lens-file");
+if (lensNameInput && lensFileOption) {
+  throw new Error("Choose either --lens or --lens-file for a run");
+}
+const lensFileInput = lensFileOption || (!lensNameInput ? generation.lens_file : null);
+const selectedLensSource = lensFileInput ? "custom" : (lensNameInput || generation.lens_source || "archetypes");
 const lensResourcePaths = {
   archetypes: join(skillRoot, "resources", "lenses", "archetypes.json"),
   poets: join(skillRoot, "resources", "lenses", "poets.json"),
   coders: join(skillRoot, "resources", "lenses", "coders.json")
 };
-if (!specialistPathInput && !lensResourcePaths[selectedLensSource]) {
+if (!lensFileInput && !lensResourcePaths[selectedLensSource]) {
   throw new Error(`Unknown lens source: ${selectedLensSource}`);
 }
-const specialistPath = specialistPathInput
-  ? (isAbsolute(specialistPathInput) ? specialistPathInput : resolve(projectRoot, specialistPathInput))
+const lensPath = lensFileInput
+  ? (isAbsolute(lensFileInput) ? lensFileInput : resolve(projectRoot, lensFileInput))
   : lensResourcePaths[selectedLensSource];
-const specialistResource = await readJson(specialistPath);
-const specialists = Array.isArray(specialistResource?.specialists)
-  ? specialistResource.specialists.map((specialist) => ({
-    ...specialist,
-    id: specialist.id || specialist.code,
-    prompt: specialist.prompt || specialist.prompt_fragment || ""
-  }))
-  : specialistResource?.lenses?.map((lens) => ({
-    id: lens.code,
-    prompt: lens.prompt_fragment || "",
-    card: lens
-  }));
-if (!Array.isArray(specialists) || specialists.length === 0) throw new Error(`No specialists found in ${specialistPath}`);
+const lensResource = await readJson(lensPath);
+if (!Array.isArray(lensResource?.lenses) || lensResource.lenses.length === 0) {
+  throw new Error(`No lenses found in ${lensPath}`);
+}
+const lenses = lensResource.lenses.map((lens, index) => {
+  if (!lens || typeof lens !== "object" || Array.isArray(lens)) {
+    throw new Error(`Lens ${index + 1} in ${lensPath} must be an object`);
+  }
+  if (typeof lens.code !== "string" || !lens.code.trim()) {
+    throw new Error(`Lens ${index + 1} in ${lensPath} requires a non-empty code`);
+  }
+  return { id: lens.code, card: lens };
+});
 
 const requestedCount = Number(option("--count") || generation.count || 16);
 if (!Number.isInteger(requestedCount) || requestedCount < 1) throw new Error("--count must be a positive integer");
-const count = Math.min(requestedCount, specialists.length);
-const model = option("--model") || generation.model || "gpt-5.3-codex-spark";
-const reasoning = option("--reasoning") || generation.reasoning_effort || "medium";
+const count = Math.min(requestedCount, lenses.length);
+const requestedModel = option("--model") || generation.model || "gpt-5.6-luna";
+const modelCatalog = await readCodexModelCatalog();
+const catalogModel = resolveCatalogModel(requestedModel, modelCatalog);
+if (modelCatalog.length > 0 && !catalogModel) {
+  throw new Error(`Model is not available in the current Codex catalog: ${requestedModel}`);
+}
+const model = catalogModel?.slug || requestedModel;
+const reasoningAliases = { light: "low", "extra high": "xhigh" };
+const reasoningInput = option("--reasoning") || generation.reasoning_effort || "low";
+const reasoning = reasoningAliases[String(reasoningInput).toLowerCase()] || reasoningInput;
 const serviceTierOption = option("--service-tier");
+const configuredServiceTier = Object.hasOwn(generation, "service_tier")
+  ? generation.service_tier
+  : "priority";
 const serviceTier = serviceTierOption === "standard" || serviceTierOption === "normal"
   ? null
-  : (serviceTierOption || generation.service_tier);
+  : (serviceTierOption || configuredServiceTier);
+if (catalogModel) {
+  const supportedReasoning = catalogModel.supported_reasoning_levels?.map((level) => level.effort) || [];
+  if (supportedReasoning.length > 0 && !supportedReasoning.includes(reasoning)) {
+    throw new Error(`${catalogModel.display_name} does not support reasoning level: ${reasoning}`);
+  }
+  const supportedServiceTiers = catalogModel.service_tiers?.map((tier) => tier.id) || [];
+  if (serviceTier && !supportedServiceTiers.includes(serviceTier)) {
+    throw new Error(`${catalogModel.display_name} does not support service tier: ${serviceTier}`);
+  }
+}
 const outputRootInput = generation.output_root || ".zipzip";
 const outputRoot = isAbsolute(outputRootInput) ? outputRootInput : resolve(projectRoot, outputRootInput);
 const runStartedAt = Date.now();
@@ -142,15 +263,15 @@ await writeFile(join(targetRoot, "context.md"), `${context.trim()}\n`);
 const targetSummary = targetPath
   ? `- Source: ${relativeFromProject(targetPath)}
 - Granularity: ${targetSymbol ? `one complete replacement for the symbol or region named ${targetSymbol}` : "one complete replacement for the full target file"}`
-  : `- Source: New artifact; no existing source file
+  : `- Source: New standalone artifact
 - Granularity: one complete standalone artifact`;
 const sharedContract = targetPath
-  ? "Preserve the target's apparent host-facing contract and use only context that is actually provided."
-  : "Use only the request and context that are actually provided; do not assume an unmentioned source file or host contract.";
+  ? "Preserve the target's apparent host-facing contract and base decisions on the supplied source, request, and context."
+  : "Create a standalone artifact directly from the supplied request and context.";
 
-const basePrompt = `## Task
+const basePrompt = `## Assignment
 
-${request}
+${workerRequest}
 
 ## Target
 
@@ -185,10 +306,9 @@ const lensFields = [
   ["principles", "Principles"]
 ];
 
-function formatLensCard(specialist) {
-  if (!specialist.card) return specialist.prompt.trim();
+function formatLensCard(lens) {
   const sections = lensFields.flatMap(([key, label]) => {
-    const value = specialist.card[key];
+    const value = lens.card[key];
     if (value === undefined || value === null || value === "") return [];
     const body = Array.isArray(value)
       ? value.map((item) => `- ${item}`).join("\n")
@@ -198,7 +318,7 @@ function formatLensCard(specialist) {
   return sections.join("\n\n");
 }
 
-function promptFor(specialist, index) {
+function promptFor(lens, index) {
   const id = String(index + 1).padStart(2, "0");
   const outputPath = join(outputsRoot, `${id}${outputExtension}`);
   const relativeOutput = relativeFromProject(outputPath);
@@ -211,20 +331,20 @@ ${targetSource}
 ` : "";
   return `# Lens source card
 
-${formatLensCard(specialist)}
+${formatLensCard(lens)}
 
 This is you.
 
 ${basePrompt}${targetSourceSection}
 ## Deliverable
 
-${sharedContract} Write only the finished artifact to ${relativeOutput}. Do not modify any other file. Do not describe your process. Do not add Markdown fences or commentary. The artifact must be ${targetPath ? (targetSymbol ? `one complete replacement for ${targetSymbol}` : "one complete replacement for the full target") : "one complete standalone artifact"}. After writing it successfully, stop immediately.
+${sharedContract} Write the finished artifact to ${relativeOutput} while keeping every other project file unchanged. The file contents are the artifact itself in its requested format. The artifact must be ${targetPath ? (targetSymbol ? `one complete replacement for ${targetSymbol}` : "one complete replacement for the full target") : "one complete standalone artifact"}. Stop after writing it successfully.
 `;
 }
 
-function runWorker(specialist, index) {
+function runWorker(lens, index) {
   const id = String(index + 1).padStart(2, "0");
-  const prompt = promptFor(specialist, index);
+  const prompt = promptFor(lens, index);
   const outputPath = join(outputsRoot, `${id}${outputExtension}`);
   const args = [
     "exec",
@@ -289,12 +409,12 @@ function runWorker(specialist, index) {
   }));
 }
 
-const selectedSpecialists = specialists.slice(0, count);
+const selectedLenses = lenses.slice(0, count);
 console.log(`Starting ${count} ZipZip workers simultaneously`);
 try {
-  await Promise.all(selectedSpecialists.map(runWorker));
+  await Promise.all(selectedLenses.map(runWorker));
 } finally {
-  // Workers are contracted to write only their assigned output, but restore the
+  // Workers are contracted to their assigned output; restore the
   // exact input snapshot defensively so a misbehaving worker cannot change the
   // next run's target or the canonical project asset.
   if (targetPath) await writeFile(targetPath, targetSource);
@@ -303,13 +423,13 @@ try {
 const returnedNames = (await readdir(outputsRoot)).filter((name) => name.endsWith(outputExtension)).sort();
 const outputs = await Promise.all(returnedNames.map(async (name) => {
   const id = name.slice(0, -outputExtension.length);
-  const specialist = selectedSpecialists[Number(id) - 1];
+  const lens = selectedLenses[Number(id) - 1];
   const kind = outputKind(outputExtension);
   const output = {
     id,
     file: `./outputs/${name}`,
     kind,
-    specialist_id: specialist?.id || null
+    lens_id: lens?.id || null
   };
   if (kind === "text") output.embedded_text = await readFile(join(outputsRoot, name), "utf8");
   if (kind === "html") output.embedded_html = await readFile(join(outputsRoot, name), "utf8");
@@ -327,6 +447,7 @@ const manifest = {
   run_id: runId,
   created_at: new Date().toISOString(),
   request,
+  worker_request: workerRequest,
   target: targetPath ? {
     source: relativeFromProject(targetPath),
     symbol: targetSymbol || null,
@@ -342,7 +463,7 @@ const manifest = {
     reasoning_effort: reasoning,
     service_tier: serviceTier || "standard",
     lens_source: selectedLensSource,
-    specialist_resource: specialistResource.resource_id || basename(specialistPath),
+    lens_resource: lensResource.resource_id || basename(lensPath),
     completion_policy: "stable-artifact-or-process-exit",
     duration_ms: Date.now() - runStartedAt
   },

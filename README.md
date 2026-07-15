@@ -7,8 +7,7 @@ gallery of parallel alternatives. Every worker receives the same target and
 brief through a different task-agnostic creative lens, making it fast and fun
 to explore directions before committing to one.
 
-ZipZip is generation-only. It does not rank, evaluate, repair, retry, or hide a
-returned result.
+Every returned artifact appears unchanged in a neutral gallery.
 
 ## Requirements
 
@@ -16,7 +15,8 @@ returned result.
 - Node.js 18 or newer
 - Network access during generation
 
-There are no package dependencies, build steps, databases, or hosted services.
+The runtime uses built-in Node.js and browser APIs, so it is ready directly
+after the repository is opened in Codex.
 
 ## Use it in Codex
 
@@ -27,12 +27,11 @@ interface, then state the creative request naturally:
 ```text
 $zipzip Make 16 variations of the official logo.
 $zipzip Use the poets lens to create a 5:3 SVG containing only the text of a proverb.
-$zipzip Create four alternatives for the selected interface component.
 ```
 
 Depending on the Codex surface, an explicit skill mention may appear as
-`$zipzip` or `@ZipZip`. `/zipzip` can still be used as natural prompt framing,
-but ZipZip is a skill rather than an installed CLI or registered slash command.
+`$zipzip` or `@ZipZip`. `/zipzip` also works as natural prompt framing for the
+skill.
 
 To use ZipZip in another project, copy `.agents/skills/zipzip/` into that
 project. Copy `zipzip.config.json` too if you want these model, count, and lens
@@ -47,19 +46,25 @@ defaults.
 4. It collects every returned artifact in a neutral local gallery.
 
 Built-in lens libraries cover fictional technical artists, historical poetic
-sensibilities, and fictional engineering specialists. They influence taste and
-judgment without changing the task.
+sensibilities, and fictional engineering perspectives. They influence taste and
+judgment while preserving the task and its constraints.
 
-Project defaults live in `zipzip.config.json`; supported model aliases and
-capabilities live in `.agents/skills/zipzip/resources/models.json`.
+Use `--lens archetypes`, `--lens poets`, or `--lens coders` when invoking the
+bundled runner directly. Custom task-agnostic lens resources can be supplied
+with `--lens-file path/to/lenses.json` or persisted as `generation.lens_file` in
+`zipzip.config.json`.
+
+ZipZip defaults to GPT-5.6 Luna with light reasoning and Fast service. Project
+settings live in `zipzip.config.json`; selectable models and their capabilities
+are read directly from the current Codex model catalog.
 
 ## Generated files
 
 Runs are written to `.zipzip/runs/` with the source snapshot, prompts, returned
 artifacts, manifest, and gallery. `.zipzip/` is ignored by Git and can be
 deleted whenever its local history is no longer useful. Because prompts and
-snapshots may contain repository content, do not target secrets or files you
-are unwilling to send to the selected model.
+snapshots may contain repository content, select targets whose contents are safe
+to send to the chosen model and keep secrets outside the target context.
 
 ## Repository structure
 

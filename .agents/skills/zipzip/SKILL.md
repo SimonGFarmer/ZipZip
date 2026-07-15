@@ -1,6 +1,6 @@
 ---
 name: zipzip
-description: Generate parallel creative variations of code, interfaces, SVGs, writing, or other artifacts using task-agnostic specialist perspectives, then show every returned result in a gallery. Use when the user asks for multiple creative alternatives, variations, iterations, or directions.
+description: Generate parallel creative variations of code, interfaces, SVGs, writing, or other artifacts using task-agnostic creative lenses, then show every returned result in a gallery. Use when the user asks for multiple creative alternatives, variations, iterations, or directions.
 license: MIT
 compatibility: Requires Codex, Node.js 18 or newer, network access, and access to a configured worker model.
 ---
@@ -8,25 +8,30 @@ compatibility: Requires Codex, Node.js 18 or newer, network access, and access t
 # ZipZip
 
 ZipZip is a fast creative fan-out. It resolves one target, assembles the best
-prompt it can from repository evidence, gives each worker a different specialist
-perspective, and collects whatever files return. It does not evaluate, approve,
-rank, repair, retry, or diagnose candidates.
+prompt it can from repository evidence, gives each worker a different creative
+perspective, and presents every returned artifact unchanged in a neutral gallery.
 
 ## Model and lens selectors
 
 Worker model, reasoning, speed, and lens source are persistent project settings
-under `generation` in `zipzip.config.json`. Model capabilities and aliases live
-in `resources/models.json`. Read both files before handling a selector request.
+under `generation` in `zipzip.config.json`.
+
+Before handling a model selector request, run `codex debug models` and parse its
+JSON output. Use models whose `visibility` is `list`. Derive model names,
+supported reasoning levels, and Fast availability from each returned model's
+`slug`, `display_name`, `supported_reasoning_levels`, and `service_tiers`.
+Match natural model names against the live slug and display name, making the
+live Codex catalog the single source of truth. If discovery is unavailable,
+keep the configured selection and report that selection by itself.
 
 When the user invokes the skill with no creative request or arguments, treat it
-as the model selector. Report only the available models, marking the configured
-model and showing its reasoning and speed:
+as the model selector. Report every available model from the live catalog, one
+per line, marking the configured model and showing its reasoning and speed in
+this format:
 
 ```text
-[5.6 sol]
-[5.6 terra]
-[5.6 luna] — selected · light · fast
-[5.3 codex spark]
+[display name]
+[selected display name] — selected · light · fast
 ```
 
 Use `light` as the display name for stored reasoning effort `low`. Display the
@@ -34,21 +39,18 @@ other reasoning efforts by their stored names. Display `fast` when
 `service_tier` is `priority`; otherwise display `standard`.
 
 When the invocation contains only model-setting intent, update the applicable
-fields and show the model list with the new selection. Accept natural aliases
-from `resources/models.json`, reasoning phrases such as `light`, `high
-thinking`, and `extra high`, and speed phrases such as `fast`, `priority`,
-`normal`, and `standard`. Do not start a generation run for selector-only
-invocations.
+fields and show the live model list with the new selection. Accept natural
+model names plus reasoning phrases such as `light`, `high thinking`, and `extra
+high`, and speed phrases such as `fast`, `priority`, `normal`, and `standard`.
+Complete selector-only invocations after reporting the updated selection.
 
-Only apply supported combinations. GPT-5.6 Sol, Terra, and Luna support Fast.
-GPT-5.3 Codex Spark does not. If a requested reasoning level or speed is not
-supported by the selected model, apply the supported model and settings, leave
-or reset the unsupported setting to a valid value, and state the unsupported
-part concisely after the selector list.
+Apply combinations supported by the live catalog. If a requested reasoning
+level or speed is unsupported, apply the supported model and settings, leave or
+reset the unsupported setting to a valid value, and state the unsupported part
+concisely after the selector list.
 
 ZipZip has three task-agnostic lens sources: `archetypes`, `poets`, and
-`coders`. When the
-user invokes `/zipzip lens` with no other lens choice, report only:
+`coders`. When the user invokes `/zipzip lens` by itself, report:
 
 ```text
 [archetypes] — selected
@@ -58,113 +60,121 @@ user invokes `/zipzip lens` with no other lens choice, report only:
 
 Mark the value stored at `generation.lens_source`. `/zipzip lens archetypes`,
 `/zipzip lens poets`, and `/zipzip lens coders` update that value and report the
-lens list. Do not start generation for a lens-selector-only invocation. Do not
-invent sources.
+lens list. Complete lens-selector-only invocations after reporting the updated
+selection. Choose from these three registered sources.
 
 Interpret combined natural-language setting requests in one pass. For example,
-`/zipzip use 5.3 spark fast high thinking and use the archetypes` selects Spark,
-sets reasoning to `high`, selects `archetypes`, and uses standard speed because
-Spark does not support Fast. Report both the model list and lens list, followed
-by the concise Fast incompatibility note. A command containing settings plus a
-genuine creative request applies the settings first and then performs the run.
+`/zipzip use luna light fast and use the archetypes` selects Luna, sets reasoning
+to `low`, service tier to `priority`, and lens source to `archetypes`. Report
+both the model list and lens list. A command containing settings plus a genuine
+creative request applies the settings first and then performs the run.
 
 On creative runs, give each worker one complete lens source card, say `This is
 you.`, and then state the task directly.
 
 ## Resolve intent
 
-Treat `/zipzip` as natural-language intent, not a rigid command grammar.
+Treat `/zipzip` as flexible natural-language intent.
 
 Resolve the target in this order:
 
-1. A new artifact explicitly requested in the current invocation. This does not
-   require an existing source file.
+1. A new artifact explicitly requested in the current invocation. The request
+   itself is a sufficient source.
 2. Explicit file, symbol, region, or current selection.
 3. Target named in the conversation.
 4. Existing ZipZip target markers.
 5. Active or recently modified file and its nearest replaceable symbol.
 6. A narrow reversible target inferred from the request.
 
-Ask one question only when multiple materially different targets remain. Infer
+Ask one question when multiple materially different targets remain. Infer
 ordinary creative details. Aesthetic ambiguity is useful variation space.
 
 ## Build the worker brief
 
 1. When an existing source target is selected, read it and enough adjacent
-   repository context to state its host contract. Do not edit the target. For a
-   newly requested artifact, do not invent or substitute a source target.
+   repository context to state its host contract. Keep the canonical target
+   unchanged. Treat a newly requested artifact as source-free.
 2. Choose target granularity:
    - named symbol or marked region → each output is one complete replacement;
    - complete document or file → each output is one complete file;
    - new artifact → each output is one complete standalone file.
-3. Assemble each worker prompt in this order:
+3. Translate the parent fan-out request into one single-artifact assignment for
+   every worker. Preserve its creative requirements while expressing the
+   deliverable as one distinct finished version. For example, the parent request
+   `Make 16 variations of assets/zipzip-logo.svg` becomes the worker assignment
+   `Create one distinct version of assets/zipzip-logo.svg`.
+4. Assemble each worker prompt in this order:
    - the complete source card for one lens;
    - the sentence `This is you.`;
-   - the user's task, stated simply and directly;
+   - the single-artifact assignment, stated simply and directly;
    - the target, context, exact source when present, and deliverable.
-4. Preserve the user's wording and specificity. Add only the concrete target,
-   context, and output details needed to perform the task. Do not explain how to
-   interpret the lens.
-5. Never describe the multi-candidate experiment, other workers, or candidate
-   comparison inside a worker prompt.
-6. Run the bundled generator from the repository root:
+5. Preserve the user's wording and specificity. Add the concrete target,
+   context, and output details needed to perform the task. Let the complete lens
+   card speak for itself.
+6. Keep every worker prompt focused exclusively on its assigned creative task.
+7. Pass the original invocation through `--request` for run metadata and the
+   singular assignment through `--worker-request` for every child. Run the
+   bundled generator from the repository root:
 
 ```bash
 node .agents/skills/zipzip/scripts/run.mjs \
   --target 'path/to/file.ext#optionalSymbol' \
-  --request 'the user request' \
+  --request 'the original ZipZip request' \
+  --worker-request 'create one distinct finished version of the target' \
   --context 'concise host context when useful'
 ```
 
-For a new artifact without a source target, omit `--target` and provide its
-output extension:
+For a source-free new artifact, provide its output extension:
 
 ```bash
 node .agents/skills/zipzip/scripts/run.mjs \
-  --request 'create a polished SVG quote card' \
+  --request 'create 16 polished SVG quote cards' \
+  --worker-request 'create one polished SVG quote card' \
   --extension svg \
   --context 'concise artifact context when useful'
 ```
 
 ## Defaults and overrides
 
-- Default count: 16, capped by the available specialist resource.
-- This repository's configured worker model: `gpt-5.6-terra`.
+- Default count: 16, capped by the available lens resource.
+- Default worker model: `gpt-5.6-luna`.
 - Default reasoning effort: `low` (`light`).
-- This repository's configured service tier: standard (stored as `null`).
-- If a project has no `zipzip.config.json`, the runner fallback is GPT-5.3
-  Codex Spark with medium reasoning and standard service.
+- Default service tier: `priority` (`fast`).
+- The runner reads the current Codex model catalog and validates the selected
+  model, reasoning level, and service tier before launching workers.
 - Optional CLI overrides: `--count`, `--model`, `--reasoning`,
-  `--service-tier`, `--specialists`.
+  `--service-tier`, `--lens`, `--lens-file`, `--worker-request`.
 - Optional repository defaults live under `generation` in `zipzip.config.json`.
+- `--lens` selects a bundled source: `archetypes`, `poets`, or `coders`.
+- `--lens-file` selects a custom resource that follows the bundled `lenses`
+  schema. A persistent custom resource path uses `generation.lens_file`.
 
 The bundled lens libraries under `resources/lenses/` are task agnostic. Each
-worker receives one complete lens source card followed by the same task, source,
-context, constraints, and deliverable.
+worker receives one complete lens source card followed by the same
+single-artifact assignment, source, context, constraints, and deliverable.
 
 ## Collection contract
 
-- Workers write only their assigned file under `.zipzip/runs/<run>/outputs/`.
+- Workers write their assigned file under `.zipzip/runs/<run>/outputs/`.
 - Run all workers simultaneously.
 - For each worker, stop waiting when the process exits or its assigned artifact
   is non-empty and unchanged for the runner's stability window. Terminate a
-  lingering process after its stable artifact exists, without reading it.
-- Collect files only after every worker has exited or been terminated under the
+  lingering process as soon as its stable artifact exists.
+- Collect files after every worker has exited or been terminated under the
   stable-artifact rule.
-- Do not parse, compile, render-test, inspect, score, label, or filter outputs.
-- Do not retry or repair missing or malformed results.
-- Do not retain worker stdout or stderr.
-- Silently omit missing outputs from the gallery and final count.
+- Treat returned artifacts as opaque files and collect them unchanged.
+- Collect at most one artifact per worker and preserve it exactly as returned.
+- Discard worker stdout and stderr after the process lifecycle completes.
+- Include every non-empty returned artifact in the gallery and final count.
 
 Each run retains the target snapshot when one exists, exact assembled prompts,
-returned files, and manifest indefinitely. Prior runs are never removed
-automatically.
+returned files, and manifest until the user deletes the local run.
 
 ## Presentation
 
-The bundled gallery displays neutral candidate numbers and does not reveal
-specialist identities. Specialist metadata remains available in the saved
-prompts and manifest.
+The bundled gallery identifies artifacts with neutral variation numbers. Lens
+metadata stays in the saved prompts and manifest under `lens_id` and
+`lens_resource`.
 
 Each run embeds its manifest and passive text/HTML preview data in `index.html`,
 uses a classic local script, and can be opened directly from disk without a
@@ -177,5 +187,7 @@ The gallery passively previews common artifacts:
 - source and text as escaped text;
 - unknown formats as file links.
 
-Return only the number of artifacts that exist and the exact gallery URL. Do
-not report failures, missing-worker counts, approval language, or quality claims.
+Keep progress updates focused on resolving the target, launching workers,
+collecting artifacts, and building the gallery. The final response consists of
+the number of returned artifacts and a clickable Markdown link to the gallery's
+`index.html`, using its absolute local filesystem path as the link target.

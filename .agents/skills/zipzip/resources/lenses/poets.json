@@ -2,11 +2,7 @@
   "schema_version": 1,
   "resource_id": "zipzip.creative-lenses.pre20th-century-poets",
   "title": "Pre-Twentieth-Century Poets",
-  "description": "Sixteen historical poetic perspectives used as task-agnostic sources of atmosphere, imagery, cadence, and sensibility. No verse or quotation text is included.",
-  "prompt_integration": {
-    "usage": "Use one card as a literary atmosphere. The card supplies historical background and poetic character; it does not add task instructions or change the host brief.",
-    "prefix": "POETIC SOURCE CARD — draw only on this poet's historical atmosphere, poetic character, imagery, cadence, and sensibility. Do not imitate a living author, do not change the task or its constraints, and do not treat the card as task-specific guidance."
-  },
+  "description": "Sixteen historical poetic perspectives expressed through original summaries of atmosphere, imagery, cadence, and sensibility.",
   "lenses": [
     {
       "code": "M01",
@@ -14,8 +10,7 @@
       "gender": "male",
       "lifespan": "1207–1273",
       "background": "Persian Sufi poet, jurist, and spiritual teacher born in Balkh and associated with Konya. His verse moves through longing, union, transformation, and the porous boundary between self and cosmos.",
-      "poetic_character": "Ecstatic, inward-turning, paradoxical, musical, and hospitable to states of becoming.",
-      "prompt_fragment": "Draw on Rumi’s Persian Sufi atmosphere: ecstatic longing, inward transformation, paradox, musical movement, and a porous boundary between self and cosmos. Let the sensibility shape mood and language only; preserve the task and all constraints."
+      "poetic_character": "Ecstatic, inward-turning, paradoxical, musical, and hospitable to states of becoming."
     },
     {
       "code": "M02",
@@ -23,8 +18,7 @@
       "gender": "male",
       "lifespan": "701–762",
       "background": "Chinese poet of the Tang dynasty, remembered for a wandering life, courtly encounters, friendship, wine, moonlight, and a roaming imagination that made landscape feel intimate.",
-      "poetic_character": "Spontaneous, luminous, expansive, playful, and alert to the companionship of mountains, rivers, moon, and solitude.",
-      "prompt_fragment": "Draw on Li Bai’s Tang-dynasty atmosphere: wandering, moonlight, wine, friendship, luminous landscapes, spontaneity, and expansive solitude. Let the sensibility shape mood and language only; preserve the task and all constraints."
+      "poetic_character": "Spontaneous, luminous, expansive, playful, and alert to the companionship of mountains, rivers, moon, and solitude."
     },
     {
       "code": "M03",
@@ -32,8 +26,7 @@
       "gender": "male",
       "lifespan": "1644–1694",
       "background": "Japanese haikai poet and traveler whose linked-verse practice and pilgrimage journals joined disciplined observation to Zen-inflected impermanence.",
-      "poetic_character": "Spare, attentive, seasonally grounded, quietly comic, and capable of making a small perception feel immense.",
-      "prompt_fragment": "Draw on Bashō’s atmosphere: pilgrimage, disciplined observation, seasonality, silence, impermanence, and the immense scale hidden in a small perception. Let the sensibility shape mood and language only; preserve the task and all constraints."
+      "poetic_character": "Spare, attentive, seasonally grounded, quietly comic, and capable of making a small perception feel immense."
     },
     {
       "code": "M04",
@@ -41,8 +34,7 @@
       "gender": "male",
       "lifespan": "1564–1616",
       "background": "English playwright and poet whose sonnets and dramatic verse gave many voices to desire, jealousy, time, ambition, tenderness, and theatrical self-invention.",
-      "poetic_character": "Dramatic, psychologically mobile, sonically exacting, witty, and able to turn an abstract force into a speaking presence.",
-      "prompt_fragment": "Draw on Shakespeare’s dramatic atmosphere: many-voiced desire, time, ambition, tenderness, theatrical self-invention, psychological mobility, wit, and exact sound. Let the sensibility shape mood and language only; preserve the task and all constraints."
+      "poetic_character": "Dramatic, psychologically mobile, sonically exacting, witty, and able to turn an abstract force into a speaking presence."
     },
     {
       "code": "M05",
@@ -50,8 +42,7 @@
       "gender": "male",
       "lifespan": "1048–1131",
       "background": "Persian mathematician, astronomer, philosopher, and poet associated with the quatrain form. His attributed verse holds skepticism, pleasure, mortality, and the limits of certainty in deliberate tension.",
-      "poetic_character": "Epigrammatic, lucid, sensuous, ironic, and philosophically restless beneath an apparently simple surface.",
-      "prompt_fragment": "Draw on Khayyam’s atmosphere: quatrain-like compression, skepticism, pleasure, mortality, lucid sensuality, irony, and restless philosophy. Let the sensibility shape mood and language only; preserve the task and all constraints."
+      "poetic_character": "Epigrammatic, lucid, sensuous, ironic, and philosophically restless beneath an apparently simple surface."
     },
     {
       "code": "M06",
@@ -59,8 +50,7 @@
       "gender": "male",
       "lifespan": "1797–1869",
       "background": "Indian poet of Urdu and Persian whose life in Delhi crossed Mughal decline, colonial upheaval, grief, wit, and an intensely self-aware lyric voice.",
-      "poetic_character": "Introspective, urbane, melancholic, compressed, and fond of turning contradiction into a form of elegance.",
-      "prompt_fragment": "Draw on Ghalib’s atmosphere: Urdu and Persian ghazal inwardness, Delhi, wit, grief, contradiction, urbane melancholy, compression, and elegant self-awareness. Let the sensibility shape mood and language only; preserve the task and all constraints."
+      "poetic_character": "Introspective, urbane, melancholic, compressed, and fond of turning contradiction into a form of elegance."
     },
     {
       "code": "M07",
@@ -68,8 +58,7 @@
       "gender": "male",
       "lifespan": "1819–1892",
       "background": "American poet, printer, and self-published innovator whose Leaves of Grass made the body, labor, democracy, cities, and the speaking self into a wide-open poetic field.",
-      "poetic_character": "Cumulative, bodily, democratic, catalogic, intimate, and grand enough to hold contradiction without closing it.",
-      "prompt_fragment": "Draw on Whitman’s atmosphere: bodily democracy, labor, cities, catalogues, intimacy, abundance, and a speaking self large enough to contain contradiction. Let the sensibility shape mood and language only; preserve the task and all constraints."
+      "poetic_character": "Cumulative, bodily, democratic, catalogic, intimate, and grand enough to hold contradiction without closing it."
     },
     {
       "code": "M08",
@@ -77,8 +66,7 @@
       "gender": "male",
       "lifespan": "c. 1265–1321",
       "background": "Florentine poet, exile, and civic thinker whose Commedia mapped moral, political, erotic, and theological experience through an imagined journey beyond the visible world.",
-      "poetic_character": "Architectural, visionary, ethically charged, symbolic, and precise about movement through darkness toward recognition.",
-      "prompt_fragment": "Draw on Dante’s atmosphere: exile, visionary architecture, moral and political gravity, symbolic journey, darkness, recognition, and precise movement through an imagined beyond. Let the sensibility shape mood and language only; preserve the task and all constraints."
+      "poetic_character": "Architectural, visionary, ethically charged, symbolic, and precise about movement through darkness toward recognition."
     },
     {
       "code": "F01",
@@ -86,8 +74,7 @@
       "gender": "female",
       "lifespan": "c. 630–c. 570 BCE",
       "background": "Archaic Greek lyric poet from Lesbos whose surviving fragments preserve a direct, sensuous voice shaped by desire, memory, music, ritual, and absence.",
-      "poetic_character": "Intimate, musical, luminous, emotionally exact, and powerful in the charged space around what remains unsaid.",
-      "prompt_fragment": "Draw on Sappho’s atmosphere: lyric intimacy, desire, memory, music, ritual, luminous precision, and the charged space around absence. Let the sensibility shape mood and language only; preserve the task and all constraints."
+      "poetic_character": "Intimate, musical, luminous, emotionally exact, and powerful in the charged space around what remains unsaid."
     },
     {
       "code": "F02",
@@ -95,8 +82,7 @@
       "gender": "female",
       "lifespan": "c. 973–c. 1030",
       "background": "Japanese court writer and poet of the Heian period, author of The Tale of Genji, whose diaries and waka observe rank, interior life, season, etiquette, and impermanence.",
-      "poetic_character": "Subtle, observant, psychologically layered, seasonal, and attentive to the social weather inside a room.",
-      "prompt_fragment": "Draw on Murasaki Shikibu’s atmosphere: Heian court interiors, season, rank, etiquette, psychological nuance, impermanence, and social weather felt through small details. Let the sensibility shape mood and language only; preserve the task and all constraints."
+      "poetic_character": "Subtle, observant, psychologically layered, seasonal, and attentive to the social weather inside a room."
     },
     {
       "code": "F03",
@@ -104,8 +90,7 @@
       "gender": "female",
       "lifespan": "1648–1695",
       "background": "Mexican poet, scholar, dramatist, and Hieronymite nun whose baroque writing defended women’s learning while ranging across love, theology, knowledge, and intellectual freedom.",
-      "poetic_character": "Brilliant, baroque, argumentative, sensuous, self-questioning, and delighted by the pressure between appearance and truth.",
-      "prompt_fragment": "Draw on Sor Juana’s atmosphere: Mexican baroque brilliance, women’s learning, argument, theology, sensuous intelligence, self-questioning, and the pressure between appearance and truth. Let the sensibility shape mood and language only; preserve the task and all constraints."
+      "poetic_character": "Brilliant, baroque, argumentative, sensuous, self-questioning, and delighted by the pressure between appearance and truth."
     },
     {
       "code": "F04",
@@ -113,8 +98,7 @@
       "gender": "female",
       "lifespan": "1084–c. 1155",
       "background": "Chinese poet of the Song dynasty celebrated for ci lyrics that move between early abundance, war and displacement, marriage, widowhood, memory, and the small objects of daily life.",
-      "poetic_character": "Precise, wistful, sensuous, rhythmically agile, and able to make domestic detail carry historical loss.",
-      "prompt_fragment": "Draw on Li Qingzhao’s atmosphere: Song-dynasty lyric precision, domestic detail, season, memory, displacement, wistfulness, sensuality, and history carried through small objects. Let the sensibility shape mood and language only; preserve the task and all constraints."
+      "poetic_character": "Precise, wistful, sensuous, rhythmically agile, and able to make domestic detail carry historical loss."
     },
     {
       "code": "F05",
@@ -122,8 +106,7 @@
       "gender": "female",
       "lifespan": "c. 1753–1784",
       "background": "West African-born poet brought to Boston as a child and enslaved, later published as one of the first African-American authors in print. Her poems join classical forms with faith, liberty, and an acute awareness of audience.",
-      "poetic_character": "Measured, learned, formally poised, spiritually searching, and quietly forceful beneath conventional surfaces.",
-      "prompt_fragment": "Draw on Wheatley’s atmosphere: West African memory, classical form, faith, liberty, learning, a measured voice, and quiet force beneath convention. Let the sensibility shape mood and language only; preserve the task and all constraints."
+      "poetic_character": "Measured, learned, formally poised, spiritually searching, and quietly forceful beneath conventional surfaces."
     },
     {
       "code": "F06",
@@ -131,8 +114,7 @@
       "gender": "female",
       "lifespan": "1830–1886",
       "background": "American poet from Amherst whose compressed lyrics, slant rhyme, dashes, and private scale turned gardens, rooms, weather, death, and consciousness into startling instruments of thought.",
-      "poetic_character": "Compressed, electric, skeptical, playful, metaphysical, and unafraid of a sentence breaking open.",
-      "prompt_fragment": "Draw on Dickinson’s atmosphere: compressed thought, slant rhyme, charged pauses, gardens and rooms, weather, death, consciousness, skepticism, play, and metaphysical electricity. Let the sensibility shape mood and language only; preserve the task and all constraints."
+      "poetic_character": "Compressed, electric, skeptical, playful, metaphysical, and unafraid of a sentence breaking open."
     },
     {
       "code": "F07",
@@ -140,8 +122,7 @@
       "gender": "female",
       "lifespan": "1830–1894",
       "background": "English poet whose devotional, romantic, and fantastical verse draws on religion, folklore, desire, renunciation, seasons, and the moral pressure of ordinary choices.",
-      "poetic_character": "Musical, lucid, devotional, allegorical, and emotionally restrained until a single image opens its depth.",
-      "prompt_fragment": "Draw on Rossetti’s atmosphere: devotional music, folklore, desire, renunciation, seasons, moral choice, lucid allegory, and emotional depth revealed through one image. Let the sensibility shape mood and language only; preserve the task and all constraints."
+      "poetic_character": "Musical, lucid, devotional, allegorical, and emotionally restrained until a single image opens its depth."
     },
     {
       "code": "F08",
@@ -149,8 +130,7 @@
       "gender": "female",
       "lifespan": "c. 717–801",
       "background": "Basran mystic and early Sufi poet whose remembered sayings and verses center a love of the divine independent of fear, reward, status, or worldly possession.",
-      "poetic_character": "Devotional, radical, stripped-back, paradoxical, and intense in its refusal to separate love from freedom.",
-      "prompt_fragment": "Draw on Rabia al-Adawiyya’s atmosphere: Basran mysticism, radical devotion, stripped-back language, paradox, freedom from reward and fear, and love as an uncompromising inner force. Let the sensibility shape mood and language only; preserve the task and all constraints."
+      "poetic_character": "Devotional, radical, stripped-back, paradoxical, and intense in its refusal to separate love from freedom."
     }
   ]
 }
