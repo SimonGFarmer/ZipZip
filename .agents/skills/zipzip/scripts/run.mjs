@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { access, copyFile, mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
+import { access, copyFile, mkdir, readFile, readdir, rename, stat, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -83,6 +83,12 @@ function outputKind(extension) {
     ".glsl", ".frag", ".vert", ".wgsl", ".mmd", ".vue", ".svelte"
   ].includes(normalized)) return "text";
   return "file";
+}
+
+async function writeAtomic(path, contents) {
+  const temporaryPath = `${path}.tmp`;
+  await writeFile(temporaryPath, contents);
+  await rename(temporaryPath, path);
 }
 
 async function readCodexModelCatalog() {
@@ -204,7 +210,8 @@ const lenses = lensResource.lenses.map((lens, index) => {
 
 const requestedCount = Number(option("--count") || generation.count || 16);
 if (!Number.isInteger(requestedCount) || requestedCount < 1) throw new Error("--count must be a positive integer");
-const count = Math.min(requestedCount, lenses.length);
+const count = requestedCount;
+const idWidth = Math.max(2, String(count).length);
 const requestedModel = option("--model") || generation.model || "gpt-5.6-luna";
 const modelCatalog = await readCodexModelCatalog();
 const catalogModel = resolveCatalogModel(requestedModel, modelCatalog);
@@ -319,7 +326,7 @@ function formatLensCard(lens) {
 }
 
 function promptFor(lens, index) {
-  const id = String(index + 1).padStart(2, "0");
+  const id = String(index + 1).padStart(idWidth, "0");
   const outputPath = join(outputsRoot, `${id}${outputExtension}`);
   const relativeOutput = relativeFromProject(outputPath);
   const targetSourceSection = targetPath ? `
@@ -343,7 +350,7 @@ ${sharedContract} Write the finished artifact to ${relativeOutput} while keeping
 }
 
 function runWorker(lens, index) {
-  const id = String(index + 1).padStart(2, "0");
+  const id = String(index + 1).padStart(idWidth, "0");
   const prompt = promptFor(lens, index);
   const outputPath = join(outputsRoot, `${id}${outputExtension}`);
   const args = [
@@ -364,6 +371,7 @@ function runWorker(lens, index) {
     let stableSince = 0;
     let polling = false;
     let stopping = false;
+    let finished = false;
     let forceKill = null;
 
     const stopChild = () => {
@@ -397,10 +405,13 @@ function runWorker(lens, index) {
 
     const timeout = setTimeout(stopChild, 5 * 60 * 1000);
     const finish = () => {
+      if (finished) return;
+      finished = true;
       clearTimeout(timeout);
       clearInterval(artifactPoll);
       if (forceKill) clearTimeout(forceKill);
-      resolveWorker();
+      settledWorkerIds.add(id);
+      queueGalleryUpdate("running").then(resolveWorker, resolveWorker);
     };
     child.once("error", finish);
     child.once("close", finish);
@@ -409,7 +420,97 @@ function runWorker(lens, index) {
   }));
 }
 
-const selectedLenses = lenses.slice(0, count);
+const selectedLenses = Array.from(
+  { length: count },
+  (_, index) => lenses[index % lenses.length]
+);
+const settledWorkerIds = new Set();
+const galleryTemplate = await readFile(join(skillRoot, "assets", "gallery.html"), "utf8");
+let galleryUpdateQueue = Promise.resolve([]);
+
+async function collectOutputs() {
+  const returnedNames = (await readdir(outputsRoot))
+    .filter((name) => name.endsWith(outputExtension))
+    .filter((name) => settledWorkerIds.has(name.slice(0, -outputExtension.length)))
+    .sort();
+  return Promise.all(returnedNames.map(async (name) => {
+    const id = name.slice(0, -outputExtension.length);
+    const lens = selectedLenses[Number(id) - 1];
+    const kind = outputKind(outputExtension);
+    const output = {
+      id,
+      file: `./outputs/${name}`,
+      kind,
+      lens_id: lens?.id || null
+    };
+    if (kind === "text") output.embedded_text = await readFile(join(outputsRoot, name), "utf8");
+    if (kind === "html") output.embedded_html = await readFile(join(outputsRoot, name), "utf8");
+    return output;
+  }));
+}
+
+async function publishGallery(status) {
+  const outputs = await collectOutputs();
+  const updatedAt = new Date();
+  const manifest = {
+    schema_version: 1,
+    run_id: runId,
+    created_at: new Date(runStartedAt).toISOString(),
+    updated_at: updatedAt.toISOString(),
+    request,
+    worker_request: workerRequest,
+    target: targetPath ? {
+      source: relativeFromProject(targetPath),
+      symbol: targetSymbol || null,
+      snapshot: `./target/source${sourceExtension}`
+    } : {
+      source: null,
+      symbol: null,
+      snapshot: null
+    },
+    generation: {
+      status,
+      requested_count: count,
+      id_width: idWidth,
+      settled_count: settledWorkerIds.size,
+      model,
+      reasoning_effort: reasoning,
+      service_tier: serviceTier || "standard",
+      lens_source: selectedLensSource,
+      lens_resource: lensResource.resource_id || basename(lensPath),
+      completion_policy: "stable-artifact-or-process-exit",
+      presentation_policy: "progressive-static-gallery",
+      duration_ms: updatedAt.getTime() - runStartedAt
+    },
+    outputs
+  };
+  const manifestJson = JSON.stringify(manifest, null, 2);
+  const galleryHtml = galleryTemplate.replace("__ZIPZIP_MANIFEST__", manifestJson.replace(/</g, "\\u003c"));
+  await Promise.all([
+    writeAtomic(join(runRoot, "index.html"), galleryHtml),
+    writeAtomic(join(runRoot, "manifest.json"), `${manifestJson}\n`)
+  ]);
+  return outputs;
+}
+
+function queueGalleryUpdate(status) {
+  galleryUpdateQueue = galleryUpdateQueue
+    .catch(() => [])
+    .then(() => publishGallery(status));
+  return galleryUpdateQueue;
+}
+
+await Promise.all([
+  copyFile(join(skillRoot, "assets", "gallery.css"), join(runRoot, "gallery.css")),
+  copyFile(join(skillRoot, "assets", "gallery.js"), join(runRoot, "gallery.js")),
+  copyFile(join(skillRoot, "assets", "zipzip-logo.svg"), join(runRoot, "assets", "zipzip-logo.svg"))
+]);
+await queueGalleryUpdate("running");
+await writeAtomic(
+  join(outputRoot, "latest.json"),
+  `${JSON.stringify({ run_id: runId, path: `./runs/${runId}/` }, null, 2)}\n`
+);
+console.log(`Gallery ready: ${join(runRoot, "index.html")}`);
 console.log(`Starting ${count} ZipZip workers simultaneously`);
 try {
   await Promise.all(selectedLenses.map(runWorker));
@@ -420,63 +521,7 @@ try {
   if (targetPath) await writeFile(targetPath, targetSource);
 }
 
-const returnedNames = (await readdir(outputsRoot)).filter((name) => name.endsWith(outputExtension)).sort();
-const outputs = await Promise.all(returnedNames.map(async (name) => {
-  const id = name.slice(0, -outputExtension.length);
-  const lens = selectedLenses[Number(id) - 1];
-  const kind = outputKind(outputExtension);
-  const output = {
-    id,
-    file: `./outputs/${name}`,
-    kind,
-    lens_id: lens?.id || null
-  };
-  if (kind === "text") output.embedded_text = await readFile(join(outputsRoot, name), "utf8");
-  if (kind === "html") output.embedded_html = await readFile(join(outputsRoot, name), "utf8");
-  return output;
-}));
-
-await Promise.all([
-  copyFile(join(skillRoot, "assets", "gallery.css"), join(runRoot, "gallery.css")),
-  copyFile(join(skillRoot, "assets", "gallery.js"), join(runRoot, "gallery.js")),
-  copyFile(join(skillRoot, "assets", "zipzip-logo.svg"), join(runRoot, "assets", "zipzip-logo.svg"))
-]);
-
-const manifest = {
-  schema_version: 1,
-  run_id: runId,
-  created_at: new Date().toISOString(),
-  request,
-  worker_request: workerRequest,
-  target: targetPath ? {
-    source: relativeFromProject(targetPath),
-    symbol: targetSymbol || null,
-    snapshot: `./target/source${sourceExtension}`
-  } : {
-    source: null,
-    symbol: null,
-    snapshot: null
-  },
-  generation: {
-    requested_count: count,
-    model,
-    reasoning_effort: reasoning,
-    service_tier: serviceTier || "standard",
-    lens_source: selectedLensSource,
-    lens_resource: lensResource.resource_id || basename(lensPath),
-    completion_policy: "stable-artifact-or-process-exit",
-    duration_ms: Date.now() - runStartedAt
-  },
-  outputs
-};
-const manifestJson = JSON.stringify(manifest, null, 2);
-const galleryTemplate = await readFile(join(skillRoot, "assets", "gallery.html"), "utf8");
-const galleryHtml = galleryTemplate.replace("__ZIPZIP_MANIFEST__", manifestJson.replace(/</g, "\\u003c"));
-await Promise.all([
-  writeFile(join(runRoot, "index.html"), galleryHtml),
-  writeFile(join(runRoot, "manifest.json"), `${manifestJson}\n`)
-]);
-await writeFile(join(outputRoot, "latest.json"), `${JSON.stringify({ run_id: runId, path: `./runs/${runId}/` }, null, 2)}\n`);
+const outputs = await queueGalleryUpdate("complete");
 console.log(`ZipZip collected ${outputs.length} result${outputs.length === 1 ? "" : "s"}`);
 console.log(`Gallery: ${join(runRoot, "index.html")}`);
 console.log(`Run: ${relativeFromProject(runRoot)}`);

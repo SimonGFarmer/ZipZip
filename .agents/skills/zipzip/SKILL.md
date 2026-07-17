@@ -1,6 +1,6 @@
 ---
 name: zipzip
-description: Generate parallel creative variations of code, interfaces, SVGs, writing, or other artifacts using task-agnostic creative lenses, then show every returned result in a gallery. Use when the user asks for multiple creative alternatives, variations, iterations, or directions.
+description: Generate parallel creative variations of code, interfaces, SVGs, writing, or other artifacts using task-agnostic creative lenses, then show every returned result in a gallery. Activation requires the user to explicitly mention ZipZip in the current request.
 license: MIT
 compatibility: Requires Codex, Node.js 18 or newer, network access, and access to a configured worker model.
 ---
@@ -10,6 +10,12 @@ compatibility: Requires Codex, Node.js 18 or newer, network access, and access t
 ZipZip is a fast creative fan-out. It resolves one target, assembles the best
 prompt it can from repository evidence, gives each worker a different creative
 perspective, and presents every returned artifact unchanged in a neutral gallery.
+
+## Activation
+
+Start ZipZip when the current request explicitly names `ZipZip`, `$zipzip`,
+`@ZipZip`, or `/zipzip`. Route other requests for alternatives, variations,
+iterations, or directions through the ordinary request workflow.
 
 ## Model and lens selectors
 
@@ -136,7 +142,10 @@ node .agents/skills/zipzip/scripts/run.mjs \
 
 ## Defaults and overrides
 
-- Default count: 16, capped by the available lens resource.
+- Default count: 16.
+- The requested count is authoritative. For counts within the lens resource,
+  select the first requested cards in resource order. For larger counts, cycle
+  through the cards again in the same order until every worker has a card.
 - Default worker model: `gpt-5.6-luna`.
 - Default reasoning effort: `low` (`light`).
 - Default service tier: `priority` (`fast`).
@@ -160,8 +169,8 @@ single-artifact assignment, source, context, constraints, and deliverable.
 - For each worker, stop waiting when the process exits or its assigned artifact
   is non-empty and unchanged for the runner's stability window. Terminate a
   lingering process as soon as its stable artifact exists.
-- Collect files after every worker has exited or been terminated under the
-  stable-artifact rule.
+- Create the gallery before launching workers and publish each returned artifact
+  as soon as that worker exits or is terminated under the stable-artifact rule.
 - Treat returned artifacts as opaque files and collect them unchanged.
 - Collect at most one artifact per worker and preserve it exactly as returned.
 - Discard worker stdout and stderr after the process lifecycle completes.
@@ -176,9 +185,12 @@ The bundled gallery identifies artifacts with neutral variation numbers. Lens
 metadata stays in the saved prompts and manifest under `lens_id` and
 `lens_resource`.
 
-Each run embeds its manifest and passive text/HTML preview data in `index.html`,
-uses a classic local script, and can be opened directly from disk without a
-local HTTP server. Relative image and SVG artifacts remain beside the page.
+Each run embeds its current manifest and passive text/HTML preview data in
+`index.html`, uses a classic local script, and can be opened directly from disk
+without a local HTTP server. While generation is active, the static page
+refreshes itself to reveal stabilized artifacts and show placeholders for work
+still in progress. The final gallery stops refreshing. Relative image and SVG
+artifacts remain beside the page.
 
 The gallery passively previews common artifacts:
 

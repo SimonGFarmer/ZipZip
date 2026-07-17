@@ -4,5 +4,4 @@ interface:
   default_prompt: "Use ZipZip to create parallel variations of the selected or inferred target and show every returned artifact."
 
 policy:
-  allow_implicit_invocation: true
-
+  allow_implicit_invocation: false

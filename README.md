@@ -21,8 +21,8 @@ after the repository is opened in Codex.
 ## Use it in Codex
 
 Open this repository as a Codex project. Codex discovers the skill at
-`.agents/skills/zipzip/SKILL.md`. Select or mention ZipZip from the skills
-interface, then state the creative request naturally:
+`.agents/skills/zipzip/SKILL.md`. Explicitly select or mention ZipZip from the
+skills interface, then state the creative request naturally:
 
 ```text
 $zipzip Make 16 variations of the official logo.
@@ -32,6 +32,10 @@ $zipzip Use the poets lens to create a 5:3 SVG containing only the text of a pro
 Depending on the Codex surface, an explicit skill mention may appear as
 `$zipzip` or `@ZipZip`. `/zipzip` also works as natural prompt framing for the
 skill.
+
+The requested variation count is used directly. Counts up to the size of the
+selected lens library take cards in resource order; larger counts reuse the
+cards in the same order until every variation has a lens.
 
 To use ZipZip in another project, copy `.agents/skills/zipzip/` into that
 project. Copy `zipzip.config.json` too if you want these model, count, and lens
@@ -43,7 +47,8 @@ defaults.
 2. It combines the request, necessary project context, and one creative lens per
    worker.
 3. It launches the workers concurrently.
-4. It collects every returned artifact in a neutral local gallery.
+4. It creates a neutral local gallery immediately and progressively reveals
+   each artifact as its worker finishes.
 
 Built-in lens libraries cover fictional technical artists, historical poetic
 sensibilities, and fictional engineering perspectives. They influence taste and
@@ -61,10 +66,12 @@ are read directly from the current Codex model catalog.
 ## Generated files
 
 Runs are written to `.zipzip/runs/` with the source snapshot, prompts, returned
-artifacts, manifest, and gallery. `.zipzip/` is ignored by Git and can be
-deleted whenever its local history is no longer useful. Because prompts and
-snapshots may contain repository content, select targets whose contents are safe
-to send to the chosen model and keep secrets outside the target context.
+artifacts, manifest, and gallery. The static gallery refreshes while generation
+is active, then becomes a self-contained final result that opens directly from
+disk. `.zipzip/` is ignored by Git and can be deleted whenever its local history
+is no longer useful. Because prompts and snapshots may contain repository
+content, select targets whose contents are safe to send to the chosen model and
+keep secrets outside the target context.
 
 ## Repository structure
 

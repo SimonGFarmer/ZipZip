@@ -19,6 +19,15 @@ img, iframe { display: block; width: 100%; height: 260px; border: 0; object-fit:
 iframe { background: white; }
 pre { height: 260px; margin: 0; padding: 16px; overflow: auto; background: #0b0e14; color: #dce3ea; font: 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; }
 article > a { display: grid; min-height: 260px; place-items: center; color: #7fe8db; background: #0b0e14; text-decoration: none; }
+.placeholder { display: grid; height: 260px; place-items: center; color: #56616e; background: #0b0e14; font: 11px/1.4 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
+.pending .placeholder::before { width: 8px; height: 8px; margin-right: 10px; border-radius: 50%; background: #7fe8db; box-shadow: 0 0 18px #7fe8db; content: ""; animation: pulse 1.4s ease-in-out infinite; }
+.pending .placeholder { grid-auto-flow: column; justify-content: center; }
+.missing .placeholder { color: #7b5760; }
+
+@keyframes pulse {
+  0%, 100% { opacity: .28; transform: scale(.72); }
+  50% { opacity: 1; transform: scale(1); }
+}
 
 @media (max-width: 800px) {
   #gallery { grid-template-columns: 1fr; }
