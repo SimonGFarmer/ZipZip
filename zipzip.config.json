@@ -5,7 +5,7 @@
     "model": "gpt-5.6-luna",
     "reasoning_effort": "low",
     "service_tier": "priority",
-    "lens_source": "poets",
+    "lens_source": "archetypes",
     "output_root": ".zipzip"
   }
 }

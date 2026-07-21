@@ -1,8 +1,6 @@
 ---
 name: zipzip
 description: Generate parallel creative variations of code, interfaces, SVGs, writing, or other artifacts using task-agnostic creative lenses, then show every returned result in a gallery. Activation requires the user to explicitly mention ZipZip in the current request.
-license: MIT
-compatibility: Requires Codex, Node.js 18 or newer, network access, and access to a configured worker model.
 ---
 
 # ZipZip
@@ -11,34 +9,44 @@ ZipZip is a fast creative fan-out. It resolves one target, assembles the best
 prompt it can from repository evidence, gives each worker a different creative
 perspective, and presents every returned artifact unchanged in a neutral gallery.
 
-## Activation
+## Environment adaptation
 
-Start ZipZip when the current request explicitly names `ZipZip`, `$zipzip`,
-`@ZipZip`, or `/zipzip`. Route other requests for alternatives, variations,
-iterations, or directions through the ordinary request workflow.
+Treat Codex as ZipZip's reference environment and use the bundled runner when
+its Codex interfaces are available. In another capable AI environment, preserve
+the same core workflow by adapting model discovery, parallel worker execution,
+artifact collection, and presentation to the tools available there. Default to
+lower-cost capable models for the fan-out, unless the user selects otherwise or
+the task clearly requires a stronger model.
 
 ## Model and lens selectors
 
 Worker model, reasoning, speed, and lens source are persistent project settings
 under `generation` in `zipzip.config.json`.
 
-Before handling a model selector request, run `codex debug models` and parse its
-JSON output. Use models whose `visibility` is `list`. Derive model names,
-supported reasoning levels, and Fast availability from each returned model's
+When the user invokes ZipZip without a creative request or settings, report the
+selected fan-out model and lens, then stop:
+
+```text
+Model: GPT-5.6 Luna · light · fast
+Lens: archetypes
+```
+
+Resolve the model's display name from the live Codex catalog when available;
+otherwise use the configured model name.
+
+For `/zipzip models` or model-setting requests, run `codex debug models` and
+parse its JSON output. List models whose `visibility` is `list`. Derive model
+names, supported reasoning levels, and Fast availability from each model's
 `slug`, `display_name`, `supported_reasoning_levels`, and `service_tiers`.
 Match natural model names against the live slug and display name, making the
-live Codex catalog the single source of truth. If discovery is unavailable,
-keep the configured selection and report that selection by itself.
-
-When the user invokes the skill with no creative request or arguments, treat it
-as the model selector. Report every available model from the live catalog, one
-per line, marking the configured model and showing its reasoning and speed in
-this format:
+live Codex catalog the single source of truth. Mark the configured model:
 
 ```text
 [display name]
 [selected display name] — selected · light · fast
 ```
+
+If discovery is unavailable, report only the configured selection.
 
 Use `light` as the display name for stored reasoning effort `low`. Display the
 other reasoning efforts by their stored names. Display `fast` when
@@ -71,8 +79,8 @@ selection. Choose from these three registered sources.
 
 Interpret combined natural-language setting requests in one pass. For example,
 `/zipzip use luna light fast and use the archetypes` selects Luna, sets reasoning
-to `low`, service tier to `priority`, and lens source to `archetypes`. Report
-both the model list and lens list. A command containing settings plus a genuine
+to `low`, service tier to `priority`, and lens source to `archetypes`. Report the
+updated model and lens selections. A command containing settings plus a genuine
 creative request applies the settings first and then performs the run.
 
 On creative runs, give each worker one complete lens source card, say `This is
@@ -192,6 +200,14 @@ refreshes itself to reveal stabilized artifacts and show placeholders for work
 still in progress. The final gallery stops refreshing. Relative image and SVG
 artifacts remain beside the page.
 
+Give every returned artifact controls to expand its preview, open the artifact
+directly, and inspect its prompt provenance. Keep expanded HTML inside the same
+`allow-scripts` sandbox. In the provenance view, distinguish the original
+ZipZip request from the exact dispatched worker prompt; show the run, model,
+lens, target, prompt file, and prompt hash; and provide copy controls with a
+local-file-compatible fallback. State that embedded prompts may contain source
+and repository context.
+
 The gallery passively previews common artifacts:
 
 - SVG and images as images;
@@ -202,4 +218,8 @@ The gallery passively previews common artifacts:
 Keep progress updates focused on resolving the target, launching workers,
 collecting artifacts, and building the gallery. The final response consists of
 the number of returned artifacts and a clickable Markdown link to the gallery's
-`index.html`, using its absolute local filesystem path as the link target.
+`index.html`. Use the gallery's resolved absolute filesystem path as the link
+target. Format path separators as forward slashes while preserving the
+platform's root or drive syntax. Make the destination Markdown-safe and wrap it
+in angle brackets when necessary. Express the destination directly as a local
+path without a URI scheme.

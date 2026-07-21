@@ -1,7 +1,7 @@
 interface:
   display_name: "ZipZip"
   short_description: "Generate fast parallel creative variations"
-  default_prompt: "Use ZipZip to create parallel variations of the selected or inferred target and show every returned artifact."
+  default_prompt: "Use $zipzip to create parallel variations of the selected or inferred target and show every returned artifact."
 
 policy:
   allow_implicit_invocation: false

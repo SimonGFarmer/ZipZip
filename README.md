@@ -63,6 +63,26 @@ ZipZip defaults to GPT-5.6 Luna with light reasoning and Fast service. Project
 settings live in `zipzip.config.json`; selectable models and their capabilities
 are read directly from the current Codex model catalog.
 
+## How I collaborated with Codex
+
+Codex was crucial to my creative process at every step. From my first
+brain-dump prompt, it acted as a partner in shaping ZipZip into a tool that
+could further enhance creative productivity.
+
+The different models available in Codex also demonstrated that exploration
+does not always require the maximum reasoning budget. Lighter, faster models
+have substantial creative ability and are particularly well suited to
+generating many directions quickly.
+
+One key decision was choosing between GPT-5.3 Codex Spark and GPT-5.6 Luna with
+light reasoning. I was surprised by how capable GPT-5.6 Luna remained across a
+wide variety of tasks while still being fast enough for ZipZip's parallel
+exploration workflow.
+
+Codex accelerated my iteration on the implementation, logo, presentation, and
+wording while keeping the process collaborative and leaving the final product
+and design decisions with me.
+
 ## Generated files
 
 Runs are written to `.zipzip/runs/` with the source snapshot, prompts, returned

@@ -16,6 +16,33 @@
       <span id="meta"></span>
     </header>
     <main id="gallery" aria-live="polite"></main>
+    <div id="overlay-backdrop" class="overlay-backdrop" hidden></div>
+    <section id="prompt-overlay" class="prompt-overlay" role="dialog" aria-modal="true" aria-labelledby="prompt-title" hidden>
+      <div class="overlay-header">
+        <div>
+          <span class="overlay-kicker">Prompt &amp; provenance</span>
+          <h2 id="prompt-title">Variation prompt</h2>
+        </div>
+        <div class="overlay-actions">
+          <button id="copy-prompt" type="button">Copy full prompt</button>
+          <button id="copy-provenance" type="button">Copy provenance</button>
+          <button id="close-prompt" type="button" aria-label="Close prompt and provenance">Close</button>
+        </div>
+      </div>
+      <div class="prompt-content">
+        <p class="privacy-note">This gallery contains generated artifacts and the source prompts used to create them. Prompts may include repository source and context.</p>
+        <dl id="provenance"></dl>
+        <section class="prompt-section" aria-labelledby="original-request-title">
+          <h3 id="original-request-title">Original ZipZip request</h3>
+          <pre id="original-request" class="prompt-source"></pre>
+        </section>
+        <section class="prompt-section" aria-labelledby="dispatched-prompt-title">
+          <h3 id="dispatched-prompt-title">Exact dispatched worker prompt</h3>
+          <pre id="dispatched-prompt" class="prompt-source"></pre>
+        </section>
+      </div>
+      <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
+    </section>
     <script id="zipzip-manifest" type="application/json">__ZIPZIP_MANIFEST__</script>
     <script defer src="./gallery.js"></script>
   </body>

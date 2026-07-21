@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { createHash } from "node:crypto";
 import { access, copyFile, mkdir, readFile, readdir, rename, stat, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -6,6 +7,40 @@ import { fileURLToPath } from "node:url";
 const scriptRoot = dirname(fileURLToPath(import.meta.url));
 const skillRoot = resolve(scriptRoot, "..");
 const projectRoot = process.cwd();
+let codexCommand = "codex";
+
+async function resolveCodexCommand() {
+  if (process.platform !== "win32") return;
+
+  const candidates = [];
+  const installDir = process.env.CODEX_INSTALL_DIR;
+  const localAppData = process.env.LOCALAPPDATA;
+  if (installDir) candidates.push(join(installDir, "codex.exe"));
+  if (localAppData) {
+    candidates.push(join(localAppData, "Programs", "OpenAI", "Codex", "bin", "codex.exe"));
+
+    const managedBin = join(localAppData, "OpenAI", "Codex", "bin");
+    try {
+      const entries = await readdir(managedBin, { withFileTypes: true });
+      for (const entry of entries.filter((value) => value.isDirectory()).sort((a, b) => b.name.localeCompare(a.name))) {
+        candidates.push(join(managedBin, entry.name, "codex.exe"));
+      }
+    } catch {
+      // The standalone/user-local install is optional; continue to the fallback.
+    }
+  }
+
+  candidates.push(resolve(projectRoot, ".zipzip", "bin", "codex.exe"));
+  for (const candidate of candidates) {
+    try {
+      await access(candidate);
+      codexCommand = candidate;
+      return;
+    } catch {
+      // Try the next supported installation location.
+    }
+  }
+}
 
 const acceptedOptions = new Set([
   "--target",
@@ -72,6 +107,10 @@ function relativeFromProject(path) {
   return value.split(sep).join("/");
 }
 
+function portableAbsolutePath(path) {
+  return resolve(path).split(sep).join("/");
+}
+
 function outputKind(extension) {
   const normalized = extension.toLowerCase();
   if ([".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".avif", ".bmp", ".ico"].includes(normalized)) return "image";
@@ -93,7 +132,7 @@ async function writeAtomic(path, contents) {
 
 async function readCodexModelCatalog() {
   return new Promise((resolveCatalog) => {
-    const child = spawn("codex", ["debug", "models"], {
+    const child = spawn(codexCommand, ["debug", "models"], {
       cwd: projectRoot,
       stdio: ["ignore", "pipe", "ignore"]
     });
@@ -213,6 +252,7 @@ if (!Number.isInteger(requestedCount) || requestedCount < 1) throw new Error("--
 const count = requestedCount;
 const idWidth = Math.max(2, String(count).length);
 const requestedModel = option("--model") || generation.model || "gpt-5.6-luna";
+await resolveCodexCommand();
 const modelCatalog = await readCodexModelCatalog();
 const catalogModel = resolveCatalogModel(requestedModel, modelCatalog);
 if (modelCatalog.length > 0 && !catalogModel) {
@@ -366,7 +406,7 @@ function runWorker(lens, index) {
     "-"
   ];
   return writeFile(join(promptRoot, `${id}.md`), prompt).then(() => new Promise((resolveWorker) => {
-    const child = spawn("codex", args, { cwd: projectRoot, stdio: ["pipe", "ignore", "ignore"] });
+    const child = spawn(codexCommand, args, { cwd: projectRoot, stdio: ["pipe", "ignore", "ignore"] });
     let lastSignature = null;
     let stableSince = 0;
     let polling = false;
@@ -437,11 +477,15 @@ async function collectOutputs() {
     const id = name.slice(0, -outputExtension.length);
     const lens = selectedLenses[Number(id) - 1];
     const kind = outputKind(outputExtension);
+    const prompt = await readFile(join(promptRoot, `${id}.md`), "utf8");
     const output = {
       id,
       file: `./outputs/${name}`,
       kind,
-      lens_id: lens?.id || null
+      lens_id: lens?.id || null,
+      prompt_file: `./prompts/${id}.md`,
+      prompt_sha256: createHash("sha256").update(prompt).digest("hex"),
+      embedded_prompt: prompt
     };
     if (kind === "text") output.embedded_text = await readFile(join(outputsRoot, name), "utf8");
     if (kind === "html") output.embedded_html = await readFile(join(outputsRoot, name), "utf8");
@@ -453,7 +497,7 @@ async function publishGallery(status) {
   const outputs = await collectOutputs();
   const updatedAt = new Date();
   const manifest = {
-    schema_version: 1,
+    schema_version: 2,
     run_id: runId,
     created_at: new Date(runStartedAt).toISOString(),
     updated_at: updatedAt.toISOString(),
@@ -510,7 +554,8 @@ await writeAtomic(
   join(outputRoot, "latest.json"),
   `${JSON.stringify({ run_id: runId, path: `./runs/${runId}/` }, null, 2)}\n`
 );
-console.log(`Gallery ready: ${join(runRoot, "index.html")}`);
+const galleryPath = portableAbsolutePath(join(runRoot, "index.html"));
+console.log(`Gallery ready: ${galleryPath}`);
 console.log(`Starting ${count} ZipZip workers simultaneously`);
 try {
   await Promise.all(selectedLenses.map(runWorker));
@@ -523,5 +568,5 @@ try {
 
 const outputs = await queueGalleryUpdate("complete");
 console.log(`ZipZip collected ${outputs.length} result${outputs.length === 1 ? "" : "s"}`);
-console.log(`Gallery: ${join(runRoot, "index.html")}`);
+console.log(`Gallery complete: ${galleryPath}`);
 console.log(`Run: ${relativeFromProject(runRoot)}`);

@@ -7,6 +7,10 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; background: #07090d; }
+button, a { font: inherit; }
+button { color: inherit; }
+[hidden] { display: none !important; }
+.overlay-open { overflow: hidden; }
 .brand-line { display: flex; align-items: center; }
 .brand-logo { width: 148px; height: 111px; object-fit: contain; background: transparent; }
 header { padding: 30px; border-bottom: 1px solid #242a33; }
@@ -14,15 +18,40 @@ header span { margin: 0; color: #7fe8db; font: 11px/1.4 ui-monospace, monospace;
 h1 { max-width: 960px; margin: 8px 0 12px; color: #dce3ea; font: 400 clamp(14px, 1.5vw, 19px)/1.45 ui-sans-serif, system-ui, sans-serif; }
 #gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 article { min-height: 310px; padding: 18px; border-right: 1px solid #242a33; border-bottom: 1px solid #242a33; overflow: hidden; }
-article > span { display: block; margin-bottom: 14px; color: #7fe8db; font: 10px/1.3 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; }
-img, iframe { display: block; width: 100%; height: 260px; border: 0; object-fit: contain; background: #0b0e14; }
+.card-header { display: flex; min-height: 28px; margin-bottom: 12px; align-items: center; justify-content: space-between; gap: 12px; }
+.card-header > span, .overlay-kicker { color: #7fe8db; font: 10px/1.3 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; }
+.card-actions, .overlay-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.card-actions button, .card-actions a, .overlay-actions button { padding: 6px 9px; border: 1px solid #394553; border-radius: 2px; background: #111720; color: #a9b5c1; font: 10px/1 ui-monospace, monospace; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; cursor: pointer; }
+.card-actions button:hover, .card-actions button:focus-visible, .card-actions a:hover, .card-actions a:focus-visible, .overlay-actions button:hover, .overlay-actions button:focus-visible { border-color: #7fe8db; color: #7fe8db; outline: 0; }
+.preview { min-width: 0; }
+.preview img, .preview iframe { display: block; width: 100%; height: 260px; border: 0; object-fit: contain; background: #0b0e14; }
 iframe { background: white; }
-pre { height: 260px; margin: 0; padding: 16px; overflow: auto; background: #0b0e14; color: #dce3ea; font: 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; }
-article > a { display: grid; min-height: 260px; place-items: center; color: #7fe8db; background: #0b0e14; text-decoration: none; }
+.preview pre { height: 260px; margin: 0; padding: 16px; overflow: auto; background: #0b0e14; color: #dce3ea; font: 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; }
+.preview > a { display: grid; min-height: 260px; place-items: center; color: #7fe8db; background: #0b0e14; text-decoration: none; }
 .placeholder { display: grid; height: 260px; place-items: center; color: #56616e; background: #0b0e14; font: 11px/1.4 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
 .pending .placeholder::before { width: 8px; height: 8px; margin-right: 10px; border-radius: 50%; background: #7fe8db; box-shadow: 0 0 18px #7fe8db; content: ""; animation: pulse 1.4s ease-in-out infinite; }
 .pending .placeholder { grid-auto-flow: column; justify-content: center; }
 .missing .placeholder { color: #7b5760; }
+
+.overlay-backdrop { position: fixed; inset: 0; z-index: 10; background: rgba(0, 0, 0, .78); backdrop-filter: blur(3px); }
+article.expanded { position: fixed; inset: clamp(12px, 3vw, 40px); z-index: 20; display: grid; min-height: 0; grid-template-rows: auto minmax(0, 1fr); padding: 18px; border: 1px solid #465363; background: #07090d; box-shadow: 0 24px 100px rgba(0, 0, 0, .72); }
+article.expanded .preview { min-height: 0; height: 100%; }
+article.expanded .preview img, article.expanded .preview iframe, article.expanded .preview pre, article.expanded .preview > a { height: 100%; min-height: 0; }
+
+.prompt-overlay { position: fixed; inset: clamp(12px, 3vw, 40px); z-index: 20; display: grid; min-height: 0; grid-template-rows: auto minmax(0, 1fr) auto; border: 1px solid #465363; background: #07090d; box-shadow: 0 24px 100px rgba(0, 0, 0, .72); }
+.overlay-header { display: flex; padding: 18px 20px; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid #242a33; }
+.overlay-header h2 { margin: 5px 0 0; color: #e8edf2; font: 400 18px/1.3 ui-sans-serif, system-ui, sans-serif; }
+.prompt-content { min-height: 0; padding: 20px; overflow: auto; }
+.privacy-note { margin: 0 0 20px; padding: 12px 14px; border-left: 3px solid #d2a75a; background: #17140e; color: #d8c49d; font: 12px/1.5 ui-monospace, monospace; }
+#provenance { display: grid; grid-template-columns: minmax(120px, 170px) minmax(0, 1fr); margin: 0 0 24px; border-top: 1px solid #242a33; }
+#provenance dt, #provenance dd { min-width: 0; margin: 0; padding: 9px 10px; border-bottom: 1px solid #242a33; font: 11px/1.45 ui-monospace, monospace; overflow-wrap: anywhere; }
+#provenance dt { color: #7fe8db; text-transform: uppercase; letter-spacing: .08em; }
+#provenance dd { color: #bdc7d1; }
+.prompt-section { margin-top: 22px; }
+.prompt-section h3 { margin: 0 0 9px; color: #7fe8db; font: 10px/1.3 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
+.prompt-source { max-height: 48vh; margin: 0; padding: 16px; overflow: auto; border: 1px solid #242a33; background: #0b0e14; color: #dce3ea; font: 12px/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.copy-status { min-height: 34px; padding: 9px 20px; border-top: 1px solid #242a33; color: #7fe8db; font: 11px/1.4 ui-monospace, monospace; }
+.copy-fallback { position: fixed; left: -9999px; top: 0; width: 1px; height: 1px; opacity: 0; }
 
 @keyframes pulse {
   0%, 100% { opacity: .28; transform: scale(.72); }
@@ -32,4 +61,12 @@ article > a { display: grid; min-height: 260px; place-items: center; color: #7fe
 @media (max-width: 800px) {
   #gallery { grid-template-columns: 1fr; }
   article { border-right: 0; }
+  .overlay-header { align-items: flex-start; flex-direction: column; }
+  #provenance { grid-template-columns: 1fr; }
+  #provenance dt { padding-bottom: 2px; border-bottom: 0; }
+  #provenance dd { padding-top: 2px; }
+}
+
+@supports (height: 100dvh) {
+  article.expanded, .prompt-overlay { max-height: calc(100dvh - 24px); }
 }
