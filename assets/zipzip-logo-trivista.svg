@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <!-- Drop shadow for standard cards to establish rich visual separation -->
+    <filter id="card-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+
+    <!-- Radial glowing aura for the active highlighted card -->
+    <filter id="selected-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#FFCB05" flood-opacity="0.55"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#FFFFFF" flood-opacity="0.3"/>
+    </filter>
+
+    <!-- Balanced design theme gradient fill for selection -->
+    <linearGradient id="selectedCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE177" />
+      <stop offset="100%" stop-color="#FFCB05" />
+    </linearGradient>
+
+    <!-- Typography Text Shadow -->
+    <filter id="text-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <!-- Dynamic Fanned Cards Deck Group -->
+  <g id="deck-group">
+  <!-- Card 1  -->
+  <rect x="-60" y="-340" width="120" height="230" rx="16" ry="16"
+        fill="#06152A" stroke="#1477D4" stroke-width="3" stroke-opacity="0.75"
+        filter="url(#card-shadow)"
+        transform="translate(400, 550) rotate(-16.5, 60, 340)" />
+
+  <!-- Card 2  -->
+  <rect x="-60" y="-340" width="120" height="230" rx="16" ry="16"
+        fill="#06152A" stroke="#1477D4" stroke-width="3" stroke-opacity="0.79"
+        filter="url(#card-shadow)"
+        transform="translate(400, 550) rotate(-10.3, 60, 340)" />
+
+  <!-- Card 3  -->
+  <rect x="-60" y="-340" width="120" height="230" rx="16" ry="16"
+        fill="#06152A" stroke="#1477D4" stroke-width="3" stroke-opacity="0.83"
+        filter="url(#card-shadow)"
+        transform="translate(400, 550) rotate(-4.1, 60, 340)" />
+
+  <!-- Card 4 (Selected) -->
+  <rect x="-60" y="-362" width="120" height="230" rx="16" ry="16"
+        fill="url(#selectedCardGrad)" stroke="#FFFFFF" stroke-width="4.5" stroke-opacity="1"
+        filter="url(#selected-glow)"
+        transform="translate(400, 550) rotate(2.1000000000000014, 60, 340)" />
+
+  <!-- Card 5  -->
+  <rect x="-60" y="-340" width="120" height="230" rx="16" ry="16"
+        fill="#06152A" stroke="#1477D4" stroke-width="3" stroke-opacity="0.91"
+        filter="url(#card-shadow)"
+        transform="translate(400, 550) rotate(8.3, 60, 340)" />
+
+  <!-- Card 6  -->
+  <rect x="-60" y="-340" width="120" height="230" rx="16" ry="16"
+        fill="#06152A" stroke="#1477D4" stroke-width="3" stroke-opacity="0.95"
+        filter="url(#card-shadow)"
+        transform="translate(400, 550) rotate(14.5, 60, 340)" />
+
+  </g>
+
+  <!-- Brand Typography -->
+  <text x="400" y="387"
+        font-family="system-ui, -apple-system, sans-serif"
+        font-weight="900"
+        font-size="160"
+        fill="#FFFFFF"
+        text-anchor="middle"
+        letter-spacing="-4"
+        filter="url(#text-shadow)">ZipZip</text>
+</svg>
