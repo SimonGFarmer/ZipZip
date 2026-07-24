@@ -168,10 +168,16 @@ function normalizeModelName(value) {
 
 function resolveCatalogModel(selection, catalog) {
   const requested = normalizeModelName(selection);
+  const exactSlug = catalog.find((model) => normalizeModelName(model.slug) === requested);
+  if (exactSlug) return exactSlug;
   return catalog.find((model) => [model.slug, model.display_name].some((name) => {
     const available = normalizeModelName(name);
     return available === requested || available.endsWith(` ${requested}`);
   }));
+}
+
+function completedGenerationStatus(status, outputCount) {
+  return status === "complete" && outputCount === 0 ? "failed" : status;
 }
 
 function singularWorkerRequest(value) {
@@ -406,13 +412,21 @@ function runWorker(lens, index) {
     "-"
   ];
   return writeFile(join(promptRoot, `${id}.md`), prompt).then(() => new Promise((resolveWorker) => {
-    const child = spawn(codexCommand, args, { cwd: projectRoot, stdio: ["pipe", "ignore", "ignore"] });
+    const child = spawn(codexCommand, args, { cwd: projectRoot, stdio: ["pipe", "ignore", "pipe"] });
     let lastSignature = null;
     let stableSince = 0;
     let polling = false;
     let stopping = false;
     let finished = false;
     let forceKill = null;
+    let timedOut = false;
+    let stderrTail = "";
+
+    child.stderr.setEncoding("utf8");
+    child.stderr.on("data", (chunk) => {
+      stderrTail = `${stderrTail}${chunk}`;
+      if (stderrTail.length > 16_384) stderrTail = stderrTail.slice(-16_384);
+    });
 
     const stopChild = () => {
       if (stopping) return;
@@ -443,18 +457,31 @@ function runWorker(lens, index) {
       }
     }, 50);
 
-    const timeout = setTimeout(stopChild, 5 * 60 * 1000);
-    const finish = () => {
+    const timeout = setTimeout(() => {
+      timedOut = true;
+      stopChild();
+    }, 5 * 60 * 1000);
+    const finish = (details = {}) => {
       if (finished) return;
       finished = true;
       clearTimeout(timeout);
       clearInterval(artifactPoll);
       if (forceKill) clearTimeout(forceKill);
+      workerDiagnostics.set(id, {
+        ...details,
+        timed_out: timedOut,
+        stderr: stderrTail.trim()
+      });
       settledWorkerIds.add(id);
       queueGalleryUpdate("running").then(resolveWorker, resolveWorker);
     };
-    child.once("error", finish);
-    child.once("close", finish);
+    child.once("error", (error) => finish({
+      error: `${error.code ? `${error.code}: ` : ""}${error.message}`
+    }));
+    child.once("close", (exitCode, signal) => finish({
+      exit_code: exitCode,
+      signal
+    }));
     child.stdin.on("error", () => {});
     child.stdin.end(prompt);
   }));
@@ -465,6 +492,7 @@ const selectedLenses = Array.from(
   (_, index) => lenses[index % lenses.length]
 );
 const settledWorkerIds = new Set();
+const workerDiagnostics = new Map();
 const galleryTemplate = await readFile(join(skillRoot, "assets", "gallery.html"), "utf8");
 let galleryUpdateQueue = Promise.resolve([]);
 
@@ -495,6 +523,22 @@ async function collectOutputs() {
 
 async function publishGallery(status) {
   const outputs = await collectOutputs();
+  const outputIds = new Set(outputs.map((output) => output.id));
+  const failures = [...settledWorkerIds]
+    .filter((id) => !outputIds.has(id))
+    .sort()
+    .map((id) => {
+      const diagnostic = workerDiagnostics.get(id) || {};
+      return {
+        id,
+        exit_code: diagnostic.exit_code ?? null,
+        signal: diagnostic.signal ?? null,
+        timed_out: diagnostic.timed_out || false,
+        error: diagnostic.error || null,
+        stderr: diagnostic.stderr || null
+      };
+    });
+  const generationStatus = completedGenerationStatus(status, outputs.length);
   const updatedAt = new Date();
   const manifest = {
     schema_version: 2,
@@ -513,10 +557,11 @@ async function publishGallery(status) {
       snapshot: null
     },
     generation: {
-      status,
+      status: generationStatus,
       requested_count: count,
       id_width: idWidth,
       settled_count: settledWorkerIds.size,
+      failed_count: failures.length,
       model,
       reasoning_effort: reasoning,
       service_tier: serviceTier || "standard",
@@ -526,6 +571,7 @@ async function publishGallery(status) {
       presentation_policy: "progressive-static-gallery",
       duration_ms: updatedAt.getTime() - runStartedAt
     },
+    failures,
     outputs
   };
   const manifestJson = JSON.stringify(manifest, null, 2);
@@ -568,5 +614,18 @@ try {
 
 const outputs = await queueGalleryUpdate("complete");
 console.log(`ZipZip collected ${outputs.length} result${outputs.length === 1 ? "" : "s"}`);
-console.log(`Gallery complete: ${galleryPath}`);
+if (outputs.length === 0) {
+  const manifest = await readJson(join(runRoot, "manifest.json"), {});
+  console.error(`ZipZip failed: none of ${count} workers returned an artifact.`);
+  for (const failure of manifest.failures || []) {
+    const detail = failure.error
+      || failure.stderr?.split(/\r?\n/).filter(Boolean).slice(-1)[0]
+      || (failure.timed_out ? "worker timed out" : `worker exited ${failure.exit_code ?? "without an artifact"}`);
+    console.error(`Worker ${failure.id}: ${detail}`);
+  }
+  console.error(`Gallery failed: ${galleryPath}`);
+  process.exitCode = 1;
+} else {
+  console.log(`Gallery complete: ${galleryPath}`);
+}
 console.log(`Run: ${relativeFromProject(runRoot)}`);

@@ -23,11 +23,14 @@ try {
   const speed = generation.service_tier === "priority" ? "fast" : "standard";
   const progress = status === "running"
     ? `${manifest.outputs.length} of ${requestedCount} ready · generating`
-    : `${manifest.outputs.length} result${manifest.outputs.length === 1 ? "" : "s"}`;
+    : status === "failed"
+      ? `Generation failed · ${manifest.outputs.length} results`
+      : `${manifest.outputs.length} result${manifest.outputs.length === 1 ? "" : "s"}`;
   const timing = duration ? ` · ${duration}${status === "running" ? " elapsed" : ""}` : "";
   document.querySelector("#meta").textContent = `${progress} · ${generation.model} · ${reasoning} · ${speed} · ${lens}${timing}`;
 
   const outputById = new Map(manifest.outputs.map((output) => [output.id, output]));
+  const failureById = new Map((manifest.failures || []).map((failure) => [failure.id, failure]));
   const backdrop = document.querySelector("#overlay-backdrop");
   const promptOverlay = document.querySelector("#prompt-overlay");
   const promptTitle = document.querySelector("#prompt-title");
@@ -268,7 +271,16 @@ try {
     if (!output) {
       const placeholder = document.createElement("div");
       placeholder.className = "placeholder";
-      placeholder.textContent = status === "running" ? "Generating…" : "No artifact returned";
+      const failure = failureById.get(id);
+      const stderrLine = failure?.stderr?.split(/\r?\n/).filter(Boolean).slice(-1)[0];
+      const detail = failure?.error
+        || stderrLine
+        || (failure?.timed_out ? "Worker timed out" : "No artifact returned");
+      placeholder.textContent = status === "running"
+        ? "Generating…"
+        : status === "failed"
+          ? `Failed: ${detail.slice(0, 240)}`
+          : "No artifact returned";
       preview.append(placeholder);
     } else if (output.kind === "image") {
       const image = document.createElement("img");
